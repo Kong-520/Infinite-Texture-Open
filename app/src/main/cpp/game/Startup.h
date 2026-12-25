@@ -32,6 +32,7 @@
 #include "TrajectoryFeature.h"
 #include "BuildingFeature.h"
 #include "NativeBuildingRpc.h"
+#include "NativeCommandBlock.h"
 #include "InventoryReader.h"
 #include "ChestPagerFeature.h"
 #include "ContainerScenes.h"
@@ -182,6 +183,7 @@ private:
     friend class ContainerEspFeature;
     friend class ScriptPlayerActions;
     friend class EnvironmentVisualFeatures;
+    friend class BuildingCommandWriter;
     void observeCrosshair(void* game);
     void prepareInventory(Signatures& signatures);
     void beginInventoryFrame(void* game);
@@ -256,6 +258,7 @@ private:
     InventorySelection inventorySelection;
     InventoryTransactionPort inventoryPort{worlds, clients, inventoryReader, inventorySelection, inventoryTransactions};
     NativeBuildingRpc buildingRpc{inventoryPort.native};
+    NativeCommandBlock commandBlock{inventoryPort.native};
     PlayerEnvironment playerEnvironment;
     NativeBlockUse nativeBlockUse{inventoryReader, playerEnvironment, inventoryPort.native};
     PlayerActionPort playerActionPort;
@@ -310,6 +313,7 @@ private:
     std::string autoFishingError;
     std::string trajectoryError;
     std::string buildingRpcError;
+    std::string commandBlockError;
     std::string cameraError;
     std::string nativeUiItemsError;
     std::string actorModelsError;

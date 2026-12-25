@@ -11039,7 +11039,73 @@ constexpr Rule rule89{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
+constexpr Rule rule90{
+    .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
+    .owner = "24CommandBlockUpdatePacket", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
 constexpr Word pattern89[] = {
+    {0xa9be7bfdU, 0xffffffffU},
+    {0xa9014ff4U, 0xffffffffU},
+    {0x910003fdU, 0xffffffffU},
+    {0xaa0003f3U, 0xffffffffU},
+    {0x940bcc0fU, 0xfc000000U},
+    {0x6f00e400U, 0xffffffffU},
+    {0x9003f2a8U, 0x9f00001fU},
+    {0x91358108U, 0xffc003ffU},
+    {0x52800034U, 0xffffffffU},
+    {0xf9000268U, 0xffffffffU},
+    {0xf802c27fU, 0xffffffffU},
+    {0xf803227fU, 0xffffffffU},
+    {0x79007674U, 0xffffffffU},
+    {0xad020260U, 0xffffffffU},
+    {0x3d801a60U, 0xffffffffU},
+    {0xf9003a7fU, 0xffffffffU},
+    {0x9101e260U, 0xffffffffU},
+    {0x941615a0U, 0xfc000000U},
+    {0x52802028U, 0xffffffffU},
+    {0xb900b27fU, 0xffffffffU},
+    {0x79016a68U, 0xffffffffU},
+    {0x3902da74U, 0xffffffffU},
+    {0xa9414ff4U, 0xffffffffU},
+    {0xa8c27bfdU, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+    {0x39418268U, 0xffffffffU},
+    {0xaa0003f4U, 0xffffffffU},
+    {0x370000a8U, 0xffffffffU},
+    {0x39412268U, 0xffffffffU},
+    {0x370000e8U, 0xffffffffU},
+    {0xaa1403e0U, 0xffffffffU},
+    {0x95eadb9cU, 0xfc000000U},
+    {0xf9403a60U, 0xffffffffU},
+    {0x95eaeba9U, 0xfc000000U},
+    {0x39412268U, 0xffffffffU},
+    {0x3607ff68U, 0xffffffffU},
+    {0xf9402e60U, 0xffffffffU},
+    {0x95eaeba5U, 0xfc000000U},
+    {0xaa1403e0U, 0xffffffffU},
+    {0x95eadb94U, 0xfc000000U},
+};
+constexpr Rule rule91{
+    .kind = Kind::Direct, .first = {pattern89, 40, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern90[] = {
     {0xd102c3ffU, 0xffffffffU},
     {0xa9077bfdU, 0xffffffffU},
     {0xf90043f7U, 0xffffffffU},
@@ -11186,7 +11252,7 @@ constexpr Word pattern89[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Word pattern90[] = {
+constexpr Word pattern91[] = {
     {0xd10783ffU, 0xffffffffU},
     {0xa9187bfdU, 0xffffffffU},
     {0xf900cbfcU, 0xffffffffU},
@@ -12188,8 +12254,8 @@ constexpr Word pattern90[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule90{
-    .kind = Kind::Branch, .first = {pattern89, 145, 0}, .body = {pattern90, 1000, 0}, .second = {},
+constexpr Rule rule92{
+    .kind = Kind::Branch, .first = {pattern90, 145, 0}, .body = {pattern91, 1000, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 114,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -12200,7 +12266,7 @@ constexpr Rule rule90{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern91[] = {
+constexpr Word pattern92[] = {
     {0x90000008U, 0x9f00001fU},
     {0x91000108U, 0xffc003ffU},
     {0xa9364fa8U, 0xffffffffU},
@@ -12232,7 +12298,7 @@ constexpr Word pattern91[] = {
     {0x14000003U, 0xffffffffU},
     {0x52800088U, 0xffffffffU},
 };
-constexpr Word pattern92[] = {
+constexpr Word pattern93[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -12270,8 +12336,8 @@ constexpr Word pattern92[] = {
     {0xaa1303e0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule91{
-    .kind = Kind::Data, .first = {pattern91, 30, 0}, .body = {}, .second = {pattern92, 36, 0},
+constexpr Rule rule93{
+    .kind = Kind::Data, .first = {pattern92, 30, 0}, .body = {}, .second = {pattern93, 36, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -12282,7 +12348,7 @@ constexpr Rule rule91{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern93[] = {
+constexpr Word pattern94[] = {
     {0x90000008U, 0x9f00001fU},
     {0xf9400108U, 0xffc003ffU},
     {0xa9127fffU, 0xffffffffU},
@@ -12396,7 +12462,7 @@ constexpr Word pattern93[] = {
     {0x94000000U, 0xfc000000U},
     {0xf94093e8U, 0xffffffffU},
 };
-constexpr Word pattern94[] = {
+constexpr Word pattern95[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa90357f6U, 0xffffffffU},
@@ -12461,8 +12527,8 @@ constexpr Word pattern94[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule92{
-    .kind = Kind::Branch, .first = {pattern93, 112, 0}, .body = {pattern94, 63, 0}, .second = {},
+constexpr Rule rule94{
+    .kind = Kind::Branch, .first = {pattern94, 112, 0}, .body = {pattern95, 63, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 106,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -12473,7 +12539,7 @@ constexpr Rule rule92{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern95[] = {
+constexpr Word pattern96[] = {
     {0x90000008U, 0x9f00001fU},
     {0x91000108U, 0xffc003ffU},
     {0x90000009U, 0x9f00001fU},
@@ -12505,7 +12571,7 @@ constexpr Word pattern95[] = {
     {0x91000129U, 0xffc003ffU},
     {0x3900591fU, 0xffffffffU},
 };
-constexpr Word pattern96[] = {
+constexpr Word pattern97[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa90357f6U, 0xffffffffU},
@@ -12570,8 +12636,8 @@ constexpr Word pattern96[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule93{
-    .kind = Kind::Branch, .first = {pattern95, 30, 0}, .body = {pattern96, 63, 0}, .second = {},
+constexpr Rule rule95{
+    .kind = Kind::Branch, .first = {pattern96, 30, 0}, .body = {pattern97, 63, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 18,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -12582,8 +12648,8 @@ constexpr Rule rule93{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule94{
-    .kind = Kind::Data, .first = {pattern93, 112, 0}, .body = {}, .second = {pattern95, 30, 0},
+constexpr Rule rule96{
+    .kind = Kind::Data, .first = {pattern94, 112, 0}, .body = {}, .second = {pattern96, 30, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -12594,7 +12660,7 @@ constexpr Rule rule94{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern97[] = {
+constexpr Word pattern98[] = {
     {0x08dffd08U, 0xffffffffU},
     {0x3600a448U, 0xffffffffU},
     {0x52800400U, 0xffffffffU},
@@ -12624,7 +12690,7 @@ constexpr Word pattern97[] = {
     {0x94000000U, 0xfc000000U},
     {0xa943a295U, 0xffffffffU},
 };
-constexpr Word pattern98[] = {
+constexpr Word pattern99[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf5U, 0xffffffffU},
@@ -12688,8 +12754,8 @@ constexpr Word pattern98[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule95{
-    .kind = Kind::Branch, .first = {pattern97, 28, 0}, .body = {pattern98, 62, 0}, .second = {},
+constexpr Rule rule97{
+    .kind = Kind::Branch, .first = {pattern98, 28, 0}, .body = {pattern99, 62, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 18,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -12700,7 +12766,7 @@ constexpr Rule rule95{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern99[] = {
+constexpr Word pattern100[] = {
     {0x90000008U, 0x9f00001fU},
     {0x91000108U, 0xffc003ffU},
     {0x08dffd08U, 0xffffffffU},
@@ -12730,7 +12796,7 @@ constexpr Word pattern99[] = {
     {0x94000000U, 0xfc000000U},
     {0x90000008U, 0x9f00001fU},
 };
-constexpr Word pattern100[] = {
+constexpr Word pattern101[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bfbU, 0xffffffffU},
@@ -12845,8 +12911,8 @@ constexpr Word pattern100[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule96{
-    .kind = Kind::Branch, .first = {pattern99, 28, 0}, .body = {pattern100, 113, 0}, .second = {},
+constexpr Rule rule98{
+    .kind = Kind::Branch, .first = {pattern100, 28, 0}, .body = {pattern101, 113, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 18,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -12857,7 +12923,7 @@ constexpr Rule rule96{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern101[] = {
+constexpr Word pattern102[] = {
     {0x90000008U, 0x9f00001fU},
     {0x91000108U, 0xffc003ffU},
     {0x08dffd08U, 0xffffffffU},
@@ -12887,8 +12953,8 @@ constexpr Word pattern101[] = {
     {0x54000aa1U, 0xffffffffU},
     {0xa9454ff4U, 0xffffffffU},
 };
-constexpr Rule rule97{
-    .kind = Kind::Branch, .first = {pattern101, 28, 0}, .body = {pattern100, 113, 0}, .second = {},
+constexpr Rule rule99{
+    .kind = Kind::Branch, .first = {pattern102, 28, 0}, .body = {pattern101, 113, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 18,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -12899,7 +12965,7 @@ constexpr Rule rule97{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern102[] = {
+constexpr Word pattern103[] = {
     {0x94000000U, 0xfc000000U},
     {0x90000008U, 0x9f00001fU},
     {0x91000108U, 0xffc003ffU},
@@ -12941,8 +13007,8 @@ constexpr Word pattern102[] = {
     {0x12800008U, 0xffffffffU},
     {0x91006369U, 0xffffffffU},
 };
-constexpr Rule rule98{
-    .kind = Kind::Branch, .first = {pattern102, 40, 0}, .body = {pattern100, 113, 0}, .second = {},
+constexpr Rule rule100{
+    .kind = Kind::Branch, .first = {pattern103, 40, 0}, .body = {pattern101, 113, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 20,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -12953,7 +13019,7 @@ constexpr Rule rule98{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern103[] = {
+constexpr Word pattern104[] = {
     {0x08dffec8U, 0xffffffffU},
     {0x36009568U, 0xffffffffU},
     {0x90000009U, 0x9f00001fU},
@@ -12983,8 +13049,8 @@ constexpr Word pattern103[] = {
     {0x52800342U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule99{
-    .kind = Kind::Branch, .first = {pattern103, 28, 0}, .body = {pattern100, 113, 0}, .second = {},
+constexpr Rule rule101{
+    .kind = Kind::Branch, .first = {pattern104, 28, 0}, .body = {pattern101, 113, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 18,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -12995,7 +13061,7 @@ constexpr Rule rule99{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern104[] = {
+constexpr Word pattern105[] = {
     {0x94000000U, 0xfc000000U},
     {0x08dffe68U, 0xffffffffU},
     {0x36008e08U, 0xffffffffU},
@@ -13025,8 +13091,8 @@ constexpr Word pattern104[] = {
     {0xd10143a0U, 0xffffffffU},
     {0xaa1f03e1U, 0xffffffffU},
 };
-constexpr Rule rule100{
-    .kind = Kind::Branch, .first = {pattern104, 28, 0}, .body = {pattern100, 113, 0}, .second = {},
+constexpr Rule rule102{
+    .kind = Kind::Branch, .first = {pattern105, 28, 0}, .body = {pattern101, 113, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 18,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13037,7 +13103,7 @@ constexpr Rule rule100{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern105[] = {
+constexpr Word pattern106[] = {
     {0x94000000U, 0xfc000000U},
     {0x08dffe68U, 0xffffffffU},
     {0x360062c8U, 0xffffffffU},
@@ -13067,8 +13133,8 @@ constexpr Word pattern105[] = {
     {0x36006768U, 0xffffffffU},
     {0xf100029fU, 0xffffffffU},
 };
-constexpr Rule rule101{
-    .kind = Kind::Branch, .first = {pattern105, 28, 0}, .body = {pattern100, 113, 0}, .second = {},
+constexpr Rule rule103{
+    .kind = Kind::Branch, .first = {pattern106, 28, 0}, .body = {pattern101, 113, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 18,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13079,7 +13145,7 @@ constexpr Rule rule101{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern106[] = {
+constexpr Word pattern107[] = {
     {0xbd425401U, 0xffffffffU},
     {0x3949a408U, 0xffffffffU},
     {0xbd025000U, 0xffffffffU},
@@ -13099,8 +13165,8 @@ constexpr Word pattern106[] = {
     {0xf9400100U, 0xffffffffU},
     {0x14000000U, 0xfc000000U},
 };
-constexpr Rule rule102{
-    .kind = Kind::Direct, .first = {pattern106, 18, 0}, .body = {}, .second = {},
+constexpr Rule rule104{
+    .kind = Kind::Direct, .first = {pattern107, 18, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13111,7 +13177,7 @@ constexpr Rule rule102{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern107[] = {
+constexpr Word pattern108[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xa90157f6U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -13171,7 +13237,7 @@ constexpr Word pattern107[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Word pattern108[] = {
+constexpr Word pattern109[] = {
     {0xa9bc7bfdU, 0xffffffffU},
     {0xa9015ff8U, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
@@ -13241,8 +13307,8 @@ constexpr Word pattern108[] = {
     {0xa8c47bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule103{
-    .kind = Kind::Data, .first = {pattern107, 58, 0}, .body = {}, .second = {pattern108, 68, 0},
+constexpr Rule rule105{
+    .kind = Kind::Data, .first = {pattern108, 58, 0}, .body = {}, .second = {pattern109, 68, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13253,7 +13319,7 @@ constexpr Rule rule103{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule104{
+constexpr Rule rule106{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "N7cocos2d5LabelE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -13265,7 +13331,7 @@ constexpr Rule rule104{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule105{
+constexpr Rule rule107{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN7Netease7CocosUI48pycocos_cocos2dx_ui_Widget_addTouchEventListenerEPNS3_25PyCocos_cocos2d_ui_WidgetEP7_objectE3$_0NS_9allocatorIS8_EEFvPN7cocos2d3RefENSB_2ui6Widget14TouchEventTypeEiEEE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -13277,7 +13343,7 @@ constexpr Rule rule105{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern109[] = {
+constexpr Word pattern110[] = {
     {0xa9bc7bfdU, 0xffffffffU},
     {0xa9015ff8U, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
@@ -13368,8 +13434,8 @@ constexpr Word pattern109[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule106{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern109, 89, 0}, .second = {},
+constexpr Rule rule108{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern110, 89, 0}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN7Netease7CocosUI48pycocos_cocos2dx_ui_Widget_addTouchEventListenerEPNS3_25PyCocos_cocos2d_ui_WidgetEP7_objectE3$_0NS_9allocatorIS8_EEFvPN7cocos2d3RefENSB_2ui6Widget14TouchEventTypeEiEEE", .slot = 6, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13380,12 +13446,12 @@ constexpr Rule rule106{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern110[] = {
+constexpr Word pattern111[] = {
     {0x910c8000U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule107{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern110, 2, 0}, .second = {},
+constexpr Rule rule109{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern111, 2, 0}, .second = {},
     .owner = "14ClientInstance", .slot = 220, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13396,7 +13462,7 @@ constexpr Rule rule107{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule108{
+constexpr Rule rule110{
     .kind = Kind::Branch, .first = {pattern77, 16, 0}, .body = {pattern78, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
@@ -13408,7 +13474,7 @@ constexpr Rule rule108{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern111[] = {
+constexpr Word pattern112[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa9044ff4U, 0xffffffffU},
@@ -13486,15 +13552,15 @@ constexpr Word pattern111[] = {
     {0x94c8aee6U, 0xfc000000U},
     {0x94c8bef0U, 0xfc000000U},
 };
-constexpr Word pattern112[] = {
+constexpr Word pattern113[] = {
     {0xf9414c08U, 0xffffffffU},
     {0xaa0103e0U, 0xffffffffU},
     {0x91002102U, 0xffffffffU},
     {0xaa0803e1U, 0xffffffffU},
     {0x17567c2aU, 0xfc000000U},
 };
-constexpr Rule rule110{
-    .kind = Kind::CallIdentity, .first = {pattern111, 76, 0}, .body = {pattern112, 5, 0}, .second = {},
+constexpr Rule rule112{
+    .kind = Kind::CallIdentity, .first = {pattern112, 76, 0}, .body = {pattern113, 5, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 30,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13505,11 +13571,11 @@ constexpr Rule rule110{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule109{
-    .kind = Kind::OwnedBranch, .first = {pattern111, 76, 0}, .body = {pattern112, 5, 0}, .second = {},
+constexpr Rule rule111{
+    .kind = Kind::OwnedBranch, .first = {pattern112, 76, 0}, .body = {pattern113, 5, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 30,
     .secondBranchWord = 0,
-    .dependency = &rule110, .offset = 0,
+    .dependency = &rule112, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -13517,7 +13583,7 @@ constexpr Rule rule109{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern113[] = {
+constexpr Word pattern114[] = {
     {0xd10403ffU, 0xffffffffU},
     {0xfd005beaU, 0xffffffffU},
     {0x6d0ba3e9U, 0xffffffffU},
@@ -13711,7 +13777,7 @@ constexpr Word pattern113[] = {
     {0xaa1303e0U, 0xffffffffU},
     {0xf9400908U, 0xffffffffU},
 };
-constexpr Word pattern114[] = {
+constexpr Word pattern115[] = {
     {0xf9400809U, 0xffffffffU},
     {0x528e422aU, 0xffffffffU},
     {0x72b757caU, 0xffffffffU},
@@ -13764,8 +13830,8 @@ constexpr Word pattern114[] = {
     {0xbc296900U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule111{
-    .kind = Kind::Branch, .first = {pattern113, 192, 0}, .body = {pattern114, 51, 0}, .second = {},
+constexpr Rule rule113{
+    .kind = Kind::Branch, .first = {pattern114, 192, 0}, .body = {pattern115, 51, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 45,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13776,7 +13842,7 @@ constexpr Rule rule111{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern115[] = {
+constexpr Word pattern116[] = {
     {0xfc1e0fe8U, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0x910043fdU, 0xffffffffU},
@@ -13787,8 +13853,8 @@ constexpr Word pattern115[] = {
     {0xfc4207e8U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule112{
-    .kind = Kind::Branch, .first = {pattern113, 192, 0}, .body = {pattern115, 9, 0}, .second = {},
+constexpr Rule rule114{
+    .kind = Kind::Branch, .first = {pattern114, 192, 0}, .body = {pattern116, 9, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 48,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13799,7 +13865,7 @@ constexpr Rule rule112{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule113{
+constexpr Rule rule115{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "16MultiPlayerLevel", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -13811,7 +13877,7 @@ constexpr Rule rule113{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule114{
+constexpr Rule rule116{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "9Minecraft", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -13823,7 +13889,7 @@ constexpr Rule rule114{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern116[] = {
+constexpr Word pattern117[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xa90157f6U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -13848,8 +13914,8 @@ constexpr Word pattern116[] = {
     {0xb5ffff55U, 0xffffffffU},
     {0x17fffffaU, 0xffffffffU},
 };
-constexpr Rule rule115{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern116, 23, 0}, .second = {},
+constexpr Rule rule117{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern117, 23, 0}, .second = {},
     .owner = "16MultiPlayerLevel", .slot = 498, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13860,7 +13926,7 @@ constexpr Rule rule115{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern117[] = {
+constexpr Word pattern118[] = {
     {0xa94fa40aU, 0xffffffffU},
     {0xa900250aU, 0xffffffffU},
     {0xb40000e9U, 0xffffffffU},
@@ -13872,8 +13938,8 @@ constexpr Word pattern117[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule116{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern117, 10, 0}, .second = {},
+constexpr Rule rule118{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern118, 10, 0}, .second = {},
     .owner = "9Minecraft", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13884,14 +13950,14 @@ constexpr Rule rule116{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern118[] = {
+constexpr Word pattern119[] = {
     {0xf942f800U, 0xffffffffU},
     {0xf9400009U, 0xffffffffU},
     {0xf9400921U, 0xffffffffU},
     {0xd61f0020U, 0xffffffffU},
 };
-constexpr Rule rule117{
-    .kind = Kind::Branch, .first = {pattern113, 192, 0}, .body = {pattern118, 4, 0}, .second = {},
+constexpr Rule rule119{
+    .kind = Kind::Branch, .first = {pattern114, 192, 0}, .body = {pattern119, 4, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 160,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13902,7 +13968,7 @@ constexpr Rule rule117{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern119[] = {
+constexpr Word pattern120[] = {
     {0xa943240aU, 0xffffffffU},
     {0xa900250aU, 0xffffffffU},
     {0xb40000e9U, 0xffffffffU},
@@ -13914,8 +13980,8 @@ constexpr Word pattern119[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule118{
-    .kind = Kind::Branch, .first = {pattern113, 192, 0}, .body = {pattern119, 10, 0}, .second = {},
+constexpr Rule rule120{
+    .kind = Kind::Branch, .first = {pattern114, 192, 0}, .body = {pattern120, 10, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 154,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13926,7 +13992,7 @@ constexpr Rule rule118{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern120[] = {
+constexpr Word pattern121[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -13948,8 +14014,8 @@ constexpr Word pattern120[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0x15fdf8eeU, 0xfc000000U},
 };
-constexpr Rule rule119{
-    .kind = Kind::Branch, .first = {pattern113, 192, 0}, .body = {pattern120, 20, 0}, .second = {},
+constexpr Rule rule121{
+    .kind = Kind::Branch, .first = {pattern114, 192, 0}, .body = {pattern121, 20, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 181,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -13960,7 +14026,7 @@ constexpr Rule rule119{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern121[] = {
+constexpr Word pattern122[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xf90023f7U, 0xffffffffU},
@@ -14011,8 +14077,8 @@ constexpr Word pattern121[] = {
     {0x952a46a1U, 0xfc000000U},
     {0x952a46a6U, 0xfc000000U},
 };
-constexpr Rule rule120{
-    .kind = Kind::Branch, .first = {pattern113, 192, 0}, .body = {pattern121, 49, 0}, .second = {},
+constexpr Rule rule122{
+    .kind = Kind::Branch, .first = {pattern114, 192, 0}, .body = {pattern122, 49, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 174,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -14023,7 +14089,7 @@ constexpr Rule rule120{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern122[] = {
+constexpr Word pattern123[] = {
     {0xfc1d0fe8U, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -14056,8 +14122,8 @@ constexpr Word pattern122[] = {
     {0xfc4307e8U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule121{
-    .kind = Kind::Direct, .first = {pattern122, 31, 0}, .body = {}, .second = {},
+constexpr Rule rule123{
+    .kind = Kind::Direct, .first = {pattern123, 31, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -14068,7 +14134,7 @@ constexpr Rule rule121{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern123[] = {
+constexpr Word pattern124[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9400809U, 0xffffffffU},
@@ -14123,8 +14189,8 @@ constexpr Word pattern123[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule123{
-    .kind = Kind::CallIdentity, .first = {pattern115, 9, 0}, .body = {pattern123, 53, 0}, .second = {},
+constexpr Rule rule125{
+    .kind = Kind::CallIdentity, .first = {pattern116, 9, 0}, .body = {pattern124, 53, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 4,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -14135,11 +14201,11 @@ constexpr Rule rule123{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule122{
-    .kind = Kind::OwnedBranch, .first = {pattern115, 9, 0}, .body = {pattern123, 53, 0}, .second = {},
+constexpr Rule rule124{
+    .kind = Kind::OwnedBranch, .first = {pattern116, 9, 0}, .body = {pattern124, 53, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 4,
     .secondBranchWord = 0,
-    .dependency = &rule123, .offset = 0,
+    .dependency = &rule125, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -14147,7 +14213,7 @@ constexpr Rule rule122{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern124[] = {
+constexpr Word pattern125[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
@@ -14218,8 +14284,8 @@ constexpr Word pattern124[] = {
     {0x17ffffccU, 0xffffffffU},
     {0x95e32ad2U, 0xfc000000U},
 };
-constexpr Rule rule124{
-    .kind = Kind::Branch, .first = {pattern121, 49, 0}, .body = {pattern124, 69, 0}, .second = {},
+constexpr Rule rule126{
+    .kind = Kind::Branch, .first = {pattern122, 49, 0}, .body = {pattern125, 69, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 23,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -14230,7 +14296,7 @@ constexpr Rule rule124{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern125[] = {
+constexpr Word pattern126[] = {
     {0x93407c28U, 0xffffffffU},
     {0x12000c29U, 0xffffffffU},
     {0xd344fd08U, 0xffffffffU},
@@ -14240,8 +14306,8 @@ constexpr Word pattern125[] = {
     {0x12000100U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule126{
-    .kind = Kind::Direct, .first = {pattern125, 8, 0}, .body = {}, .second = {},
+constexpr Rule rule128{
+    .kind = Kind::Direct, .first = {pattern126, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -14252,11 +14318,11 @@ constexpr Rule rule126{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule125{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern125, 8, 0}, .second = {},
+constexpr Rule rule127{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern126, 8, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule126, .offset = 0,
+    .dependency = &rule128, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -14264,7 +14330,7 @@ constexpr Rule rule125{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern126[] = {
+constexpr Word pattern127[] = {
     {0x93407c28U, 0xffffffffU},
     {0x92400c29U, 0xffffffffU},
     {0x5280002aU, 0xffffffffU},
@@ -14281,8 +14347,8 @@ constexpr Word pattern126[] = {
     {0x7828792aU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule127{
-    .kind = Kind::Direct, .first = {pattern126, 15, 0}, .body = {}, .second = {},
+constexpr Rule rule129{
+    .kind = Kind::Direct, .first = {pattern127, 15, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -14293,7 +14359,7 @@ constexpr Rule rule127{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern127[] = {
+constexpr Word pattern128[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xf90013f7U, 0xffffffffU},
@@ -14359,8 +14425,8 @@ constexpr Word pattern127[] = {
     {0x910003e8U, 0xffffffffU},
     {0xaa1303e0U, 0xffffffffU},
 };
-constexpr Rule rule129{
-    .kind = Kind::Direct, .first = {pattern127, 64, 0}, .body = {}, .second = {},
+constexpr Rule rule131{
+    .kind = Kind::Direct, .first = {pattern128, 64, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -14371,7 +14437,7 @@ constexpr Rule rule129{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern128[] = {
+constexpr Word pattern129[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xf90013f7U, 0xffffffffU},
@@ -14474,11 +14540,11 @@ constexpr Word pattern128[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x951609dfU, 0xfc000000U},
 };
-constexpr Rule rule128{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern128, 101, 0}, .second = {},
+constexpr Rule rule130{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern129, 101, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule129, .offset = 0,
+    .dependency = &rule131, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -14486,7 +14552,7 @@ constexpr Rule rule128{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern129[] = {
+constexpr Word pattern130[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -14552,8 +14618,8 @@ constexpr Word pattern129[] = {
     {0x94f4cb02U, 0xfc000000U},
     {0x12000002U, 0xffffffffU},
 };
-constexpr Rule rule131{
-    .kind = Kind::Direct, .first = {pattern129, 64, 0}, .body = {}, .second = {},
+constexpr Rule rule133{
+    .kind = Kind::Direct, .first = {pattern130, 64, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -14564,7 +14630,7 @@ constexpr Rule rule131{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern130[] = {
+constexpr Word pattern131[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -14842,11 +14908,11 @@ constexpr Word pattern130[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0x14f4ca1aU, 0xfc000000U},
 };
-constexpr Rule rule130{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern130, 276, 0}, .second = {},
+constexpr Rule rule132{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern131, 276, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule131, .offset = 0,
+    .dependency = &rule133, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -14854,7 +14920,7 @@ constexpr Rule rule130{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern131[] = {
+constexpr Word pattern132[] = {
     {0xd10303ffU, 0xffffffffU},
     {0xa9077bfdU, 0xffffffffU},
     {0xf90043f9U, 0xffffffffU},
@@ -15168,8 +15234,8 @@ constexpr Word pattern131[] = {
     {0x952adfc0U, 0xfc000000U},
     {0x952aefcaU, 0xfc000000U},
 };
-constexpr Rule rule132{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern131, 312, 0}, .second = {},
+constexpr Rule rule134{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern132, 312, 0}, .second = {},
     .owner = "8GameMode", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -15180,7 +15246,7 @@ constexpr Rule rule132{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern132[] = {
+constexpr Word pattern133[] = {
     {0x39433408U, 0xffffffffU},
     {0x34000168U, 0xffffffffU},
     {0xd002cfe8U, 0x9f00001fU},
@@ -15195,7 +15261,7 @@ constexpr Word pattern132[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x17ffec08U, 0xfc000000U},
 };
-constexpr Word pattern133[] = {
+constexpr Word pattern134[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf7U, 0xffffffffU},
@@ -15297,8 +15363,8 @@ constexpr Word pattern133[] = {
     {0x54fff940U, 0xffffffffU},
     {0x95268ea6U, 0xfc000000U},
 };
-constexpr Rule rule133{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern132, 13, 0}, .second = {pattern133, 100, 0},
+constexpr Rule rule135{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern133, 13, 0}, .second = {pattern134, 100, 0},
     .owner = "12SurvivalMode", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -15309,7 +15375,7 @@ constexpr Rule rule133{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern134[] = {
+constexpr Word pattern135[] = {
     {0xd10403ffU, 0xffffffffU},
     {0x6d0923e9U, 0xffffffffU},
     {0xa90a7bfdU, 0xffffffffU},
@@ -15854,8 +15920,8 @@ constexpr Word pattern134[] = {
     {0x952adae5U, 0xfc000000U},
     {0x952aeaefU, 0xfc000000U},
 };
-constexpr Rule rule134{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern134, 543, 0}, .second = {},
+constexpr Rule rule136{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern135, 543, 0}, .second = {},
     .owner = "8GameMode", .slot = 4, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -15866,7 +15932,7 @@ constexpr Rule rule134{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern135[] = {
+constexpr Word pattern136[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9057bfdU, 0xffffffffU},
     {0xa90657f6U, 0xffffffffU},
@@ -15962,8 +16028,8 @@ constexpr Word pattern135[] = {
     {0x952ad9bfU, 0xfc000000U},
     {0x952ae9c9U, 0xfc000000U},
 };
-constexpr Rule rule135{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern135, 94, 0}, .second = {},
+constexpr Rule rule137{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern136, 94, 0}, .second = {},
     .owner = "8GameMode", .slot = 5, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -15974,14 +16040,14 @@ constexpr Rule rule135{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern136[] = {
+constexpr Word pattern137[] = {
     {0x52829648U, 0xffffffffU},
     {0x52800029U, 0xffffffffU},
     {0x38286809U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule137{
-    .kind = Kind::Direct, .first = {pattern136, 4, 0}, .body = {}, .second = {},
+constexpr Rule rule139{
+    .kind = Kind::Direct, .first = {pattern137, 4, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -15992,11 +16058,11 @@ constexpr Rule rule137{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule136{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern136, 4, 0}, .second = {},
+constexpr Rule rule138{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern137, 4, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule137, .offset = 0,
+    .dependency = &rule139, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -16004,7 +16070,7 @@ constexpr Rule rule136{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern137[] = {
+constexpr Word pattern138[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -16017,8 +16083,8 @@ constexpr Word pattern137[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule139{
-    .kind = Kind::Direct, .first = {pattern137, 11, 0}, .body = {}, .second = {},
+constexpr Rule rule141{
+    .kind = Kind::Direct, .first = {pattern138, 11, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -16029,11 +16095,11 @@ constexpr Rule rule139{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule138{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern137, 11, 0}, .second = {},
+constexpr Rule rule140{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern138, 11, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule139, .offset = 0,
+    .dependency = &rule141, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -16041,7 +16107,7 @@ constexpr Rule rule138{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern138[] = {
+constexpr Word pattern139[] = {
     {0x39433408U, 0xffffffffU},
     {0x340000c8U, 0xffffffffU},
     {0xb002cfe8U, 0xffffffffU},
@@ -16055,8 +16121,8 @@ constexpr Word pattern138[] = {
     {0xf9401d04U, 0xffffffffU},
     {0xd61f0080U, 0xffffffffU},
 };
-constexpr Rule rule141{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern138, 12, 0}, .second = {},
+constexpr Rule rule143{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern139, 12, 0}, .second = {},
     .owner = "12SurvivalMode", .slot = 6, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -16067,7 +16133,7 @@ constexpr Rule rule141{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern139[] = {
+constexpr Word pattern140[] = {
     {0x39433408U, 0xffffffffU},
     {0x340000c8U, 0xffffffffU},
     {0xd002cfe8U, 0xffffffffU},
@@ -16081,9 +16147,9 @@ constexpr Word pattern139[] = {
     {0xf9401d04U, 0xffffffffU},
     {0xd61f0080U, 0xffffffffU},
 };
-constexpr const Rule* alternatives140[] = {&rule141};
-constexpr Rule rule140{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern139, 12, 0}, .second = {},
+constexpr const Rule* alternatives142[] = {&rule143};
+constexpr Rule rule142{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern140, 12, 0}, .second = {},
     .owner = "12SurvivalMode", .slot = 6, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -16091,39 +16157,16 @@ constexpr Rule rule140{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives140, .alternativeCount = 1,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern140[] = {
-    {0x52800022U, 0xffffffffU},
-    {0x14000001U, 0xfc000000U},
-};
-constexpr Rule rule142{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern140, 2, 0}, .second = {},
-    .owner = "8GameMode", .slot = 16, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
+    .alternatives = alternatives142, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern141[] = {
-    {0x39433408U, 0xffffffffU},
-    {0x340000c8U, 0xffffffffU},
-    {0x90000008U, 0x9f00001fU},
-    {0x39498108U, 0xffffffffU},
-    {0x34000068U, 0xffffffffU},
-    {0x2a1f03e0U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
     {0x52800022U, 0xffffffffU},
-    {0x14000000U, 0xfc000000U},
+    {0x14000001U, 0xfc000000U},
 };
 constexpr Rule rule144{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern141, 9, 0}, .second = {},
-    .owner = "12SurvivalMode", .slot = 16, .branchWord = 0,
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern141, 2, 0}, .second = {},
+    .owner = "8GameMode", .slot = 16, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
@@ -16137,15 +16180,14 @@ constexpr Word pattern142[] = {
     {0x39433408U, 0xffffffffU},
     {0x340000c8U, 0xffffffffU},
     {0x90000008U, 0x9f00001fU},
-    {0x394a0108U, 0xffffffffU},
+    {0x39498108U, 0xffffffffU},
     {0x34000068U, 0xffffffffU},
     {0x2a1f03e0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
     {0x52800022U, 0xffffffffU},
     {0x14000000U, 0xfc000000U},
 };
-constexpr const Rule* alternatives143[] = {&rule144};
-constexpr Rule rule143{
+constexpr Rule rule146{
     .kind = Kind::VtableSlot, .first = {}, .body = {pattern142, 9, 0}, .second = {},
     .owner = "12SurvivalMode", .slot = 16, .branchWord = 0,
     .secondBranchWord = 0,
@@ -16154,10 +16196,34 @@ constexpr Rule rule143{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives143, .alternativeCount = 1,
+    .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern143[] = {
+    {0x39433408U, 0xffffffffU},
+    {0x340000c8U, 0xffffffffU},
+    {0x90000008U, 0x9f00001fU},
+    {0x394a0108U, 0xffffffffU},
+    {0x34000068U, 0xffffffffU},
+    {0x2a1f03e0U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+    {0x52800022U, 0xffffffffU},
+    {0x14000000U, 0xfc000000U},
+};
+constexpr const Rule* alternatives145[] = {&rule146};
+constexpr Rule rule145{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern143, 9, 0}, .second = {},
+    .owner = "12SurvivalMode", .slot = 16, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = alternatives145, .alternativeCount = 1,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern144[] = {
     {0xa9bb7bfdU, 0xffffffffU},
     {0xf9000bfcU, 0xffffffffU},
     {0xa9025ff8U, 0xffffffffU},
@@ -16462,8 +16528,8 @@ constexpr Word pattern143[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule146{
-    .kind = Kind::Direct, .first = {pattern143, 303, 0}, .body = {}, .second = {},
+constexpr Rule rule148{
+    .kind = Kind::Direct, .first = {pattern144, 303, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -16474,7 +16540,7 @@ constexpr Rule rule146{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern144[] = {
+constexpr Word pattern145[] = {
     {0xa9bb7bfdU, 0xffffffffU},
     {0xf9000bfcU, 0xffffffffU},
     {0xa9025ff8U, 0xffffffffU},
@@ -16779,9 +16845,9 @@ constexpr Word pattern144[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr const Rule* alternatives145[] = {&rule146};
-constexpr Rule rule145{
-    .kind = Kind::Direct, .first = {pattern144, 303, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives147[] = {&rule148};
+constexpr Rule rule147{
+    .kind = Kind::Direct, .first = {pattern145, 303, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -16789,10 +16855,10 @@ constexpr Rule rule145{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives145, .alternativeCount = 1,
+    .alternatives = alternatives147, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern145[] = {
+constexpr Word pattern146[] = {
     {0x39433408U, 0xffffffffU},
     {0x340000c8U, 0xffffffffU},
     {0x90000008U, 0x9f00001fU},
@@ -16802,8 +16868,8 @@ constexpr Word pattern145[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x14000000U, 0xfc000000U},
 };
-constexpr Rule rule147{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern145, 8, 0}, .second = {},
+constexpr Rule rule149{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern146, 8, 0}, .second = {},
     .owner = "12SurvivalMode", .slot = 15, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -16814,7 +16880,7 @@ constexpr Rule rule147{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern146[] = {
+constexpr Word pattern147[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa90357f6U, 0xffffffffU},
@@ -16935,8 +17001,8 @@ constexpr Word pattern146[] = {
     {0x95e6b567U, 0xfc000000U},
     {0x95e6b56cU, 0xfc000000U},
 };
-constexpr Rule rule148{
-    .kind = Kind::VtableSlot, .first = {pattern146, 119, 0}, .body = {pattern146, 119, 0}, .second = {},
+constexpr Rule rule150{
+    .kind = Kind::VtableSlot, .first = {pattern147, 119, 0}, .body = {pattern147, 119, 0}, .second = {},
     .owner = "14ClientInstance", .slot = 169, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -16947,12 +17013,12 @@ constexpr Rule rule148{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern147[] = {
+constexpr Word pattern148[] = {
     {0xf9413400U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule149{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern147, 2, 0}, .second = {},
+constexpr Rule rule151{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern148, 2, 0}, .second = {},
     .owner = "14ClientInstance", .slot = 308, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -16963,7 +17029,7 @@ constexpr Rule rule149{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern148[] = {
+constexpr Word pattern149[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa90457f6U, 0xffffffffU},
@@ -17017,8 +17083,8 @@ constexpr Word pattern148[] = {
     {0x17ffffe4U, 0xffffffffU},
     {0x95e693b5U, 0xfc000000U},
 };
-constexpr Rule rule150{
-    .kind = Kind::VtableSlot, .first = {pattern148, 52, 0}, .body = {pattern148, 52, 0}, .second = {},
+constexpr Rule rule152{
+    .kind = Kind::VtableSlot, .first = {pattern149, 52, 0}, .body = {pattern149, 52, 0}, .second = {},
     .owner = "14ClientInstance", .slot = 330, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -17029,7 +17095,7 @@ constexpr Rule rule150{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern149[] = {
+constexpr Word pattern150[] = {
     {0xaa0003e8U, 0xffffffffU},
     {0xf9413400U, 0xffffffffU},
     {0xb4000060U, 0xffffffffU},
@@ -17037,8 +17103,8 @@ constexpr Word pattern149[] = {
     {0x15e693ebU, 0xfc000000U},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule151{
-    .kind = Kind::VtableSlot, .first = {pattern149, 6, 0}, .body = {pattern149, 6, 0}, .second = {},
+constexpr Rule rule153{
+    .kind = Kind::VtableSlot, .first = {pattern150, 6, 0}, .body = {pattern150, 6, 0}, .second = {},
     .owner = "14ClientInstance", .slot = 331, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -17049,24 +17115,12 @@ constexpr Rule rule151{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern150[] = {
+constexpr Word pattern151[] = {
     {0xf9425000U, 0xffffffffU},
     {0x14405f97U, 0xfc000000U},
 };
-constexpr Rule rule152{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern150, 2, 0}, .second = {},
-    .owner = "5Level", .slot = 447, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule154{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern150, 2, 0}, .second = {},
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern151, 2, 0}, .second = {},
     .owner = "5Level", .slot = 447, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -17077,15 +17131,11 @@ constexpr Rule rule154{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern151[] = {
-    {0x91022000U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
-constexpr Rule rule153{
-    .kind = Kind::OwnedBranch, .first = {pattern150, 2, 0}, .body = {pattern151, 2, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 1,
+constexpr Rule rule156{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern151, 2, 0}, .second = {},
+    .owner = "5Level", .slot = 447, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule154, .offset = 0,
+    .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -17094,270 +17144,14 @@ constexpr Rule rule153{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern152[] = {
-    {0xd10403ffU, 0xffffffffU},
-    {0xa90c7bfdU, 0xffffffffU},
-    {0xf9006bf7U, 0xffffffffU},
-    {0xa90e57f6U, 0xffffffffU},
-    {0xa90f4ff4U, 0xffffffffU},
-    {0x910303fdU, 0xffffffffU},
-    {0xd53bd057U, 0xffffffffU},
-    {0xaa0003f3U, 0xffffffffU},
-    {0xf94016e8U, 0xffffffffU},
-    {0xf81f83a8U, 0xffffffffU},
-    {0xf9400400U, 0xffffffffU},
-    {0x940594d5U, 0xfc000000U},
-    {0xf9400668U, 0xffffffffU},
-    {0xaa0003f4U, 0xffffffffU},
-    {0xaa0803e0U, 0xffffffffU},
-    {0x94059035U, 0xfc000000U},
-    {0xaa0003e1U, 0xffffffffU},
-    {0xaa1403e0U, 0xffffffffU},
-    {0x941cad71U, 0xfc000000U},
-    {0x370009e0U, 0xffffffffU},
-    {0xf9400660U, 0xffffffffU},
-    {0x9405df4bU, 0xfc000000U},
-    {0xf9400668U, 0xffffffffU},
-    {0x2a0003f5U, 0xffffffffU},
-    {0xaa0803e0U, 0xffffffffU},
-    {0x9405902dU, 0xfc000000U},
-    {0x6b0002bfU, 0xffffffffU},
-    {0x540008e1U, 0xffffffffU},
-    {0x52801700U, 0xffffffffU},
-    {0x952adeb3U, 0xfc000000U},
-    {0x9e6703e0U, 0xffffffffU},
-    {0x6f00e401U, 0xffffffffU},
-    {0xaa0003f6U, 0xffffffffU},
-    {0x90029a69U, 0x9f00001fU},
-    {0x52800088U, 0xffffffffU},
-    {0xaa0003f5U, 0xffffffffU},
-    {0x6e180400U, 0xffffffffU},
-    {0x3c810ec1U, 0xffffffffU},
-    {0x3d800801U, 0xffffffffU},
-    {0xf942d929U, 0xffc003ffU},
-    {0xb9000808U, 0xffffffffU},
-    {0x52a7f008U, 0xffffffffU},
-    {0x3d801000U, 0xffffffffU},
-    {0x2f07e600U, 0xffffffffU},
-    {0xb9003008U, 0xffffffffU},
-    {0x91004128U, 0xffffffffU},
-    {0xf9001c1fU, 0xffffffffU},
-    {0xf9000008U, 0xffffffffU},
-    {0xfd002800U, 0xffffffffU},
-    {0x91016000U, 0xffffffffU},
-    {0x941c62edU, 0xfc000000U},
-    {0x90026508U, 0x9f00001fU},
-    {0x911f2108U, 0xffc003ffU},
-    {0x3901bebfU, 0xffffffffU},
-    {0xf9002ea8U, 0xffffffffU},
-    {0x9101c2a0U, 0xffffffffU},
-    {0x97ff1a48U, 0xfc000000U},
-    {0x6f00e400U, 0xffffffffU},
-    {0xf9400660U, 0xffffffffU},
-    {0xb9008abfU, 0xffffffffU},
-    {0xb900b2bfU, 0xffffffffU},
-    {0xf90007f5U, 0xffffffffU},
-    {0xad0482a0U, 0xffffffffU},
-    {0x97f87ac9U, 0xfc000000U},
-    {0x360000a0U, 0xffffffffU},
-    {0xf9406260U, 0xffffffffU},
-    {0xf9400008U, 0xffffffffU},
-    {0xf9403108U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0xf9400660U, 0xffffffffU},
-    {0xd10143a8U, 0xffffffffU},
-    {0x97ff2247U, 0xfc000000U},
-    {0xf9400660U, 0xffffffffU},
-    {0x9405425eU, 0xfc000000U},
-    {0x910103e9U, 0xffffffffU},
-    {0xd00280e8U, 0x9f00001fU},
-    {0x911ca108U, 0xffc003ffU},
-    {0xf90033e9U, 0xffffffffU},
-    {0xd00280e9U, 0x9f00001fU},
-    {0x911ea129U, 0xffc003ffU},
-    {0xa9044fe8U, 0xffffffffU},
-    {0x910023e8U, 0xffffffffU},
-    {0x910043f5U, 0xffffffffU},
-    {0xa9014fe9U, 0xffffffffU},
-    {0xf9400009U, 0xffffffffU},
-    {0xa902d7e8U, 0xffffffffU},
-    {0xf9401129U, 0xffffffffU},
-    {0xf9002be8U, 0xffffffffU},
-    {0xf90013f4U, 0xffffffffU},
-    {0x910103e1U, 0xffffffffU},
-    {0x910043e2U, 0xffffffffU},
-    {0xd63f0120U, 0xffffffffU},
-    {0xf9401be0U, 0xffffffffU},
-    {0xeb15001fU, 0xffffffffU},
-    {0x540001e0U, 0xffffffffU},
-    {0xb4000260U, 0xffffffffU},
-    {0x528000a8U, 0xffffffffU},
-    {0x1400000eU, 0xffffffffU},
-    {0xf9400660U, 0xffffffffU},
-    {0xf94016e8U, 0xffffffffU},
-    {0xf85f83a9U, 0xffffffffU},
-    {0xeb09011fU, 0xffffffffU},
-    {0x54001361U, 0xffffffffU},
-    {0xa94f4ff4U, 0xffffffffU},
-    {0xf9406bf7U, 0xffffffffU},
-    {0xa94e57f6U, 0xffffffffU},
-    {0xa94c7bfdU, 0xffffffffU},
-    {0x910403ffU, 0xffffffffU},
-    {0x14058c50U, 0xfc000000U},
-    {0x52800088U, 0xffffffffU},
-    {0x910043e0U, 0xffffffffU},
-    {0xf9400009U, 0xffffffffU},
-    {0xf8687928U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0xf94033e0U, 0xffffffffU},
-    {0x910103e8U, 0xffffffffU},
-    {0xeb08001fU, 0xffffffffU},
-    {0x54000080U, 0xffffffffU},
-    {0xb4000100U, 0xffffffffU},
-    {0x528000a8U, 0xffffffffU},
-    {0x14000003U, 0xffffffffU},
-    {0x52800088U, 0xffffffffU},
-    {0x910103e0U, 0xffffffffU},
-    {0xf9400009U, 0xffffffffU},
-    {0xf8687928U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0xf9400660U, 0xffffffffU},
-    {0x97f87a89U, 0xfc000000U},
-    {0x360001c0U, 0xffffffffU},
-    {0xf9400660U, 0xffffffffU},
-    {0xf94007e9U, 0xffffffffU},
-    {0xf9400008U, 0xffffffffU},
-    {0xa9007fe9U, 0xffffffffU},
-    {0xf943f508U, 0xffffffffU},
-    {0x910003e1U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0xf94003e0U, 0xffffffffU},
-    {0xf90003ffU, 0xffffffffU},
-    {0xb4000080U, 0xffffffffU},
-    {0xf9400008U, 0xffffffffU},
-    {0xf9400508U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0x385e03a8U, 0xffffffffU},
-    {0x340000c8U, 0xffffffffU},
-    {0xf85d03a0U, 0xffffffffU},
-    {0xb4000400U, 0xffffffffU},
-    {0xf9400008U, 0xffffffffU},
-    {0xf9401908U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0xf85d03a0U, 0xffffffffU},
-    {0xd10143a8U, 0xffffffffU},
-    {0xeb08001fU, 0xffffffffU},
-    {0x54000080U, 0xffffffffU},
-    {0xb4000100U, 0xffffffffU},
-    {0x528000a8U, 0xffffffffU},
-    {0x14000003U, 0xffffffffU},
-    {0x52800088U, 0xffffffffU},
-    {0xd10143a0U, 0xffffffffU},
-    {0xf9400009U, 0xffffffffU},
-    {0xf8687928U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0xf94007e0U, 0xffffffffU},
-    {0xf90007ffU, 0xffffffffU},
-    {0xb4000080U, 0xffffffffU},
-    {0xf9400008U, 0xffffffffU},
-    {0xf9400508U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0xf94016e8U, 0xffffffffU},
-    {0xf85f83a9U, 0xffffffffU},
-    {0xeb09011fU, 0xffffffffU},
-    {0x54000ae1U, 0xffffffffU},
-    {0xa94f4ff4U, 0xffffffffU},
-    {0xf9406bf7U, 0xffffffffU},
-    {0xa94e57f6U, 0xffffffffU},
-    {0xa94c7bfdU, 0xffffffffU},
-    {0x910403ffU, 0xffffffffU},
+    {0x91022000U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
-    {0xf94016e8U, 0xffffffffU},
-    {0xf85f83a9U, 0xffffffffU},
-    {0xeb09011fU, 0xffffffffU},
-    {0x540009a1U, 0xffffffffU},
-    {0x963fcc2cU, 0xfc000000U},
-    {0xaa0003f3U, 0xffffffffU},
-    {0xf94003e0U, 0xffffffffU},
-    {0xf90003ffU, 0xffffffffU},
-    {0xb4000740U, 0xffffffffU},
-    {0xf9400008U, 0xffffffffU},
-    {0xf9400508U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0x14000036U, 0xffffffffU},
-    {0xf9401be8U, 0xffffffffU},
-    {0xaa0003f3U, 0xffffffffU},
-    {0xeb15011fU, 0xffffffffU},
-    {0x54000081U, 0xffffffffU},
-    {0x52800089U, 0xffffffffU},
-    {0x910043e8U, 0xffffffffU},
-    {0x14000003U, 0xffffffffU},
-    {0xb40000c8U, 0xffffffffU},
-    {0x528000a9U, 0xffffffffU},
-    {0xf940010aU, 0xffffffffU},
-    {0xaa0803e0U, 0xffffffffU},
-    {0xf8697949U, 0xffffffffU},
-    {0xd63f0120U, 0xffffffffU},
-    {0xf94033e0U, 0xffffffffU},
-    {0x910103e8U, 0xffffffffU},
-    {0xeb08001fU, 0xffffffffU},
-    {0x54000081U, 0xffffffffU},
-    {0x52800088U, 0xffffffffU},
-    {0x910103e0U, 0xffffffffU},
-    {0x14000003U, 0xffffffffU},
-    {0xb4000420U, 0xffffffffU},
-    {0x528000a8U, 0xffffffffU},
-    {0xf9400009U, 0xffffffffU},
-    {0xf8687928U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0x1400001cU, 0xffffffffU},
-    {0xaa0003f3U, 0xffffffffU},
-    {0x1400001cU, 0xffffffffU},
-    {0xf0029a08U, 0x9f00001fU},
-    {0xaa0003f3U, 0xffffffffU},
-    {0xf945e108U, 0xffc003ffU},
-    {0xf94032a0U, 0xffffffffU},
-    {0x91004108U, 0xffffffffU},
-    {0xa905fea8U, 0xffffffffU},
-    {0xb40000c0U, 0xffffffffU},
-    {0xf9400008U, 0xffffffffU},
-    {0xf9404508U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0x14000002U, 0xffffffffU},
-    {0xaa0003f3U, 0xffffffffU},
-    {0xd0029a48U, 0x9f00001fU},
-    {0xaa1603e0U, 0xffffffffU},
-    {0xf941f508U, 0xffc003ffU},
-    {0x91004108U, 0xffffffffU},
-    {0xf90002a8U, 0xffffffffU},
-    {0x970fbae1U, 0xfc000000U},
-    {0xaa1503e0U, 0xffffffffU},
-    {0x952addebU, 0xfc000000U},
-    {0x1400000dU, 0xffffffffU},
-    {0x963fc4cdU, 0xfc000000U},
-    {0xaa0003f3U, 0xffffffffU},
-    {0x14000004U, 0xffffffffU},
-    {0xaa0003f3U, 0xffffffffU},
-    {0xd10143a0U, 0xffffffffU},
-    {0x964b1857U, 0xfc000000U},
-    {0xf94007e0U, 0xffffffffU},
-    {0xf90007ffU, 0xffffffffU},
-    {0xb4000080U, 0xffffffffU},
-    {0xf9400008U, 0xffffffffU},
-    {0xf9400508U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0xf94016e8U, 0xffffffffU},
-    {0xf85f83a9U, 0xffffffffU},
-    {0xeb09011fU, 0xffffffffU},
-    {0x54000061U, 0xffffffffU},
-    {0xaa1303e0U, 0xffffffffU},
-    {0x952acdc9U, 0xfc000000U},
-    {0x952addd3U, 0xfc000000U},
 };
-constexpr Rule rule156{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern152, 258, 0}, .second = {},
-    .owner = "8GameMode", .slot = 17, .branchWord = 0,
+constexpr Rule rule155{
+    .kind = Kind::OwnedBranch, .first = {pattern151, 2, 0}, .body = {pattern152, 2, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 1,
     .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
+    .dependency = &rule156, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -17622,10 +17416,11 @@ constexpr Word pattern153[] = {
     {0xeb09011fU, 0xffffffffU},
     {0x54000061U, 0xffffffffU},
     {0xaa1303e0U, 0xffffffffU},
+    {0x952acdc9U, 0xfc000000U},
+    {0x952addd3U, 0xfc000000U},
 };
-constexpr const Rule* alternatives155[] = {&rule156};
-constexpr Rule rule155{
-    .kind = Kind::VtableSlot, .first = {pattern153, 256, 0}, .body = {pattern153, 256, 0}, .second = {},
+constexpr Rule rule158{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern153, 258, 0}, .second = {},
     .owner = "8GameMode", .slot = 17, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -17633,10 +17428,281 @@ constexpr Rule rule155{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives155, .alternativeCount = 1,
+    .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern154[] = {
+    {0xd10403ffU, 0xffffffffU},
+    {0xa90c7bfdU, 0xffffffffU},
+    {0xf9006bf7U, 0xffffffffU},
+    {0xa90e57f6U, 0xffffffffU},
+    {0xa90f4ff4U, 0xffffffffU},
+    {0x910303fdU, 0xffffffffU},
+    {0xd53bd057U, 0xffffffffU},
+    {0xaa0003f3U, 0xffffffffU},
+    {0xf94016e8U, 0xffffffffU},
+    {0xf81f83a8U, 0xffffffffU},
+    {0xf9400400U, 0xffffffffU},
+    {0x940594d5U, 0xfc000000U},
+    {0xf9400668U, 0xffffffffU},
+    {0xaa0003f4U, 0xffffffffU},
+    {0xaa0803e0U, 0xffffffffU},
+    {0x94059035U, 0xfc000000U},
+    {0xaa0003e1U, 0xffffffffU},
+    {0xaa1403e0U, 0xffffffffU},
+    {0x941cad71U, 0xfc000000U},
+    {0x370009e0U, 0xffffffffU},
+    {0xf9400660U, 0xffffffffU},
+    {0x9405df4bU, 0xfc000000U},
+    {0xf9400668U, 0xffffffffU},
+    {0x2a0003f5U, 0xffffffffU},
+    {0xaa0803e0U, 0xffffffffU},
+    {0x9405902dU, 0xfc000000U},
+    {0x6b0002bfU, 0xffffffffU},
+    {0x540008e1U, 0xffffffffU},
+    {0x52801700U, 0xffffffffU},
+    {0x952adeb3U, 0xfc000000U},
+    {0x9e6703e0U, 0xffffffffU},
+    {0x6f00e401U, 0xffffffffU},
+    {0xaa0003f6U, 0xffffffffU},
+    {0x90029a69U, 0x9f00001fU},
+    {0x52800088U, 0xffffffffU},
+    {0xaa0003f5U, 0xffffffffU},
+    {0x6e180400U, 0xffffffffU},
+    {0x3c810ec1U, 0xffffffffU},
+    {0x3d800801U, 0xffffffffU},
+    {0xf942d929U, 0xffc003ffU},
+    {0xb9000808U, 0xffffffffU},
+    {0x52a7f008U, 0xffffffffU},
+    {0x3d801000U, 0xffffffffU},
+    {0x2f07e600U, 0xffffffffU},
+    {0xb9003008U, 0xffffffffU},
+    {0x91004128U, 0xffffffffU},
+    {0xf9001c1fU, 0xffffffffU},
+    {0xf9000008U, 0xffffffffU},
+    {0xfd002800U, 0xffffffffU},
+    {0x91016000U, 0xffffffffU},
+    {0x941c62edU, 0xfc000000U},
+    {0x90026508U, 0x9f00001fU},
+    {0x911f2108U, 0xffc003ffU},
+    {0x3901bebfU, 0xffffffffU},
+    {0xf9002ea8U, 0xffffffffU},
+    {0x9101c2a0U, 0xffffffffU},
+    {0x97ff1a48U, 0xfc000000U},
+    {0x6f00e400U, 0xffffffffU},
+    {0xf9400660U, 0xffffffffU},
+    {0xb9008abfU, 0xffffffffU},
+    {0xb900b2bfU, 0xffffffffU},
+    {0xf90007f5U, 0xffffffffU},
+    {0xad0482a0U, 0xffffffffU},
+    {0x97f87ac9U, 0xfc000000U},
+    {0x360000a0U, 0xffffffffU},
+    {0xf9406260U, 0xffffffffU},
+    {0xf9400008U, 0xffffffffU},
+    {0xf9403108U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0xf9400660U, 0xffffffffU},
+    {0xd10143a8U, 0xffffffffU},
+    {0x97ff2247U, 0xfc000000U},
+    {0xf9400660U, 0xffffffffU},
+    {0x9405425eU, 0xfc000000U},
+    {0x910103e9U, 0xffffffffU},
+    {0xd00280e8U, 0x9f00001fU},
+    {0x911ca108U, 0xffc003ffU},
+    {0xf90033e9U, 0xffffffffU},
+    {0xd00280e9U, 0x9f00001fU},
+    {0x911ea129U, 0xffc003ffU},
+    {0xa9044fe8U, 0xffffffffU},
+    {0x910023e8U, 0xffffffffU},
+    {0x910043f5U, 0xffffffffU},
+    {0xa9014fe9U, 0xffffffffU},
+    {0xf9400009U, 0xffffffffU},
+    {0xa902d7e8U, 0xffffffffU},
+    {0xf9401129U, 0xffffffffU},
+    {0xf9002be8U, 0xffffffffU},
+    {0xf90013f4U, 0xffffffffU},
+    {0x910103e1U, 0xffffffffU},
+    {0x910043e2U, 0xffffffffU},
+    {0xd63f0120U, 0xffffffffU},
+    {0xf9401be0U, 0xffffffffU},
+    {0xeb15001fU, 0xffffffffU},
+    {0x540001e0U, 0xffffffffU},
+    {0xb4000260U, 0xffffffffU},
+    {0x528000a8U, 0xffffffffU},
+    {0x1400000eU, 0xffffffffU},
+    {0xf9400660U, 0xffffffffU},
+    {0xf94016e8U, 0xffffffffU},
+    {0xf85f83a9U, 0xffffffffU},
+    {0xeb09011fU, 0xffffffffU},
+    {0x54001361U, 0xffffffffU},
+    {0xa94f4ff4U, 0xffffffffU},
+    {0xf9406bf7U, 0xffffffffU},
+    {0xa94e57f6U, 0xffffffffU},
+    {0xa94c7bfdU, 0xffffffffU},
+    {0x910403ffU, 0xffffffffU},
+    {0x14058c50U, 0xfc000000U},
+    {0x52800088U, 0xffffffffU},
+    {0x910043e0U, 0xffffffffU},
+    {0xf9400009U, 0xffffffffU},
+    {0xf8687928U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0xf94033e0U, 0xffffffffU},
+    {0x910103e8U, 0xffffffffU},
+    {0xeb08001fU, 0xffffffffU},
+    {0x54000080U, 0xffffffffU},
+    {0xb4000100U, 0xffffffffU},
+    {0x528000a8U, 0xffffffffU},
+    {0x14000003U, 0xffffffffU},
+    {0x52800088U, 0xffffffffU},
+    {0x910103e0U, 0xffffffffU},
+    {0xf9400009U, 0xffffffffU},
+    {0xf8687928U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0xf9400660U, 0xffffffffU},
+    {0x97f87a89U, 0xfc000000U},
+    {0x360001c0U, 0xffffffffU},
+    {0xf9400660U, 0xffffffffU},
+    {0xf94007e9U, 0xffffffffU},
+    {0xf9400008U, 0xffffffffU},
+    {0xa9007fe9U, 0xffffffffU},
+    {0xf943f508U, 0xffffffffU},
+    {0x910003e1U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0xf94003e0U, 0xffffffffU},
+    {0xf90003ffU, 0xffffffffU},
+    {0xb4000080U, 0xffffffffU},
+    {0xf9400008U, 0xffffffffU},
+    {0xf9400508U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0x385e03a8U, 0xffffffffU},
+    {0x340000c8U, 0xffffffffU},
+    {0xf85d03a0U, 0xffffffffU},
+    {0xb4000400U, 0xffffffffU},
+    {0xf9400008U, 0xffffffffU},
+    {0xf9401908U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0xf85d03a0U, 0xffffffffU},
+    {0xd10143a8U, 0xffffffffU},
+    {0xeb08001fU, 0xffffffffU},
+    {0x54000080U, 0xffffffffU},
+    {0xb4000100U, 0xffffffffU},
+    {0x528000a8U, 0xffffffffU},
+    {0x14000003U, 0xffffffffU},
+    {0x52800088U, 0xffffffffU},
+    {0xd10143a0U, 0xffffffffU},
+    {0xf9400009U, 0xffffffffU},
+    {0xf8687928U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0xf94007e0U, 0xffffffffU},
+    {0xf90007ffU, 0xffffffffU},
+    {0xb4000080U, 0xffffffffU},
+    {0xf9400008U, 0xffffffffU},
+    {0xf9400508U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0xf94016e8U, 0xffffffffU},
+    {0xf85f83a9U, 0xffffffffU},
+    {0xeb09011fU, 0xffffffffU},
+    {0x54000ae1U, 0xffffffffU},
+    {0xa94f4ff4U, 0xffffffffU},
+    {0xf9406bf7U, 0xffffffffU},
+    {0xa94e57f6U, 0xffffffffU},
+    {0xa94c7bfdU, 0xffffffffU},
+    {0x910403ffU, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+    {0xf94016e8U, 0xffffffffU},
+    {0xf85f83a9U, 0xffffffffU},
+    {0xeb09011fU, 0xffffffffU},
+    {0x540009a1U, 0xffffffffU},
+    {0x963fcc2cU, 0xfc000000U},
+    {0xaa0003f3U, 0xffffffffU},
+    {0xf94003e0U, 0xffffffffU},
+    {0xf90003ffU, 0xffffffffU},
+    {0xb4000740U, 0xffffffffU},
+    {0xf9400008U, 0xffffffffU},
+    {0xf9400508U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0x14000036U, 0xffffffffU},
+    {0xf9401be8U, 0xffffffffU},
+    {0xaa0003f3U, 0xffffffffU},
+    {0xeb15011fU, 0xffffffffU},
+    {0x54000081U, 0xffffffffU},
+    {0x52800089U, 0xffffffffU},
+    {0x910043e8U, 0xffffffffU},
+    {0x14000003U, 0xffffffffU},
+    {0xb40000c8U, 0xffffffffU},
+    {0x528000a9U, 0xffffffffU},
+    {0xf940010aU, 0xffffffffU},
+    {0xaa0803e0U, 0xffffffffU},
+    {0xf8697949U, 0xffffffffU},
+    {0xd63f0120U, 0xffffffffU},
+    {0xf94033e0U, 0xffffffffU},
+    {0x910103e8U, 0xffffffffU},
+    {0xeb08001fU, 0xffffffffU},
+    {0x54000081U, 0xffffffffU},
+    {0x52800088U, 0xffffffffU},
+    {0x910103e0U, 0xffffffffU},
+    {0x14000003U, 0xffffffffU},
+    {0xb4000420U, 0xffffffffU},
+    {0x528000a8U, 0xffffffffU},
+    {0xf9400009U, 0xffffffffU},
+    {0xf8687928U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0x1400001cU, 0xffffffffU},
+    {0xaa0003f3U, 0xffffffffU},
+    {0x1400001cU, 0xffffffffU},
+    {0xf0029a08U, 0x9f00001fU},
+    {0xaa0003f3U, 0xffffffffU},
+    {0xf945e108U, 0xffc003ffU},
+    {0xf94032a0U, 0xffffffffU},
+    {0x91004108U, 0xffffffffU},
+    {0xa905fea8U, 0xffffffffU},
+    {0xb40000c0U, 0xffffffffU},
+    {0xf9400008U, 0xffffffffU},
+    {0xf9404508U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0x14000002U, 0xffffffffU},
+    {0xaa0003f3U, 0xffffffffU},
+    {0xd0029a48U, 0x9f00001fU},
+    {0xaa1603e0U, 0xffffffffU},
+    {0xf941f508U, 0xffc003ffU},
+    {0x91004108U, 0xffffffffU},
+    {0xf90002a8U, 0xffffffffU},
+    {0x970fbae1U, 0xfc000000U},
+    {0xaa1503e0U, 0xffffffffU},
+    {0x952addebU, 0xfc000000U},
+    {0x1400000dU, 0xffffffffU},
+    {0x963fc4cdU, 0xfc000000U},
+    {0xaa0003f3U, 0xffffffffU},
+    {0x14000004U, 0xffffffffU},
+    {0xaa0003f3U, 0xffffffffU},
+    {0xd10143a0U, 0xffffffffU},
+    {0x964b1857U, 0xfc000000U},
+    {0xf94007e0U, 0xffffffffU},
+    {0xf90007ffU, 0xffffffffU},
+    {0xb4000080U, 0xffffffffU},
+    {0xf9400008U, 0xffffffffU},
+    {0xf9400508U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0xf94016e8U, 0xffffffffU},
+    {0xf85f83a9U, 0xffffffffU},
+    {0xeb09011fU, 0xffffffffU},
+    {0x54000061U, 0xffffffffU},
+    {0xaa1303e0U, 0xffffffffU},
+};
+constexpr const Rule* alternatives157[] = {&rule158};
+constexpr Rule rule157{
+    .kind = Kind::VtableSlot, .first = {pattern154, 256, 0}, .body = {pattern154, 256, 0}, .second = {},
+    .owner = "8GameMode", .slot = 17, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = alternatives157, .alternativeCount = 1,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern155[] = {
     {0xd10283ffU, 0xffffffffU},
     {0xa9067bfdU, 0xffffffffU},
     {0xa9075ff8U, 0xffffffffU},
@@ -17837,8 +17903,8 @@ constexpr Word pattern154[] = {
     {0x95b97796U, 0xfc000000U},
     {0x95b9779bU, 0xfc000000U},
 };
-constexpr Rule rule157{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern154, 199, 0}, .second = {},
+constexpr Rule rule159{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern155, 199, 0}, .second = {},
     .owner = "18DataDrivenRenderer", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -17849,7 +17915,7 @@ constexpr Rule rule157{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern155[] = {
+constexpr Word pattern156[] = {
     {0xd10503ffU, 0xffffffffU},
     {0xfd0063eaU, 0xffffffffU},
     {0x6d0d23e9U, 0xffffffffU},
@@ -18107,8 +18173,8 @@ constexpr Word pattern155[] = {
     {0xaa1703e2U, 0xffffffffU},
     {0x941bbe50U, 0xfc000000U},
 };
-constexpr Rule rule158{
-    .kind = Kind::Direct, .first = {pattern155, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule160{
+    .kind = Kind::Direct, .first = {pattern156, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -18119,7 +18185,7 @@ constexpr Rule rule158{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern156[] = {
+constexpr Word pattern157[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xf9002bf7U, 0xffffffffU},
@@ -18163,8 +18229,8 @@ constexpr Word pattern156[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x95b90b67U, 0xfc000000U},
 };
-constexpr Rule rule159{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern156, 42, 0}, .second = {},
+constexpr Rule rule161{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern157, 42, 0}, .second = {},
     .owner = "11MobRenderer", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -18175,8 +18241,8 @@ constexpr Rule rule159{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule161{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern154, 199, 0}, .second = {},
+constexpr Rule rule163{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern155, 199, 0}, .second = {},
     .owner = "18DataDrivenRenderer", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -18187,11 +18253,11 @@ constexpr Rule rule161{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule160{
-    .kind = Kind::OwnedBranch, .first = {pattern154, 199, 0}, .body = {pattern26, 2, 0}, .second = {},
+constexpr Rule rule162{
+    .kind = Kind::OwnedBranch, .first = {pattern155, 199, 0}, .body = {pattern26, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 13,
     .secondBranchWord = 0,
-    .dependency = &rule161, .offset = 0,
+    .dependency = &rule163, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -18199,14 +18265,14 @@ constexpr Rule rule160{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern157[] = {
+constexpr Word pattern158[] = {
     {0xf9401408U, 0xffffffffU},
     {0xf9401108U, 0xffffffffU},
     {0x91012100U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule163{
-    .kind = Kind::Direct, .first = {pattern157, 4, 0}, .body = {}, .second = {},
+constexpr Rule rule165{
+    .kind = Kind::Direct, .first = {pattern158, 4, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -18217,9 +18283,9 @@ constexpr Rule rule163{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr const Rule* alternatives162[] = {&rule163};
-constexpr Rule rule162{
-    .kind = Kind::Direct, .first = {pattern157, 4, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives164[] = {&rule165};
+constexpr Rule rule164{
+    .kind = Kind::Direct, .first = {pattern158, 4, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -18227,10 +18293,10 @@ constexpr Rule rule162{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives162, .alternativeCount = 1,
+    .alternatives = alternatives164, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern158[] = {
+constexpr Word pattern159[] = {
     {0xa9422009U, 0xffffffffU},
     {0xf940040aU, 0xffffffffU},
     {0x8b090108U, 0xffffffffU},
@@ -18242,8 +18308,8 @@ constexpr Word pattern158[] = {
     {0x8b081920U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule164{
-    .kind = Kind::Direct, .first = {pattern158, 10, 0}, .body = {}, .second = {},
+constexpr Rule rule166{
+    .kind = Kind::Direct, .first = {pattern159, 10, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -18254,7 +18320,7 @@ constexpr Rule rule164{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern159[] = {
+constexpr Word pattern160[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xa9016ffcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -18512,8 +18578,8 @@ constexpr Word pattern159[] = {
     {0xf9400348U, 0xffffffffU},
     {0xaa1a03e0U, 0xffffffffU},
 };
-constexpr Rule rule165{
-    .kind = Kind::Direct, .first = {pattern159, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule167{
+    .kind = Kind::Direct, .first = {pattern160, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -18524,7 +18590,7 @@ constexpr Rule rule165{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern160[] = {
+constexpr Word pattern161[] = {
     {0xa9442808U, 0xffffffffU},
     {0x93407c29U, 0xffffffffU},
     {0xcb08014aU, 0xffffffffU},
@@ -18653,8 +18719,8 @@ constexpr Word pattern160[] = {
     {0xb9072905U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule166{
-    .kind = Kind::Direct, .first = {pattern160, 127, 0}, .body = {}, .second = {},
+constexpr Rule rule168{
+    .kind = Kind::Direct, .first = {pattern161, 127, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -18665,7 +18731,7 @@ constexpr Rule rule166{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern161[] = {
+constexpr Word pattern162[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa9035ff8U, 0xffffffffU},
@@ -18728,8 +18794,8 @@ constexpr Word pattern161[] = {
     {0x959da46bU, 0xfc000000U},
     {0x959da470U, 0xfc000000U},
 };
-constexpr Rule rule167{
-    .kind = Kind::Direct, .first = {pattern161, 61, 0}, .body = {}, .second = {},
+constexpr Rule rule169{
+    .kind = Kind::Direct, .first = {pattern162, 61, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -18740,7 +18806,7 @@ constexpr Rule rule167{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern162[] = {
+constexpr Word pattern163[] = {
     {0xd10643ffU, 0xffffffffU},
     {0xa9137bfdU, 0xffffffffU},
     {0xa9146ffcU, 0xffffffffU},
@@ -18969,8 +19035,8 @@ constexpr Word pattern162[] = {
     {0x979f1a07U, 0xfc000000U},
     {0x959e0673U, 0xfc000000U},
 };
-constexpr Rule rule168{
-    .kind = Kind::Direct, .first = {pattern162, 227, 0}, .body = {}, .second = {},
+constexpr Rule rule170{
+    .kind = Kind::Direct, .first = {pattern163, 227, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -18981,7 +19047,7 @@ constexpr Rule rule168{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern163[] = {
+constexpr Word pattern164[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xfd0013e8U, 0xffffffffU},
     {0xa902fbfdU, 0xffffffffU},
@@ -19151,8 +19217,8 @@ constexpr Word pattern163[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x959e0415U, 0xfc000000U},
 };
-constexpr Rule rule169{
-    .kind = Kind::Direct, .first = {pattern163, 168, 0}, .body = {}, .second = {},
+constexpr Rule rule171{
+    .kind = Kind::Direct, .first = {pattern164, 168, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -19163,7 +19229,7 @@ constexpr Rule rule169{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern164[] = {
+constexpr Word pattern165[] = {
     {0x6db923e9U, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9026ffcU, 0xffffffffU},
@@ -19421,8 +19487,8 @@ constexpr Word pattern164[] = {
     {0xf90027e9U, 0xffffffffU},
     {0x3d8007e0U, 0xffffffffU},
 };
-constexpr Rule rule170{
-    .kind = Kind::Direct, .first = {pattern164, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule172{
+    .kind = Kind::Direct, .first = {pattern165, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -19433,7 +19499,7 @@ constexpr Rule rule170{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern165[] = {
+constexpr Word pattern166[] = {
     {0xd10283ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xa9056ffcU, 0xffffffffU},
@@ -19691,8 +19757,8 @@ constexpr Word pattern165[] = {
     {0xd10042cdU, 0xffffffffU},
     {0x9100050bU, 0xffffffffU},
 };
-constexpr Rule rule171{
-    .kind = Kind::Direct, .first = {pattern165, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule173{
+    .kind = Kind::Direct, .first = {pattern166, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -19703,7 +19769,7 @@ constexpr Rule rule171{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern166[] = {
+constexpr Word pattern167[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa9035ff8U, 0xffffffffU},
@@ -19797,8 +19863,8 @@ constexpr Word pattern166[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x959e1c6eU, 0xfc000000U},
 };
-constexpr Rule rule172{
-    .kind = Kind::Direct, .first = {pattern166, 92, 0}, .body = {}, .second = {},
+constexpr Rule rule174{
+    .kind = Kind::Direct, .first = {pattern167, 92, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -19809,7 +19875,7 @@ constexpr Rule rule172{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern167[] = {
+constexpr Word pattern168[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf5U, 0xffffffffU},
@@ -19961,8 +20027,8 @@ constexpr Word pattern167[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x959dfeeaU, 0xfc000000U},
 };
-constexpr Rule rule173{
-    .kind = Kind::Direct, .first = {pattern167, 150, 0}, .body = {}, .second = {},
+constexpr Rule rule175{
+    .kind = Kind::Direct, .first = {pattern168, 150, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -19973,7 +20039,7 @@ constexpr Rule rule173{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern168[] = {
+constexpr Word pattern169[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -20013,8 +20079,8 @@ constexpr Word pattern168[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0x17fff9dbU, 0xfc000000U},
 };
-constexpr Rule rule174{
-    .kind = Kind::Direct, .first = {pattern168, 38, 0}, .body = {}, .second = {},
+constexpr Rule rule176{
+    .kind = Kind::Direct, .first = {pattern169, 38, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -20025,7 +20091,7 @@ constexpr Rule rule174{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern169[] = {
+constexpr Word pattern170[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -20066,8 +20132,8 @@ constexpr Word pattern169[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0x1400011bU, 0xfc000000U},
 };
-constexpr Rule rule175{
-    .kind = Kind::Direct, .first = {pattern169, 39, 0}, .body = {}, .second = {},
+constexpr Rule rule177{
+    .kind = Kind::Direct, .first = {pattern170, 39, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -20078,7 +20144,7 @@ constexpr Rule rule175{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern170[] = {
+constexpr Word pattern171[] = {
     {0xf9400008U, 0xffffffffU},
     {0xb40001e8U, 0xffffffffU},
     {0xa9be7bfdU, 0xffffffffU},
@@ -20102,8 +20168,8 @@ constexpr Word pattern170[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule176{
-    .kind = Kind::Direct, .first = {pattern170, 22, 0}, .body = {}, .second = {},
+constexpr Rule rule178{
+    .kind = Kind::Direct, .first = {pattern171, 22, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -20114,7 +20180,7 @@ constexpr Rule rule176{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern171[] = {
+constexpr Word pattern172[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xf90023f7U, 0xffffffffU},
@@ -20241,8 +20307,8 @@ constexpr Word pattern171[] = {
     {0x953b9181U, 0xfc000000U},
     {0x953b9186U, 0xfc000000U},
 };
-constexpr Rule rule177{
-    .kind = Kind::Direct, .first = {pattern171, 125, 0}, .body = {}, .second = {},
+constexpr Rule rule179{
+    .kind = Kind::Direct, .first = {pattern172, 125, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -20253,7 +20319,7 @@ constexpr Rule rule177{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern172[] = {
+constexpr Word pattern173[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xf9002bf3U, 0xffffffffU},
@@ -20296,8 +20362,8 @@ constexpr Word pattern172[] = {
     {0x973d8691U, 0xfc000000U},
     {0x953c62c9U, 0xfc000000U},
 };
-constexpr Rule rule178{
-    .kind = Kind::Direct, .first = {pattern172, 41, 0}, .body = {}, .second = {},
+constexpr Rule rule180{
+    .kind = Kind::Direct, .first = {pattern173, 41, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -20308,7 +20374,7 @@ constexpr Rule rule178{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern173[] = {
+constexpr Word pattern174[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xf9000bfbU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -20458,8 +20524,8 @@ constexpr Word pattern173[] = {
     {0x91368000U, 0xffc003ffU},
     {0x973ecdc2U, 0xfc000000U},
 };
-constexpr Rule rule179{
-    .kind = Kind::Direct, .first = {pattern173, 148, 0}, .body = {}, .second = {},
+constexpr Rule rule181{
+    .kind = Kind::Direct, .first = {pattern174, 148, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -20470,7 +20536,7 @@ constexpr Rule rule179{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern174[] = {
+constexpr Word pattern175[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa9046ffcU, 0xffffffffU},
@@ -20728,8 +20794,8 @@ constexpr Word pattern174[] = {
     {0xf87b6927U, 0xffffffffU},
     {0x2a1f03e5U, 0xffffffffU},
 };
-constexpr Rule rule180{
-    .kind = Kind::Direct, .first = {pattern174, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule182{
+    .kind = Kind::Direct, .first = {pattern175, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -20740,7 +20806,7 @@ constexpr Rule rule180{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern175[] = {
+constexpr Word pattern176[] = {
     {0xfc160feeU, 0xffffffffU},
     {0x6d0133edU, 0xffffffffU},
     {0x6d022bebU, 0xffffffffU},
@@ -20998,8 +21064,8 @@ constexpr Word pattern175[] = {
     {0x9450a304U, 0xfc000000U},
     {0xbd40380bU, 0xffffffffU},
 };
-constexpr Rule rule181{
-    .kind = Kind::Direct, .first = {pattern175, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule183{
+    .kind = Kind::Direct, .first = {pattern176, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21010,7 +21076,7 @@ constexpr Rule rule181{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern176[] = {
+constexpr Word pattern177[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xfd000be8U, 0xffffffffU},
     {0xa901fbfdU, 0xffffffffU},
@@ -21134,8 +21200,8 @@ constexpr Word pattern176[] = {
     {0x94bf8471U, 0xfc000000U},
     {0x17ffffa0U, 0xffffffffU},
 };
-constexpr Rule rule183{
-    .kind = Kind::Direct, .first = {pattern176, 122, 0}, .body = {}, .second = {},
+constexpr Rule rule185{
+    .kind = Kind::Direct, .first = {pattern177, 122, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21146,7 +21212,7 @@ constexpr Rule rule183{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern177[] = {
+constexpr Word pattern178[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xfd000be8U, 0xffffffffU},
     {0xa901fbfdU, 0xffffffffU},
@@ -21270,9 +21336,9 @@ constexpr Word pattern177[] = {
     {0x94bf846cU, 0xfc000000U},
     {0x17ffffa0U, 0xffffffffU},
 };
-constexpr const Rule* alternatives182[] = {&rule183};
-constexpr Rule rule182{
-    .kind = Kind::Direct, .first = {pattern177, 122, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives184[] = {&rule185};
+constexpr Rule rule184{
+    .kind = Kind::Direct, .first = {pattern178, 122, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21280,10 +21346,10 @@ constexpr Rule rule182{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives182, .alternativeCount = 1,
+    .alternatives = alternatives184, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern178[] = {
+constexpr Word pattern179[] = {
     {0xd10283ffU, 0xffffffffU},
     {0xa9077bfdU, 0xffffffffU},
     {0xf90043f5U, 0xffffffffU},
@@ -21320,8 +21386,8 @@ constexpr Word pattern178[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x951ec477U, 0xfc000000U},
 };
-constexpr Rule rule184{
-    .kind = Kind::Direct, .first = {pattern178, 35, 0}, .body = {}, .second = {},
+constexpr Rule rule186{
+    .kind = Kind::Direct, .first = {pattern179, 35, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21332,7 +21398,7 @@ constexpr Rule rule184{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern179[] = {
+constexpr Word pattern180[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xa9067bfdU, 0xffffffffU},
     {0xa90757f6U, 0xffffffffU},
@@ -21410,8 +21476,8 @@ constexpr Word pattern179[] = {
     {0x952ef97cU, 0xfc000000U},
     {0x952ef981U, 0xfc000000U},
 };
-constexpr Rule rule185{
-    .kind = Kind::Direct, .first = {pattern179, 76, 0}, .body = {}, .second = {},
+constexpr Rule rule187{
+    .kind = Kind::Direct, .first = {pattern180, 76, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21422,7 +21488,7 @@ constexpr Rule rule185{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern180[] = {
+constexpr Word pattern181[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -21436,8 +21502,8 @@ constexpr Word pattern180[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule186{
-    .kind = Kind::Direct, .first = {pattern180, 12, 0}, .body = {}, .second = {},
+constexpr Rule rule188{
+    .kind = Kind::Direct, .first = {pattern181, 12, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21448,7 +21514,7 @@ constexpr Rule rule186{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule187{
+constexpr Rule rule189{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "27ItemUseInventoryTransaction", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -21460,7 +21526,7 @@ constexpr Rule rule187{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern181[] = {
+constexpr Word pattern182[] = {
     {0xd100c3ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -21517,8 +21583,8 @@ constexpr Word pattern181[] = {
     {0x952256e3U, 0xfc000000U},
     {0x97236614U, 0xfc000000U},
 };
-constexpr Rule rule188{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern181, 55, 0}, .second = {},
+constexpr Rule rule190{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern182, 55, 0}, .second = {},
     .owner = "27ItemUseInventoryTransaction", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21529,7 +21595,7 @@ constexpr Rule rule188{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern182[] = {
+constexpr Word pattern183[] = {
     {0xd100c3ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -21586,8 +21652,8 @@ constexpr Word pattern182[] = {
     {0x950c36b1U, 0xfc000000U},
     {0x96211d98U, 0xfc000000U},
 };
-constexpr Rule rule189{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern182, 55, 0}, .second = {},
+constexpr Rule rule191{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern183, 55, 0}, .second = {},
     .owner = "27ItemUseInventoryTransaction", .slot = 1, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21598,7 +21664,7 @@ constexpr Rule rule189{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern183[] = {
+constexpr Word pattern184[] = {
     {0xa9bc7bfdU, 0xffffffffU},
     {0xf9000bf7U, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
@@ -21712,8 +21778,8 @@ constexpr Word pattern183[] = {
     {0xa8c47bfdU, 0xffffffffU},
     {0x14fcdb22U, 0xfc000000U},
 };
-constexpr Rule rule190{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern183, 112, 0}, .second = {},
+constexpr Rule rule192{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern184, 112, 0}, .second = {},
     .owner = "27ItemUseInventoryTransaction", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21724,12 +21790,12 @@ constexpr Rule rule190{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern184[] = {
+constexpr Word pattern185[] = {
     {0x91004000U, 0xffffffffU},
     {0x17ffeb0bU, 0xfc000000U},
 };
-constexpr Rule rule191{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern184, 2, 0}, .second = {},
+constexpr Rule rule193{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern185, 2, 0}, .second = {},
     .owner = "27ItemUseInventoryTransaction", .slot = 4, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21740,12 +21806,12 @@ constexpr Rule rule191{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern185[] = {
+constexpr Word pattern186[] = {
     {0x528003c0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule192{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern185, 2, 0}, .second = {},
+constexpr Rule rule194{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern186, 2, 0}, .second = {},
     .owner = "26InventoryTransactionPacket", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21756,7 +21822,7 @@ constexpr Rule rule192{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern186[] = {
+constexpr Word pattern187[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xa90557f6U, 0xffffffffU},
@@ -21819,8 +21885,8 @@ constexpr Word pattern186[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x95b31f8eU, 0xfc000000U},
 };
-constexpr Rule rule193{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern186, 61, 0}, .second = {},
+constexpr Rule rule195{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern187, 61, 0}, .second = {},
     .owner = "26InventoryTransactionPacket", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21831,7 +21897,7 @@ constexpr Rule rule193{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule194{
+constexpr Rule rule196{
     .kind = Kind::VtableSlot, .first = {}, .body = {pattern88, 2, 0}, .second = {},
     .owner = "26InventoryTransactionPacket", .slot = 13, .branchWord = 0,
     .secondBranchWord = 0,
@@ -21843,8 +21909,8 @@ constexpr Rule rule194{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule196{
-    .kind = Kind::Direct, .first = {pattern179, 76, 0}, .body = {}, .second = {},
+constexpr Rule rule198{
+    .kind = Kind::Direct, .first = {pattern180, 76, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -21855,7 +21921,7 @@ constexpr Rule rule196{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern187[] = {
+constexpr Word pattern188[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa90467faU, 0xffffffffU},
@@ -22009,45 +22075,9 @@ constexpr Word pattern187[] = {
     {0x950f0852U, 0xfc000000U},
     {0x950f185cU, 0xfc000000U},
 };
-constexpr Rule rule195{
-    .kind = Kind::OwnedBranch, .first = {pattern179, 76, 0}, .body = {pattern187, 152, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 11,
-    .secondBranchWord = 0,
-    .dependency = &rule196, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule198{
-    .kind = Kind::Direct, .first = {pattern179, 76, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern188[] = {
-    {0xf9400429U, 0xffffffffU},
-    {0xf900043fU, 0xffffffffU},
-    {0xaa0003e8U, 0xffffffffU},
-    {0xf9400400U, 0xffffffffU},
-    {0xf9000509U, 0xffffffffU},
-    {0xb4000080U, 0xffffffffU},
-    {0xf9400008U, 0xffffffffU},
-    {0xf9404501U, 0xffffffffU},
-    {0xd61f0020U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
 constexpr Rule rule197{
-    .kind = Kind::OwnedBranch, .first = {pattern179, 76, 0}, .body = {pattern188, 10, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 14,
+    .kind = Kind::OwnedBranch, .first = {pattern180, 76, 0}, .body = {pattern188, 152, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 11,
     .secondBranchWord = 0,
     .dependency = &rule198, .offset = 0,
     .adrp = {0, 0},
@@ -22058,7 +22088,7 @@ constexpr Rule rule197{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Rule rule200{
-    .kind = Kind::Direct, .first = {pattern180, 12, 0}, .body = {}, .second = {},
+    .kind = Kind::Direct, .first = {pattern180, 76, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -22070,12 +22100,20 @@ constexpr Rule rule200{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern189[] = {
-    {0x91051000U, 0xffffffffU},
+    {0xf9400429U, 0xffffffffU},
+    {0xf900043fU, 0xffffffffU},
+    {0xaa0003e8U, 0xffffffffU},
+    {0xf9400400U, 0xffffffffU},
+    {0xf9000509U, 0xffffffffU},
+    {0xb4000080U, 0xffffffffU},
+    {0xf9400008U, 0xffffffffU},
+    {0xf9404501U, 0xffffffffU},
+    {0xd61f0020U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
 constexpr Rule rule199{
-    .kind = Kind::OwnedBranch, .first = {pattern180, 12, 0}, .body = {pattern189, 2, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 5,
+    .kind = Kind::OwnedBranch, .first = {pattern180, 76, 0}, .body = {pattern189, 10, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 14,
     .secondBranchWord = 0,
     .dependency = &rule200, .offset = 0,
     .adrp = {0, 0},
@@ -22086,8 +22124,8 @@ constexpr Rule rule199{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Rule rule202{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern183, 112, 0}, .second = {},
-    .owner = "27ItemUseInventoryTransaction", .slot = 3, .branchWord = 0,
+    .kind = Kind::Direct, .first = {pattern181, 12, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
@@ -22098,11 +22136,12 @@ constexpr Rule rule202{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern190[] = {
-    {0x14000001U, 0xfc000000U},
+    {0x91051000U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
 };
 constexpr Rule rule201{
-    .kind = Kind::OwnedBranch, .first = {pattern183, 112, 0}, .body = {pattern190, 1, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 45,
+    .kind = Kind::OwnedBranch, .first = {pattern181, 12, 0}, .body = {pattern190, 2, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 5,
     .secondBranchWord = 0,
     .dependency = &rule202, .offset = 0,
     .adrp = {0, 0},
@@ -22112,7 +22151,34 @@ constexpr Rule rule201{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
+constexpr Rule rule204{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern184, 112, 0}, .second = {},
+    .owner = "27ItemUseInventoryTransaction", .slot = 3, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
 constexpr Word pattern191[] = {
+    {0x14000001U, 0xfc000000U},
+};
+constexpr Rule rule203{
+    .kind = Kind::OwnedBranch, .first = {pattern184, 112, 0}, .body = {pattern191, 1, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 45,
+    .secondBranchWord = 0,
+    .dependency = &rule204, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern192[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -22301,8 +22367,8 @@ constexpr Word pattern191[] = {
     {0xaa1403e0U, 0xffffffffU},
     {0x950c4e83U, 0xfc000000U},
 };
-constexpr Rule rule203{
-    .kind = Kind::Direct, .first = {pattern191, 187, 0}, .body = {}, .second = {},
+constexpr Rule rule205{
+    .kind = Kind::Direct, .first = {pattern192, 187, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -22313,7 +22379,7 @@ constexpr Rule rule203{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern192[] = {
+constexpr Word pattern193[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -22338,8 +22404,8 @@ constexpr Word pattern192[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule204{
-    .kind = Kind::Direct, .first = {pattern192, 23, 0}, .body = {}, .second = {},
+constexpr Rule rule206{
+    .kind = Kind::Direct, .first = {pattern193, 23, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -22350,7 +22416,7 @@ constexpr Rule rule204{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern193[] = {
+constexpr Word pattern194[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -22389,8 +22455,8 @@ constexpr Word pattern193[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0x14983729U, 0xfc000000U},
 };
-constexpr Rule rule205{
-    .kind = Kind::Direct, .first = {pattern193, 37, 0}, .body = {}, .second = {},
+constexpr Rule rule207{
+    .kind = Kind::Direct, .first = {pattern194, 37, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -22401,7 +22467,7 @@ constexpr Rule rule205{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern194[] = {
+constexpr Word pattern195[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -22442,8 +22508,8 @@ constexpr Word pattern194[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0x15c1bfadU, 0xfc000000U},
 };
-constexpr Rule rule206{
-    .kind = Kind::Direct, .first = {pattern194, 39, 0}, .body = {}, .second = {},
+constexpr Rule rule208{
+    .kind = Kind::Direct, .first = {pattern195, 39, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -22454,7 +22520,7 @@ constexpr Rule rule206{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule207{
+constexpr Rule rule209{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "26InventoryTransactionPacket", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -22466,7 +22532,7 @@ constexpr Rule rule207{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern195[] = {
+constexpr Word pattern196[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xfd002be8U, 0xffffffffU},
     {0xa905fbfdU, 0xffffffffU},
@@ -22724,8 +22790,8 @@ constexpr Word pattern195[] = {
     {0x12000008U, 0xffffffffU},
     {0x6b08013fU, 0xffffffffU},
 };
-constexpr Rule rule208{
-    .kind = Kind::Direct, .first = {pattern195, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule210{
+    .kind = Kind::Direct, .first = {pattern196, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -22736,7 +22802,7 @@ constexpr Rule rule208{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern196[] = {
+constexpr Word pattern197[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xa9016ffcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -22994,8 +23060,8 @@ constexpr Word pattern196[] = {
     {0x97e2864cU, 0xfc000000U},
     {0x2a0003e1U, 0xffffffffU},
 };
-constexpr Rule rule209{
-    .kind = Kind::Direct, .first = {pattern196, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule211{
+    .kind = Kind::Direct, .first = {pattern197, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -23006,7 +23072,7 @@ constexpr Rule rule209{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern197[] = {
+constexpr Word pattern198[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -23264,8 +23330,8 @@ constexpr Word pattern197[] = {
     {0x97c1c22aU, 0xfc000000U},
     {0x97c1c229U, 0xfc000000U},
 };
-constexpr Rule rule210{
-    .kind = Kind::Direct, .first = {pattern197, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule212{
+    .kind = Kind::Direct, .first = {pattern198, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -23276,7 +23342,7 @@ constexpr Rule rule210{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern198[] = {
+constexpr Word pattern199[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xa9067bfdU, 0xffffffffU},
     {0xa90757f6U, 0xffffffffU},
@@ -23361,8 +23427,8 @@ constexpr Word pattern198[] = {
     {0x95c084e9U, 0xfc000000U},
     {0x95c084eeU, 0xfc000000U},
 };
-constexpr Rule rule211{
-    .kind = Kind::Direct, .first = {pattern198, 83, 0}, .body = {}, .second = {},
+constexpr Rule rule213{
+    .kind = Kind::Direct, .first = {pattern199, 83, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -23373,7 +23439,7 @@ constexpr Rule rule211{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern199[] = {
+constexpr Word pattern200[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -23407,8 +23473,8 @@ constexpr Word pattern199[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule212{
-    .kind = Kind::Direct, .first = {pattern199, 32, 0}, .body = {}, .second = {},
+constexpr Rule rule214{
+    .kind = Kind::Direct, .first = {pattern200, 32, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -23419,7 +23485,7 @@ constexpr Rule rule212{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule213{
+constexpr Rule rule215{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "19HudScreenController", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -23431,7 +23497,7 @@ constexpr Rule rule213{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule214{
+constexpr Rule rule216{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "25ClientInstanceScreenModel", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -23443,7 +23509,7 @@ constexpr Rule rule214{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern200[] = {
+constexpr Word pattern201[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -23460,8 +23526,8 @@ constexpr Word pattern200[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule216{
-    .kind = Kind::Direct, .first = {pattern200, 15, 0}, .body = {}, .second = {},
+constexpr Rule rule218{
+    .kind = Kind::Direct, .first = {pattern201, 15, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -23472,11 +23538,11 @@ constexpr Rule rule216{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule215{
-    .kind = Kind::OwnedBranch, .first = {pattern200, 15, 0}, .body = {pattern83, 138, 0}, .second = {},
+constexpr Rule rule217{
+    .kind = Kind::OwnedBranch, .first = {pattern201, 15, 0}, .body = {pattern83, 138, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 5,
     .secondBranchWord = 0,
-    .dependency = &rule216, .offset = 0,
+    .dependency = &rule218, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -23484,7 +23550,7 @@ constexpr Rule rule215{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern201[] = {
+constexpr Word pattern202[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -23504,8 +23570,8 @@ constexpr Word pattern201[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule219{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern201, 18, 0}, .second = {},
+constexpr Rule rule221{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern202, 18, 0}, .second = {},
     .owner = "22ItemStackRequestPacket", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -23516,7 +23582,7 @@ constexpr Rule rule219{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern202[] = {
+constexpr Word pattern203[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -23550,11 +23616,11 @@ constexpr Word pattern202[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule218{
-    .kind = Kind::OwnedBranch, .first = {pattern201, 18, 0}, .body = {pattern202, 32, 0}, .second = {},
+constexpr Rule rule220{
+    .kind = Kind::OwnedBranch, .first = {pattern202, 18, 0}, .body = {pattern203, 32, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 10,
     .secondBranchWord = 0,
-    .dependency = &rule219, .offset = 0,
+    .dependency = &rule221, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -23562,7 +23628,7 @@ constexpr Rule rule218{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern203[] = {
+constexpr Word pattern204[] = {
     {0xb40002c1U, 0xffffffffU},
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
@@ -23614,11 +23680,11 @@ constexpr Word pattern203[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0x152b4869U, 0xfc000000U},
 };
-constexpr Rule rule217{
-    .kind = Kind::OwnedBranch, .first = {pattern202, 32, 0}, .body = {pattern203, 50, 0}, .second = {},
+constexpr Rule rule219{
+    .kind = Kind::OwnedBranch, .first = {pattern203, 32, 0}, .body = {pattern204, 50, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 20,
     .secondBranchWord = 0,
-    .dependency = &rule218, .offset = 0,
+    .dependency = &rule220, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -23626,7 +23692,7 @@ constexpr Rule rule217{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern204[] = {
+constexpr Word pattern205[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -23717,8 +23783,8 @@ constexpr Word pattern204[] = {
     {0x952b6ea4U, 0xfc000000U},
     {0x952b7eaeU, 0xfc000000U},
 };
-constexpr Rule rule220{
-    .kind = Kind::Direct, .first = {pattern204, 89, 0}, .body = {}, .second = {},
+constexpr Rule rule222{
+    .kind = Kind::Direct, .first = {pattern205, 89, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -23729,7 +23795,7 @@ constexpr Rule rule220{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern205[] = {
+constexpr Word pattern206[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -23818,8 +23884,8 @@ constexpr Word pattern205[] = {
     {0x952b6e4dU, 0xfc000000U},
     {0x952b7e57U, 0xfc000000U},
 };
-constexpr Rule rule221{
-    .kind = Kind::Direct, .first = {pattern205, 87, 0}, .body = {}, .second = {},
+constexpr Rule rule223{
+    .kind = Kind::Direct, .first = {pattern206, 87, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -23830,7 +23896,7 @@ constexpr Rule rule221{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern206[] = {
+constexpr Word pattern207[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
@@ -23875,8 +23941,8 @@ constexpr Word pattern206[] = {
     {0x964041c7U, 0xfc000000U},
     {0x964041c6U, 0xfc000000U},
 };
-constexpr Rule rule222{
-    .kind = Kind::Direct, .first = {pattern206, 43, 0}, .body = {}, .second = {},
+constexpr Rule rule224{
+    .kind = Kind::Direct, .first = {pattern207, 43, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -23887,7 +23953,7 @@ constexpr Rule rule222{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern207[] = {
+constexpr Word pattern208[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xf90013f5U, 0xffffffffU},
@@ -23933,8 +23999,8 @@ constexpr Word pattern207[] = {
     {0x9640424aU, 0xfc000000U},
     {0x96404249U, 0xfc000000U},
 };
-constexpr Rule rule223{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern207, 44, 0}, .second = {},
+constexpr Rule rule225{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern208, 44, 0}, .second = {},
     .owner = "27ItemStackRequestActionPlace", .slot = 1, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -23945,7 +24011,7 @@ constexpr Rule rule223{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern208[] = {
+constexpr Word pattern209[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xf90013f5U, 0xffffffffU},
@@ -23991,8 +24057,8 @@ constexpr Word pattern208[] = {
     {0x9640421eU, 0xfc000000U},
     {0x9640421dU, 0xfc000000U},
 };
-constexpr Rule rule224{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern208, 44, 0}, .second = {},
+constexpr Rule rule226{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern209, 44, 0}, .second = {},
     .owner = "26ItemStackRequestActionSwap", .slot = 1, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24003,7 +24069,7 @@ constexpr Rule rule224{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern209[] = {
+constexpr Word pattern210[] = {
     {0x90028208U, 0x9f00001fU},
     {0x912b6108U, 0xffc003ffU},
     {0xb900081fU, 0xffffffffU},
@@ -24016,8 +24082,8 @@ constexpr Word pattern209[] = {
     {0xf900181fU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule225{
-    .kind = Kind::Direct, .first = {pattern209, 11, 0}, .body = {}, .second = {},
+constexpr Rule rule227{
+    .kind = Kind::Direct, .first = {pattern210, 11, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24028,7 +24094,7 @@ constexpr Rule rule225{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern210[] = {
+constexpr Word pattern211[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -24080,44 +24146,8 @@ constexpr Word pattern210[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule226{
-    .kind = Kind::Direct, .first = {pattern210, 50, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule228{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern201, 18, 0}, .second = {},
-    .owner = "22ItemStackRequestPacket", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule227{
-    .kind = Kind::OwnedBranch, .first = {pattern201, 18, 0}, .body = {pattern202, 32, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 10,
-    .secondBranchWord = 0,
-    .dependency = &rule228, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule229{
-    .kind = Kind::Direct, .first = {pattern200, 15, 0}, .body = {}, .second = {},
+    .kind = Kind::Direct, .first = {pattern211, 50, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24129,7 +24159,7 @@ constexpr Rule rule229{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Rule rule230{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern201, 18, 0}, .second = {},
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern202, 18, 0}, .second = {},
     .owner = "22ItemStackRequestPacket", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24140,7 +24170,43 @@ constexpr Rule rule230{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern211[] = {
+constexpr Rule rule229{
+    .kind = Kind::OwnedBranch, .first = {pattern202, 18, 0}, .body = {pattern203, 32, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 10,
+    .secondBranchWord = 0,
+    .dependency = &rule230, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule231{
+    .kind = Kind::Direct, .first = {pattern201, 15, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule232{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern202, 18, 0}, .second = {},
+    .owner = "22ItemStackRequestPacket", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern212[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -24160,8 +24226,8 @@ constexpr Word pattern211[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0x15b30f9eU, 0xfc000000U},
 };
-constexpr Rule rule231{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern211, 18, 0}, .second = {},
+constexpr Rule rule233{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern212, 18, 0}, .second = {},
     .owner = "22ItemStackRequestPacket", .slot = 1, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24172,12 +24238,12 @@ constexpr Rule rule231{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern212[] = {
+constexpr Word pattern213[] = {
     {0x52801260U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule232{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern212, 2, 0}, .second = {},
+constexpr Rule rule234{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern213, 2, 0}, .second = {},
     .owner = "22ItemStackRequestPacket", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24188,7 +24254,7 @@ constexpr Rule rule232{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern213[] = {
+constexpr Word pattern214[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
@@ -24218,7 +24284,7 @@ constexpr Word pattern213[] = {
     {0xf9000bf7U, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
 };
-constexpr Word pattern214[] = {
+constexpr Word pattern215[] = {
     {0xb0004470U, 0x9f00001fU},
     {0xf9452211U, 0xffc003ffU},
     {0x91290210U, 0xffc003ffU},
@@ -24236,8 +24302,8 @@ constexpr Word pattern214[] = {
     {0x91296210U, 0xffc003ffU},
     {0xd61f0220U, 0xffffffffU},
 };
-constexpr Rule rule233{
-    .kind = Kind::Branch, .first = {pattern213, 28, 0}, .body = {pattern214, 16, 0}, .second = {},
+constexpr Rule rule235{
+    .kind = Kind::Branch, .first = {pattern214, 28, 0}, .body = {pattern215, 16, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24248,7 +24314,7 @@ constexpr Rule rule233{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern215[] = {
+constexpr Word pattern216[] = {
     {0x3940c3e8U, 0xffffffffU},
     {0xaa0003f4U, 0xffffffffU},
     {0x340000a8U, 0xffffffffU},
@@ -24266,7 +24332,7 @@ constexpr Word pattern215[] = {
     {0x54000061U, 0xffffffffU},
     {0xaa1403e0U, 0xffffffffU},
 };
-constexpr Word pattern216[] = {
+constexpr Word pattern217[] = {
     {0xb0004470U, 0x9f00001fU},
     {0xf9452a11U, 0xffc003ffU},
     {0x91294210U, 0xffc003ffU},
@@ -24284,8 +24350,8 @@ constexpr Word pattern216[] = {
     {0x9129a210U, 0xffc003ffU},
     {0xd61f0220U, 0xffffffffU},
 };
-constexpr Rule rule234{
-    .kind = Kind::Branch, .first = {pattern215, 16, 0}, .body = {pattern216, 16, 0}, .second = {},
+constexpr Rule rule236{
+    .kind = Kind::Branch, .first = {pattern216, 16, 0}, .body = {pattern217, 16, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24296,7 +24362,7 @@ constexpr Rule rule234{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern217[] = {
+constexpr Word pattern218[] = {
     {0xa9bb7bfdU, 0xffffffffU},
     {0xf9000bfcU, 0xffffffffU},
     {0xa9025ff8U, 0xffffffffU},
@@ -24318,8 +24384,8 @@ constexpr Word pattern217[] = {
     {0x90fc14c1U, 0x9f00001fU},
     {0x9119f821U, 0xffc003ffU},
 };
-constexpr Rule rule235{
-    .kind = Kind::Direct, .first = {pattern217, 20, 0}, .body = {}, .second = {},
+constexpr Rule rule237{
+    .kind = Kind::Direct, .first = {pattern218, 20, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24330,7 +24396,7 @@ constexpr Rule rule235{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern218[] = {
+constexpr Word pattern219[] = {
     {0x9002d1c8U, 0x9f00001fU},
     {0xb9409d09U, 0xffc003ffU},
     {0x3100053fU, 0xffffffffU},
@@ -24340,8 +24406,8 @@ constexpr Word pattern218[] = {
     {0xb9000809U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule236{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern218, 8, 0}, .second = {},
+constexpr Rule rule238{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern219, 8, 0}, .second = {},
     .owner = "16TypedClientNetIdI21ItemStackRequestIdTagiLi0EE", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24352,13 +24418,13 @@ constexpr Rule rule236{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern219[] = {
+constexpr Word pattern220[] = {
     {0xb9400828U, 0xffffffffU},
     {0xb9000808U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule237{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern219, 3, 0}, .second = {},
+constexpr Rule rule239{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern220, 3, 0}, .second = {},
     .owner = "16TypedClientNetIdI21ItemStackRequestIdTagiLi0EE", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24369,7 +24435,7 @@ constexpr Rule rule237{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern220[] = {
+constexpr Word pattern221[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa90457f6U, 0xffffffffU},
@@ -24496,8 +24562,8 @@ constexpr Word pattern220[] = {
     {0x952b9e51U, 0xfc000000U},
     {0x952bae5bU, 0xfc000000U},
 };
-constexpr Rule rule238{
-    .kind = Kind::Direct, .first = {pattern220, 125, 0}, .body = {}, .second = {},
+constexpr Rule rule240{
+    .kind = Kind::Direct, .first = {pattern221, 125, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24508,7 +24574,7 @@ constexpr Rule rule238{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern221[] = {
+constexpr Word pattern222[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xf90013f5U, 0xffffffffU},
@@ -24554,33 +24620,9 @@ constexpr Word pattern221[] = {
     {0x952bb41cU, 0xfc000000U},
     {0x952bc426U, 0xfc000000U},
 };
-constexpr Rule rule239{
-    .kind = Kind::Direct, .first = {pattern221, 44, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule240{
-    .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
-    .owner = "16TypedClientNetIdI21ItemStackRequestIdTagiLi0EE", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule241{
-    .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
-    .owner = "27ItemStackRequestActionPlace", .slot = 0, .branchWord = 0,
+    .kind = Kind::Direct, .first = {pattern222, 44, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
@@ -24592,7 +24634,7 @@ constexpr Rule rule241{
 };
 constexpr Rule rule242{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
-    .owner = "26ItemStackRequestActionSwap", .slot = 0, .branchWord = 0,
+    .owner = "16TypedClientNetIdI21ItemStackRequestIdTagiLi0EE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
@@ -24604,7 +24646,7 @@ constexpr Rule rule242{
 };
 constexpr Rule rule243{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
-    .owner = "22ItemStackRequestPacket", .slot = 0, .branchWord = 0,
+    .owner = "27ItemStackRequestActionPlace", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
@@ -24615,7 +24657,31 @@ constexpr Rule rule243{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Rule rule244{
-    .kind = Kind::Data, .first = {pattern218, 8, 0}, .body = {}, .second = {pattern220, 125, 0},
+    .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
+    .owner = "26ItemStackRequestActionSwap", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule245{
+    .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
+    .owner = "22ItemStackRequestPacket", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule246{
+    .kind = Kind::Data, .first = {pattern219, 8, 0}, .body = {}, .second = {pattern221, 125, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24626,8 +24692,8 @@ constexpr Rule rule244{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule245{
-    .kind = Kind::Data, .first = {pattern204, 89, 0}, .body = {}, .second = {pattern205, 87, 0},
+constexpr Rule rule247{
+    .kind = Kind::Data, .first = {pattern205, 89, 0}, .body = {}, .second = {pattern206, 87, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24638,7 +24704,7 @@ constexpr Rule rule245{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern222[] = {
+constexpr Word pattern223[] = {
     {0x3100051fU, 0xffffffffU},
     {0x91004269U, 0xffffffffU},
     {0xf90023e9U, 0xffffffffU},
@@ -24656,7 +24722,7 @@ constexpr Word pattern222[] = {
     {0x941cce5dU, 0xfc000000U},
     {0x91006320U, 0xffffffffU},
 };
-constexpr Word pattern223[] = {
+constexpr Word pattern224[] = {
     {0x3100051fU, 0xffffffffU},
     {0x91004269U, 0xffffffffU},
     {0xf90023e9U, 0xffffffffU},
@@ -24674,8 +24740,8 @@ constexpr Word pattern223[] = {
     {0x941cccd6U, 0xfc000000U},
     {0x91010320U, 0xffffffffU},
 };
-constexpr Rule rule246{
-    .kind = Kind::Data, .first = {pattern222, 16, 0}, .body = {}, .second = {pattern223, 16, 0},
+constexpr Rule rule248{
+    .kind = Kind::Data, .first = {pattern223, 16, 0}, .body = {}, .second = {pattern224, 16, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24686,7 +24752,7 @@ constexpr Rule rule246{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern224[] = {
+constexpr Word pattern225[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xa9077bfdU, 0xffffffffU},
     {0xa9084ff4U, 0xffffffffU},
@@ -24752,8 +24818,8 @@ constexpr Word pattern224[] = {
     {0x52800223U, 0xffffffffU},
     {0x94006aa1U, 0xfc000000U},
 };
-constexpr Rule rule247{
-    .kind = Kind::Direct, .first = {pattern224, 64, 0}, .body = {}, .second = {},
+constexpr Rule rule249{
+    .kind = Kind::Direct, .first = {pattern225, 64, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24764,7 +24830,7 @@ constexpr Rule rule247{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern225[] = {
+constexpr Word pattern226[] = {
     {0xa9bb7bfdU, 0xffffffffU},
     {0xa90167fcU, 0xffffffffU},
     {0xa9025ff8U, 0xffffffffU},
@@ -24798,8 +24864,8 @@ constexpr Word pattern225[] = {
     {0x37002040U, 0xffffffffU},
     {0x1400026bU, 0xffffffffU},
 };
-constexpr Rule rule248{
-    .kind = Kind::Direct, .first = {pattern225, 32, 0}, .body = {}, .second = {},
+constexpr Rule rule250{
+    .kind = Kind::Direct, .first = {pattern226, 32, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24810,7 +24876,7 @@ constexpr Rule rule248{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern226[] = {
+constexpr Word pattern227[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xf9002bf5U, 0xffffffffU},
@@ -24943,8 +25009,8 @@ constexpr Word pattern226[] = {
     {0x95a9f779U, 0xfc000000U},
     {0x95a9f77eU, 0xfc000000U},
 };
-constexpr Rule rule249{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern226, 131, 0}, .second = {},
+constexpr Rule rule251{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern227, 131, 0}, .second = {},
     .owner = "11LocalPlayer", .slot = 221, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24955,8 +25021,8 @@ constexpr Rule rule249{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule251{
-    .kind = Kind::Direct, .first = {pattern225, 32, 0}, .body = {}, .second = {},
+constexpr Rule rule253{
+    .kind = Kind::Direct, .first = {pattern226, 32, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -24967,7 +25033,7 @@ constexpr Rule rule251{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern227[] = {
+constexpr Word pattern228[] = {
     {0x3940e668U, 0xffffffffU},
     {0x71003d1fU, 0xffffffffU},
     {0x54000480U, 0xffffffffU},
@@ -24982,11 +25048,11 @@ constexpr Word pattern227[] = {
     {0x37001ec0U, 0xffffffffU},
     {0x3940e268U, 0xffffffffU},
 };
-constexpr Rule rule250{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern227, 13, 0}, .second = {},
+constexpr Rule rule252{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern228, 13, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule251, .offset = 1416,
+    .dependency = &rule253, .offset = 1416,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -24994,8 +25060,8 @@ constexpr Rule rule250{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule253{
-    .kind = Kind::Direct, .first = {pattern225, 32, 0}, .body = {}, .second = {},
+constexpr Rule rule255{
+    .kind = Kind::Direct, .first = {pattern226, 32, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -25006,14 +25072,14 @@ constexpr Rule rule253{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern228[] = {
+constexpr Word pattern229[] = {
     {0xd63f0100U, 0xffffffffU},
 };
-constexpr Rule rule252{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern228, 1, 0}, .second = {},
+constexpr Rule rule254{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern229, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule253, .offset = 1456,
+    .dependency = &rule255, .offset = 1456,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -25021,7 +25087,7 @@ constexpr Rule rule252{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern229[] = {
+constexpr Word pattern230[] = {
     {0x90fc4408U, 0x9f00001fU},
     {0x7900201fU, 0xffffffffU},
     {0xfd471900U, 0xffc003ffU},
@@ -25038,8 +25104,8 @@ constexpr Word pattern229[] = {
     {0xb9005008U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule254{
-    .kind = Kind::Direct, .first = {pattern229, 15, 0}, .body = {}, .second = {},
+constexpr Rule rule256{
+    .kind = Kind::Direct, .first = {pattern230, 15, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -25050,7 +25116,7 @@ constexpr Rule rule254{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule255{
+constexpr Rule rule257{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "14InteractPacket", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -25062,7 +25128,7 @@ constexpr Rule rule255{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern230[] = {
+constexpr Word pattern231[] = {
     {0xa9094ff4U, 0xffffffffU},
     {0x910203fdU, 0xffffffffU},
     {0xd53bd054U, 0xffffffffU},
@@ -25081,7 +25147,7 @@ constexpr Word pattern230[] = {
     {0x910003e1U, 0xffffffffU},
     {0x9521523eU, 0xfc000000U},
 };
-constexpr Word pattern231[] = {
+constexpr Word pattern232[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0x94000004U, 0xfc000000U},
@@ -25089,7 +25155,7 @@ constexpr Word pattern231[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Word pattern232[] = {
+constexpr Word pattern233[] = {
     {0xd53bd054U, 0xffffffffU},
     {0xaa0003f3U, 0xffffffffU},
     {0xf9401688U, 0xffffffffU},
@@ -25108,8 +25174,8 @@ constexpr Word pattern232[] = {
     {0x910003e1U, 0xffffffffU},
     {0x951a3bbcU, 0xfc000000U},
 };
-constexpr Rule rule256{
-    .kind = Kind::Branch, .first = {pattern230, 17, 0}, .body = {pattern231, 6, 0}, .second = {pattern232, 17, 0},
+constexpr Rule rule258{
+    .kind = Kind::Branch, .first = {pattern231, 17, 0}, .body = {pattern232, 6, 0}, .second = {pattern233, 17, 0},
     .owner = "", .slot = 0, .branchWord = 8,
     .secondBranchWord = 8,
     .dependency = nullptr, .offset = 0,
@@ -25120,7 +25186,7 @@ constexpr Rule rule256{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern233[] = {
+constexpr Word pattern234[] = {
     {0xb0fc4048U, 0x9f00001fU},
     {0x7900201fU, 0xffffffffU},
     {0xfd471900U, 0xffc003ffU},
@@ -25138,8 +25204,8 @@ constexpr Word pattern233[] = {
     {0xb9003008U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule257{
-    .kind = Kind::Direct, .first = {pattern233, 16, 0}, .body = {}, .second = {},
+constexpr Rule rule259{
+    .kind = Kind::Direct, .first = {pattern234, 16, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -25150,7 +25216,7 @@ constexpr Rule rule257{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule258{
+constexpr Rule rule260{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "20ContainerClosePacket", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -25162,7 +25228,7 @@ constexpr Rule rule258{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern234[] = {
+constexpr Word pattern235[] = {
     {0xd10603ffU, 0xffffffffU},
     {0x6d102bebU, 0xffffffffU},
     {0x6d1123e9U, 0xffffffffU},
@@ -25184,8 +25250,8 @@ constexpr Word pattern234[] = {
     {0x910242c0U, 0xffffffffU},
     {0x944f94eeU, 0xfc000000U},
 };
-constexpr Rule rule259{
-    .kind = Kind::Direct, .first = {pattern234, 20, 0}, .body = {}, .second = {},
+constexpr Rule rule261{
+    .kind = Kind::Direct, .first = {pattern235, 20, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -25196,7 +25262,7 @@ constexpr Rule rule259{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern235[] = {
+constexpr Word pattern236[] = {
     {0xa9bc7bfdU, 0xffffffffU},
     {0xa9015ff8U, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
@@ -25337,42 +25403,11 @@ constexpr Word pattern235[] = {
     {0xa8c47bfdU, 0xffffffffU},
     {0x140000e8U, 0xfc000000U},
 };
-constexpr Rule rule260{
-    .kind = Kind::Direct, .first = {pattern235, 139, 436}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule262{
-    .kind = Kind::Direct, .first = {pattern235, 139, 436}, .body = {}, .second = {},
+    .kind = Kind::Direct, .first = {pattern236, 139, 436}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern236[] = {
-    {0xaa1603e0U, 0xffffffffU},
-    {0x944f2f09U, 0xffffffffU},
-    {0xf9401261U, 0xffffffffU},
-    {0xbd400a60U, 0xffffffffU},
-    {0x94508848U, 0xffffffffU},
-};
-constexpr Rule rule261{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern236, 5, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = &rule262, .offset = -16,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -25381,7 +25416,7 @@ constexpr Rule rule261{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Rule rule264{
-    .kind = Kind::Direct, .first = {pattern234, 20, 0}, .body = {}, .second = {},
+    .kind = Kind::Direct, .first = {pattern236, 139, 436}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -25393,6 +25428,37 @@ constexpr Rule rule264{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern237[] = {
+    {0xaa1603e0U, 0xffffffffU},
+    {0x944f2f09U, 0xffffffffU},
+    {0xf9401261U, 0xffffffffU},
+    {0xbd400a60U, 0xffffffffU},
+    {0x94508848U, 0xffffffffU},
+};
+constexpr Rule rule263{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern237, 5, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = &rule264, .offset = -16,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule266{
+    .kind = Kind::Direct, .first = {pattern235, 20, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern238[] = {
     {0xbd4002a0U, 0xffffffffU},
     {0xbd18b260U, 0xffffffffU},
     {0xbd4006a0U, 0xffffffffU},
@@ -25461,11 +25527,11 @@ constexpr Word pattern237[] = {
     {0xfd000341U, 0xffffffffU},
     {0xbd192e62U, 0xffffffffU},
 };
-constexpr Rule rule263{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern237, 67, 0}, .second = {},
+constexpr Rule rule265{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern238, 67, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule264, .offset = 2708,
+    .dependency = &rule266, .offset = 2708,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -25473,7 +25539,7 @@ constexpr Rule rule263{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule266{
+constexpr Rule rule268{
     .kind = Kind::Direct, .first = {pattern40, 64, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -25485,7 +25551,7 @@ constexpr Rule rule266{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern238[] = {
+constexpr Word pattern239[] = {
     {0xf942b268U, 0xffffffffU},
     {0xbd4e7d09U, 0xffffffffU},
     {0xbd4e8900U, 0xffffffffU},
@@ -25494,11 +25560,11 @@ constexpr Word pattern238[] = {
     {0xbd4e850bU, 0xffffffffU},
     {0xbd4e9102U, 0xffffffffU},
 };
-constexpr Rule rule265{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern238, 7, 0}, .second = {},
+constexpr Rule rule267{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern239, 7, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule266, .offset = 104,
+    .dependency = &rule268, .offset = 104,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -25506,8 +25572,8 @@ constexpr Rule rule265{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule269{
-    .kind = Kind::Direct, .first = {pattern235, 139, 436}, .body = {}, .second = {},
+constexpr Rule rule271{
+    .kind = Kind::Direct, .first = {pattern236, 139, 436}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -25518,27 +25584,11 @@ constexpr Rule rule269{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule268{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern236, 5, 0}, .second = {},
+constexpr Rule rule270{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern237, 5, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule269, .offset = -16,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern239[] = {
-    {0xf942b000U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
-constexpr Rule rule267{
-    .kind = Kind::OwnedBranch, .first = {pattern236, 5, 0}, .body = {pattern239, 2, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 1,
-    .secondBranchWord = 0,
-    .dependency = &rule268, .offset = 0,
+    .dependency = &rule271, .offset = -16,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -25547,6 +25597,22 @@ constexpr Rule rule267{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern240[] = {
+    {0xf942b000U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule269{
+    .kind = Kind::OwnedBranch, .first = {pattern237, 5, 0}, .body = {pattern240, 2, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 1,
+    .secondBranchWord = 0,
+    .dependency = &rule270, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern241[] = {
     {0xd10603ffU, 0xffffffffU},
     {0x6d102bebU, 0xffffffffU},
     {0x6d1123e9U, 0xffffffffU},
@@ -25804,35 +25870,8 @@ constexpr Word pattern240[] = {
     {0xf940016bU, 0xffffffffU},
     {0xb100057fU, 0xffffffffU},
 };
-constexpr Rule rule271{
-    .kind = Kind::Direct, .first = {pattern240, 256, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern241[] = {
-    {0xaa1503e0U, 0xffffffffU},
-};
-constexpr Rule rule270{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern241, 1, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = &rule271, .offset = 348,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule273{
-    .kind = Kind::Direct, .first = {pattern240, 256, 0}, .body = {}, .second = {},
+    .kind = Kind::Direct, .first = {pattern241, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -25844,13 +25883,25 @@ constexpr Rule rule273{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern242[] = {
-    {0xaa0003e2U, 0xffffffffU},
+    {0xaa1503e0U, 0xffffffffU},
 };
 constexpr Rule rule272{
     .kind = Kind::DerivedWindow, .first = {}, .body = {pattern242, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule273, .offset = 2364,
+    .dependency = &rule273, .offset = 348,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule275{
+    .kind = Kind::Direct, .first = {pattern241, 256, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -25859,6 +25910,21 @@ constexpr Rule rule272{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern243[] = {
+    {0xaa0003e2U, 0xffffffffU},
+};
+constexpr Rule rule274{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern243, 1, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = &rule275, .offset = 2364,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern244[] = {
     {0xd104c3ffU, 0xffffffffU},
     {0x6d0d2bebU, 0xffffffffU},
     {0x6d0e23e9U, 0xffffffffU},
@@ -25990,35 +26056,8 @@ constexpr Word pattern243[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x95e38dc6U, 0xfc000000U},
 };
-constexpr Rule rule275{
-    .kind = Kind::Direct, .first = {pattern243, 130, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern244[] = {
-    {0x2d460c04U, 0xffffffffU},
-};
-constexpr Rule rule274{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern244, 1, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = &rule275, .offset = 72,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule276{
-    .kind = Kind::Direct, .first = {pattern243, 130, 0}, .body = {}, .second = {},
+constexpr Rule rule277{
+    .kind = Kind::Direct, .first = {pattern244, 130, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -26030,6 +26069,33 @@ constexpr Rule rule276{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern245[] = {
+    {0x2d460c04U, 0xffffffffU},
+};
+constexpr Rule rule276{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern245, 1, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = &rule277, .offset = 72,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule278{
+    .kind = Kind::Direct, .first = {pattern244, 130, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern246[] = {
     {0x52800020U, 0xffffffffU},
     {0x958ba071U, 0xfc000000U},
     {0xf00560e8U, 0x9f00001fU},
@@ -26047,7 +26113,7 @@ constexpr Word pattern245[] = {
     {0xaa1703e0U, 0xffffffffU},
     {0x958ba050U, 0xfc000000U},
 };
-constexpr Word pattern246[] = {
+constexpr Word pattern247[] = {
     {0x34000328U, 0xffffffffU},
     {0x90063228U, 0x9f00001fU},
     {0x90063235U, 0x9f00001fU},
@@ -26065,8 +26131,8 @@ constexpr Word pattern246[] = {
     {0xf9400288U, 0xffffffffU},
     {0xaa1403e0U, 0xffffffffU},
 };
-constexpr Rule rule277{
-    .kind = Kind::Data, .first = {pattern245, 16, 0}, .body = {}, .second = {pattern246, 16, 0},
+constexpr Rule rule279{
+    .kind = Kind::Data, .first = {pattern246, 16, 0}, .body = {}, .second = {pattern247, 16, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -26077,7 +26143,7 @@ constexpr Rule rule277{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern247[] = {
+constexpr Word pattern248[] = {
     {0xd10283ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xa9056ffcU, 0xffffffffU},
@@ -26300,8 +26366,8 @@ constexpr Word pattern247[] = {
     {0x95f99051U, 0xfc000000U},
     {0x95f99056U, 0xfc000000U},
 };
-constexpr Rule rule279{
-    .kind = Kind::Direct, .first = {pattern247, 221, 0}, .body = {}, .second = {},
+constexpr Rule rule281{
+    .kind = Kind::Direct, .first = {pattern248, 221, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -26312,14 +26378,14 @@ constexpr Rule rule279{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern248[] = {
+constexpr Word pattern249[] = {
     {0xf9400676U, 0xffffffffU},
 };
-constexpr Rule rule278{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern248, 1, 0}, .second = {},
+constexpr Rule rule280{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern249, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule279, .offset = 140,
+    .dependency = &rule281, .offset = 140,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -26327,7 +26393,7 @@ constexpr Rule rule278{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern249[] = {
+constexpr Word pattern250[] = {
     {0xd10583ffU, 0xffffffffU},
     {0x6d0c3befU, 0xffffffffU},
     {0x6d0d33edU, 0xffffffffU},
@@ -26585,8 +26651,8 @@ constexpr Word pattern249[] = {
     {0xbc1b43adU, 0xffffffffU},
     {0x2d342fa0U, 0xffffffffU},
 };
-constexpr Rule rule281{
-    .kind = Kind::Direct, .first = {pattern249, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule283{
+    .kind = Kind::Direct, .first = {pattern250, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -26597,14 +26663,14 @@ constexpr Rule rule281{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern250[] = {
+constexpr Word pattern251[] = {
     {0xf9401708U, 0xffffffffU},
 };
-constexpr Rule rule280{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern250, 1, 0}, .second = {},
+constexpr Rule rule282{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern251, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule281, .offset = 2212,
+    .dependency = &rule283, .offset = 2212,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -26612,7 +26678,7 @@ constexpr Rule rule280{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern251[] = {
+constexpr Word pattern252[] = {
     {0xd10303ffU, 0xffffffffU},
     {0xfd0033eaU, 0xffffffffU},
     {0x6d0723e9U, 0xffffffffU},
@@ -26870,8 +26936,8 @@ constexpr Word pattern251[] = {
     {0xbd007a60U, 0xffffffffU},
     {0xbd404a81U, 0xffffffffU},
 };
-constexpr Rule rule283{
-    .kind = Kind::Direct, .first = {pattern251, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule285{
+    .kind = Kind::Direct, .first = {pattern252, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -26882,14 +26948,14 @@ constexpr Rule rule283{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern252[] = {
+constexpr Word pattern253[] = {
     {0x39408268U, 0xffffffffU},
 };
-constexpr Rule rule282{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern252, 1, 0}, .second = {},
+constexpr Rule rule284{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern253, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule283, .offset = 832,
+    .dependency = &rule285, .offset = 832,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -26897,7 +26963,7 @@ constexpr Rule rule282{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern253[] = {
+constexpr Word pattern254[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf5U, 0xffffffffU},
@@ -26958,8 +27024,8 @@ constexpr Word pattern253[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x95e6c5e9U, 0xfc000000U},
 };
-constexpr Rule rule284{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern253, 59, 0}, .second = {},
+constexpr Rule rule286{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern254, 59, 0}, .second = {},
     .owner = "14ClientInstance", .slot = 201, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -26970,7 +27036,7 @@ constexpr Rule rule284{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern254[] = {
+constexpr Word pattern255[] = {
     {0xd10303ffU, 0xffffffffU},
     {0xa9097bfdU, 0xffffffffU},
     {0xf90053f5U, 0xffffffffU},
@@ -27035,8 +27101,8 @@ constexpr Word pattern254[] = {
     {0x95a2df3cU, 0xfc000000U},
     {0x95a2df41U, 0xfc000000U},
 };
-constexpr Rule rule285{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern254, 63, 0}, .second = {},
+constexpr Rule rule287{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern255, 63, 0}, .second = {},
     .owner = "7Options", .slot = 125, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -27047,8 +27113,8 @@ constexpr Rule rule285{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule287{
-    .kind = Kind::CallIdentity, .first = {pattern111, 76, 0}, .body = {pattern112, 5, 0}, .second = {},
+constexpr Rule rule289{
+    .kind = Kind::CallIdentity, .first = {pattern112, 76, 0}, .body = {pattern113, 5, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 30,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -27058,28 +27124,12 @@ constexpr Rule rule287{
     .writable = false,
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule286{
-    .kind = Kind::OwnedBranch, .first = {pattern111, 76, 0}, .body = {pattern112, 5, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 30,
-    .secondBranchWord = 0,
-    .dependency = &rule287, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern255[] = {
-    {0xb903481fU, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
 };
 constexpr Rule rule288{
-    .kind = Kind::Direct, .first = {pattern255, 2, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
+    .kind = Kind::OwnedBranch, .first = {pattern112, 76, 0}, .body = {pattern113, 5, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 30,
     .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
+    .dependency = &rule289, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -27088,12 +27138,11 @@ constexpr Rule rule288{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern256[] = {
-    {0x52800048U, 0xffffffffU},
-    {0xb9034808U, 0xffffffffU},
+    {0xb903481fU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule289{
-    .kind = Kind::Direct, .first = {pattern256, 3, 0}, .body = {}, .second = {},
+constexpr Rule rule290{
+    .kind = Kind::Direct, .first = {pattern256, 2, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -27105,6 +27154,23 @@ constexpr Rule rule289{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern257[] = {
+    {0x52800048U, 0xffffffffU},
+    {0xb9034808U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule291{
+    .kind = Kind::Direct, .first = {pattern257, 3, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern258[] = {
     {0xb9434808U, 0xffffffffU},
     {0xb903481fU, 0xffffffffU},
     {0x7100091fU, 0xffffffffU},
@@ -27120,8 +27186,8 @@ constexpr Word pattern257[] = {
     {0x155f9ae3U, 0xfc000000U},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule290{
-    .kind = Kind::Direct, .first = {pattern257, 14, 0}, .body = {}, .second = {},
+constexpr Rule rule292{
+    .kind = Kind::Direct, .first = {pattern258, 14, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -27132,7 +27198,7 @@ constexpr Rule rule290{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern258[] = {
+constexpr Word pattern259[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa9034ff4U, 0xffffffffU},
@@ -27196,12 +27262,12 @@ constexpr Word pattern258[] = {
     {0x952fc2b0U, 0xfc000000U},
     {0x952fc2b5U, 0xfc000000U},
 };
-constexpr Word pattern259[] = {
+constexpr Word pattern260[] = {
     {0x390d141fU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule292{
-    .kind = Kind::CallIdentity, .first = {pattern258, 62, 0}, .body = {pattern259, 2, 0}, .second = {},
+constexpr Rule rule294{
+    .kind = Kind::CallIdentity, .first = {pattern259, 62, 0}, .body = {pattern260, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 17,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -27212,11 +27278,11 @@ constexpr Rule rule292{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule291{
-    .kind = Kind::OwnedBranch, .first = {pattern258, 62, 0}, .body = {pattern259, 2, 0}, .second = {},
+constexpr Rule rule293{
+    .kind = Kind::OwnedBranch, .first = {pattern259, 62, 0}, .body = {pattern260, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 17,
     .secondBranchWord = 0,
-    .dependency = &rule292, .offset = 0,
+    .dependency = &rule294, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -27224,7 +27290,7 @@ constexpr Rule rule291{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern260[] = {
+constexpr Word pattern261[] = {
     {0xd102c3ffU, 0xffffffffU},
     {0xfd003beaU, 0xffffffffU},
     {0x6d07a3e9U, 0xffffffffU},
@@ -27333,47 +27399,14 @@ constexpr Word pattern260[] = {
     {0x952fc2eeU, 0xfc000000U},
     {0x952fc2f3U, 0xfc000000U},
 };
-constexpr Word pattern261[] = {
+constexpr Word pattern262[] = {
     {0x52800028U, 0xffffffffU},
     {0x390d1408U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule294{
-    .kind = Kind::CallIdentity, .first = {pattern260, 107, 0}, .body = {pattern261, 3, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 77,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule293{
-    .kind = Kind::OwnedBranch, .first = {pattern260, 107, 0}, .body = {pattern261, 3, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 77,
-    .secondBranchWord = 0,
-    .dependency = &rule294, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern262[] = {
-    {0xbd400020U, 0xffffffffU},
-    {0xbd029800U, 0xffffffffU},
-    {0xbd400420U, 0xffffffffU},
-    {0xbd029c00U, 0xffffffffU},
-    {0xbd400820U, 0xffffffffU},
-    {0xbd02a000U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
 constexpr Rule rule296{
-    .kind = Kind::CallIdentity, .first = {pattern260, 107, 0}, .body = {pattern262, 7, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 70,
+    .kind = Kind::CallIdentity, .first = {pattern261, 107, 0}, .body = {pattern262, 3, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 77,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
@@ -27384,8 +27417,8 @@ constexpr Rule rule296{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Rule rule295{
-    .kind = Kind::OwnedBranch, .first = {pattern260, 107, 0}, .body = {pattern262, 7, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 70,
+    .kind = Kind::OwnedBranch, .first = {pattern261, 107, 0}, .body = {pattern262, 3, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 77,
     .secondBranchWord = 0,
     .dependency = &rule296, .offset = 0,
     .adrp = {0, 0},
@@ -27397,16 +27430,16 @@ constexpr Rule rule295{
 };
 constexpr Word pattern263[] = {
     {0xbd400020U, 0xffffffffU},
-    {0xbd02b000U, 0xffffffffU},
+    {0xbd029800U, 0xffffffffU},
     {0xbd400420U, 0xffffffffU},
-    {0xbd02b400U, 0xffffffffU},
+    {0xbd029c00U, 0xffffffffU},
     {0xbd400820U, 0xffffffffU},
-    {0xbd02b800U, 0xffffffffU},
+    {0xbd02a000U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
 constexpr Rule rule298{
-    .kind = Kind::CallIdentity, .first = {pattern260, 107, 0}, .body = {pattern263, 7, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 65,
+    .kind = Kind::CallIdentity, .first = {pattern261, 107, 0}, .body = {pattern263, 7, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 70,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
@@ -27417,8 +27450,8 @@ constexpr Rule rule298{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Rule rule297{
-    .kind = Kind::OwnedBranch, .first = {pattern260, 107, 0}, .body = {pattern263, 7, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 65,
+    .kind = Kind::OwnedBranch, .first = {pattern261, 107, 0}, .body = {pattern263, 7, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 70,
     .secondBranchWord = 0,
     .dependency = &rule298, .offset = 0,
     .adrp = {0, 0},
@@ -27430,16 +27463,16 @@ constexpr Rule rule297{
 };
 constexpr Word pattern264[] = {
     {0xbd400020U, 0xffffffffU},
-    {0xbd02a400U, 0xffffffffU},
+    {0xbd02b000U, 0xffffffffU},
     {0xbd400420U, 0xffffffffU},
-    {0xbd02a800U, 0xffffffffU},
+    {0xbd02b400U, 0xffffffffU},
     {0xbd400820U, 0xffffffffU},
-    {0xbd02ac00U, 0xffffffffU},
+    {0xbd02b800U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
 constexpr Rule rule300{
-    .kind = Kind::CallIdentity, .first = {pattern260, 107, 0}, .body = {pattern264, 7, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 75,
+    .kind = Kind::CallIdentity, .first = {pattern261, 107, 0}, .body = {pattern264, 7, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 65,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
@@ -27450,8 +27483,8 @@ constexpr Rule rule300{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Rule rule299{
-    .kind = Kind::OwnedBranch, .first = {pattern260, 107, 0}, .body = {pattern264, 7, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 75,
+    .kind = Kind::OwnedBranch, .first = {pattern261, 107, 0}, .body = {pattern264, 7, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 65,
     .secondBranchWord = 0,
     .dependency = &rule300, .offset = 0,
     .adrp = {0, 0},
@@ -27461,8 +27494,41 @@ constexpr Rule rule299{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
+constexpr Word pattern265[] = {
+    {0xbd400020U, 0xffffffffU},
+    {0xbd02a400U, 0xffffffffU},
+    {0xbd400420U, 0xffffffffU},
+    {0xbd02a800U, 0xffffffffU},
+    {0xbd400820U, 0xffffffffU},
+    {0xbd02ac00U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule302{
+    .kind = Kind::CallIdentity, .first = {pattern261, 107, 0}, .body = {pattern265, 7, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 75,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
 constexpr Rule rule301{
-    .kind = Kind::Direct, .first = {pattern217, 20, 0}, .body = {}, .second = {},
+    .kind = Kind::OwnedBranch, .first = {pattern261, 107, 0}, .body = {pattern265, 7, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 75,
+    .secondBranchWord = 0,
+    .dependency = &rule302, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule303{
+    .kind = Kind::Direct, .first = {pattern218, 20, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -27473,7 +27539,7 @@ constexpr Rule rule301{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule302{
+constexpr Rule rule304{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "21PlayerAuthInputPacket", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -27485,7 +27551,7 @@ constexpr Rule rule302{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern265[] = {
+constexpr Word pattern266[] = {
     {0xd10303ffU, 0xffffffffU},
     {0xa9067bfdU, 0xffffffffU},
     {0xf9003bfbU, 0xffffffffU},
@@ -27743,8 +27809,8 @@ constexpr Word pattern265[] = {
     {0x540000a0U, 0xffffffffU},
     {0xf85f8ecaU, 0xffffffffU},
 };
-constexpr Rule rule303{
-    .kind = Kind::VtableSlot, .first = {pattern265, 256, 0}, .body = {pattern265, 256, 0}, .second = {},
+constexpr Rule rule305{
+    .kind = Kind::VtableSlot, .first = {pattern266, 256, 0}, .body = {pattern266, 256, 0}, .second = {},
     .owner = "12BlockPalette", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -27755,7 +27821,7 @@ constexpr Rule rule303{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern266[] = {
+constexpr Word pattern267[] = {
     {0xf9401a81U, 0xffffffffU},
     {0x9100c3e0U, 0xffffffffU},
     {0xaa1303e2U, 0xffffffffU},
@@ -27776,7 +27842,7 @@ constexpr Word pattern266[] = {
     {0xeb09011fU, 0xffffffffU},
     {0x54000621U, 0xffffffffU},
 };
-constexpr Word pattern267[] = {
+constexpr Word pattern268[] = {
     {0xfc190fe8U, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9026ffcU, 0xffffffffU},
@@ -27874,8 +27940,8 @@ constexpr Word pattern267[] = {
     {0xf9400008U, 0xffffffffU},
     {0xf9402508U, 0xffffffffU},
 };
-constexpr Rule rule304{
-    .kind = Kind::Branch, .first = {pattern266, 19, 0}, .body = {pattern267, 96, 0}, .second = {},
+constexpr Rule rule306{
+    .kind = Kind::Branch, .first = {pattern267, 19, 0}, .body = {pattern268, 96, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 7,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -27886,7 +27952,7 @@ constexpr Rule rule304{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern268[] = {
+constexpr Word pattern269[] = {
     {0xbd4116e9U, 0xffffffffU},
     {0xbd411aeaU, 0xffffffffU},
     {0xbd4122ebU, 0xffffffffU},
@@ -27906,7 +27972,7 @@ constexpr Word pattern268[] = {
     {0x54fff641U, 0xffffffffU},
     {0x14000015U, 0xffffffffU},
 };
-constexpr Word pattern269[] = {
+constexpr Word pattern270[] = {
     {0x6db92bebU, 0xffffffffU},
     {0x6d0123e9U, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
@@ -28012,8 +28078,8 @@ constexpr Word pattern269[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule305{
-    .kind = Kind::Branch, .first = {pattern268, 18, 0}, .body = {pattern269, 104, 0}, .second = {},
+constexpr Rule rule307{
+    .kind = Kind::Branch, .first = {pattern269, 18, 0}, .body = {pattern270, 104, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 12,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -28024,7 +28090,7 @@ constexpr Rule rule305{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern270[] = {
+constexpr Word pattern271[] = {
     {0x94000000U, 0xfc000000U},
     {0xf9400008U, 0xffffffffU},
     {0xaa0003f7U, 0xffffffffU},
@@ -28047,7 +28113,7 @@ constexpr Word pattern270[] = {
     {0x9100c3e0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Word pattern271[] = {
+constexpr Word pattern272[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -28067,7 +28133,7 @@ constexpr Word pattern271[] = {
     {0xaa1403e0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Word pattern272[] = {
+constexpr Word pattern273[] = {
     {0x7901b27fU, 0xffffffffU},
     {0xfd007a60U, 0xffffffffU},
     {0x9103e260U, 0xffffffffU},
@@ -28091,8 +28157,8 @@ constexpr Word pattern272[] = {
     {0xa9414ff4U, 0xffffffffU},
     {0xa8c27bfdU, 0xffffffffU},
 };
-constexpr Rule rule306{
-    .kind = Kind::Branch, .first = {pattern270, 21, 0}, .body = {pattern271, 18, 0}, .second = {pattern272, 22, 0},
+constexpr Rule rule308{
+    .kind = Kind::Branch, .first = {pattern271, 21, 0}, .body = {pattern272, 18, 0}, .second = {pattern273, 22, 0},
     .owner = "", .slot = 0, .branchWord = 9,
     .secondBranchWord = 11,
     .dependency = nullptr, .offset = 0,
@@ -28103,7 +28169,7 @@ constexpr Rule rule306{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern273[] = {
+constexpr Word pattern274[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -28132,8 +28198,8 @@ constexpr Word pattern273[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule307{
-    .kind = Kind::Direct, .first = {pattern273, 27, 0}, .body = {}, .second = {},
+constexpr Rule rule309{
+    .kind = Kind::Direct, .first = {pattern274, 27, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -28144,7 +28210,7 @@ constexpr Rule rule307{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern274[] = {
+constexpr Word pattern275[] = {
     {0xd100c3ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -28181,8 +28247,8 @@ constexpr Word pattern274[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule308{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern274, 35, 0}, .second = {},
+constexpr Rule rule310{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern275, 35, 0}, .second = {},
     .owner = "9ItemStack", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -28193,7 +28259,7 @@ constexpr Rule rule308{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern275[] = {
+constexpr Word pattern276[] = {
     {0xb4000dc0U, 0xffffffffU},
     {0x90000001U, 0x9f00001fU},
     {0x91000021U, 0xffc003ffU},
@@ -28217,7 +28283,7 @@ constexpr Word pattern275[] = {
     {0xf9400108U, 0xffc003ffU},
     {0x1280001cU, 0xffffffffU},
 };
-constexpr Word pattern276[] = {
+constexpr Word pattern277[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa9034ff4U, 0xffffffffU},
@@ -28252,7 +28318,7 @@ constexpr Word pattern276[] = {
     {0x54ffff00U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Word pattern277[] = {
+constexpr Word pattern278[] = {
     {0x90000008U, 0x9f00001fU},
     {0xf9400108U, 0xffc003ffU},
     {0xf9408e60U, 0xffffffffU},
@@ -28278,8 +28344,8 @@ constexpr Word pattern277[] = {
     {0x54000ccbU, 0xffffffffU},
     {0x90000018U, 0x9f00001fU},
 };
-constexpr Rule rule309{
-    .kind = Kind::Branch, .first = {pattern275, 22, 0}, .body = {pattern276, 33, 0}, .second = {pattern277, 24, 0},
+constexpr Rule rule311{
+    .kind = Kind::Branch, .first = {pattern276, 22, 0}, .body = {pattern277, 33, 0}, .second = {pattern278, 24, 0},
     .owner = "", .slot = 0, .branchWord = 11,
     .secondBranchWord = 9,
     .dependency = nullptr, .offset = 0,
@@ -28290,7 +28356,7 @@ constexpr Rule rule309{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern278[] = {
+constexpr Word pattern279[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xfd0013e8U, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
@@ -28326,8 +28392,8 @@ constexpr Word pattern278[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule310{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern278, 34, 0}, .second = {},
+constexpr Rule rule312{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern279, 34, 0}, .second = {},
     .owner = "24MinecraftUIRenderContext", .slot = 16, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -28338,7 +28404,7 @@ constexpr Rule rule310{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern279[] = {
+constexpr Word pattern280[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -28375,8 +28441,8 @@ constexpr Word pattern279[] = {
     {0xaa1503e0U, 0xffffffffU},
     {0x950e5539U, 0xfc000000U},
 };
-constexpr Rule rule312{
-    .kind = Kind::Direct, .first = {pattern279, 35, 0}, .body = {}, .second = {},
+constexpr Rule rule314{
+    .kind = Kind::Direct, .first = {pattern280, 35, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -28387,11 +28453,11 @@ constexpr Rule rule312{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule311{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern279, 35, 0}, .second = {},
+constexpr Rule rule313{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern280, 35, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule312, .offset = 0,
+    .dependency = &rule314, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -28399,7 +28465,7 @@ constexpr Rule rule311{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern280[] = {
+constexpr Word pattern281[] = {
     {0xd10243ffU, 0xffffffffU},
     {0x6d0523e9U, 0xffffffffU},
     {0xa9067bfdU, 0xffffffffU},
@@ -28620,8 +28686,8 @@ constexpr Word pattern280[] = {
     {0x957bbe5fU, 0xfc000000U},
     {0x957bbe64U, 0xfc000000U},
 };
-constexpr Rule rule313{
-    .kind = Kind::VtableSlot, .first = {pattern280, 219, 0}, .body = {pattern280, 219, 0}, .second = {},
+constexpr Rule rule315{
+    .kind = Kind::VtableSlot, .first = {pattern281, 219, 0}, .body = {pattern281, 219, 0}, .second = {},
     .owner = "11SoundEngine", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -28632,7 +28698,7 @@ constexpr Rule rule313{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern281[] = {
+constexpr Word pattern282[] = {
     {0xd10183ffU, 0xffffffffU},
     {0x6d0223e9U, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
@@ -28709,8 +28775,8 @@ constexpr Word pattern281[] = {
     {0x957bbe0aU, 0xfc000000U},
     {0x957bbe0fU, 0xfc000000U},
 };
-constexpr Rule rule314{
-    .kind = Kind::VtableSlot, .first = {pattern281, 75, 0}, .body = {pattern281, 75, 0}, .second = {},
+constexpr Rule rule316{
+    .kind = Kind::VtableSlot, .first = {pattern282, 75, 0}, .body = {pattern282, 75, 0}, .second = {},
     .owner = "11SoundEngine", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -28721,7 +28787,7 @@ constexpr Rule rule314{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern282[] = {
+constexpr Word pattern283[] = {
     {0xd10483ffU, 0xffffffffU},
     {0x6d0a2bebU, 0xffffffffU},
     {0x6d0b23e9U, 0xffffffffU},
@@ -28979,8 +29045,8 @@ constexpr Word pattern282[] = {
     {0xbd003f00U, 0xffffffffU},
     {0x9100e3e0U, 0xffffffffU},
 };
-constexpr Rule rule315{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern282, 256, 0}, .second = {},
+constexpr Rule rule317{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern283, 256, 0}, .second = {},
     .owner = "12ItemRenderer", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -28991,7 +29057,7 @@ constexpr Rule rule315{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern283[] = {
+constexpr Word pattern284[] = {
     {0xd105c3ffU, 0xffffffffU},
     {0x6d1023e9U, 0xffffffffU},
     {0xa9117bfdU, 0xffffffffU},
@@ -29249,8 +29315,8 @@ constexpr Word pattern283[] = {
     {0xaa0003f7U, 0xffffffffU},
     {0x8b1c0280U, 0xffffffffU},
 };
-constexpr Rule rule316{
-    .kind = Kind::Direct, .first = {pattern283, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule318{
+    .kind = Kind::Direct, .first = {pattern284, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -29261,7 +29327,7 @@ constexpr Rule rule316{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern284[] = {
+constexpr Word pattern285[] = {
     {0x6db923e9U, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9026ffcU, 0xffffffffU},
@@ -29519,8 +29585,8 @@ constexpr Word pattern284[] = {
     {0xbd435100U, 0xffffffffU},
     {0x4f809020U, 0xffffffffU},
 };
-constexpr Rule rule317{
-    .kind = Kind::Direct, .first = {pattern284, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule319{
+    .kind = Kind::Direct, .first = {pattern285, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -29531,7 +29597,7 @@ constexpr Rule rule317{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern285[] = {
+constexpr Word pattern286[] = {
     {0xd10543ffU, 0xffffffffU},
     {0x6d0b3befU, 0xffffffffU},
     {0x6d0c33edU, 0xffffffffU},
@@ -29789,8 +29855,8 @@ constexpr Word pattern285[] = {
     {0x1e213800U, 0xffffffffU},
     {0x9101e3e0U, 0xffffffffU},
 };
-constexpr Rule rule318{
-    .kind = Kind::Direct, .first = {pattern285, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule320{
+    .kind = Kind::Direct, .first = {pattern286, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -29801,7 +29867,7 @@ constexpr Rule rule318{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern286[] = {
+constexpr Word pattern287[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -29838,8 +29904,8 @@ constexpr Word pattern286[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule319{
-    .kind = Kind::Direct, .first = {pattern286, 35, 0}, .body = {}, .second = {},
+constexpr Rule rule321{
+    .kind = Kind::Direct, .first = {pattern287, 35, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -29850,7 +29916,7 @@ constexpr Rule rule319{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern287[] = {
+constexpr Word pattern288[] = {
     {0x95ab494fU, 0xfc000000U},
     {0xaa0003f7U, 0xffffffffU},
     {0xb40024c0U, 0xffffffffU},
@@ -29868,15 +29934,15 @@ constexpr Word pattern287[] = {
     {0xbd435901U, 0xffffffffU},
     {0x4f811040U, 0xffffffffU},
 };
-constexpr Word pattern288[] = {
+constexpr Word pattern289[] = {
     {0xa9402009U, 0xffffffffU},
     {0x5280002aU, 0xffffffffU},
     {0xaa0803e0U, 0xffffffffU},
     {0x3901012aU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule320{
-    .kind = Kind::Branch, .first = {pattern287, 16, 0}, .body = {pattern288, 5, 0}, .second = {},
+constexpr Rule rule322{
+    .kind = Kind::Branch, .first = {pattern288, 16, 0}, .body = {pattern289, 5, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -29887,7 +29953,7 @@ constexpr Rule rule320{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern289[] = {
+constexpr Word pattern290[] = {
     {0xf2de7021U, 0xffffffffU},
     {0xf2e4e721U, 0xffffffffU},
     {0x954ad373U, 0xfc000000U},
@@ -29905,7 +29971,7 @@ constexpr Word pattern289[] = {
     {0xa9445ff8U, 0xffffffffU},
     {0xa94367faU, 0xffffffffU},
 };
-constexpr Word pattern290[] = {
+constexpr Word pattern291[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -29949,8 +30015,8 @@ constexpr Word pattern290[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule321{
-    .kind = Kind::Branch, .first = {pattern289, 16, 0}, .body = {pattern290, 42, 0}, .second = {},
+constexpr Rule rule323{
+    .kind = Kind::Branch, .first = {pattern290, 16, 0}, .body = {pattern291, 42, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -29961,7 +30027,7 @@ constexpr Rule rule321{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern291[] = {
+constexpr Word pattern292[] = {
     {0xf9400408U, 0xffffffffU},
     {0xb40000c8U, 0xffffffffU},
     {0xf9400100U, 0xffffffffU},
@@ -29973,8 +30039,8 @@ constexpr Word pattern291[] = {
     {0x91114000U, 0xffc003ffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule323{
-    .kind = Kind::Direct, .first = {pattern291, 10, 0}, .body = {}, .second = {},
+constexpr Rule rule325{
+    .kind = Kind::Direct, .first = {pattern292, 10, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -29985,9 +30051,9 @@ constexpr Rule rule323{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr const Rule* alternatives322[] = {&rule323};
-constexpr Rule rule322{
-    .kind = Kind::Direct, .first = {pattern291, 10, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives324[] = {&rule325};
+constexpr Rule rule324{
+    .kind = Kind::Direct, .first = {pattern292, 10, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -29995,10 +30061,10 @@ constexpr Rule rule322{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives322, .alternativeCount = 1,
+    .alternatives = alternatives324, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern292[] = {
+constexpr Word pattern293[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -30052,8 +30118,8 @@ constexpr Word pattern292[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule325{
-    .kind = Kind::Direct, .first = {pattern292, 52, 0}, .body = {}, .second = {},
+constexpr Rule rule327{
+    .kind = Kind::Direct, .first = {pattern293, 52, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30064,9 +30130,9 @@ constexpr Rule rule325{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr const Rule* alternatives324[] = {&rule325};
-constexpr Rule rule324{
-    .kind = Kind::Direct, .first = {pattern292, 52, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives326[] = {&rule327};
+constexpr Rule rule326{
+    .kind = Kind::Direct, .first = {pattern293, 52, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30074,10 +30140,10 @@ constexpr Rule rule324{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives324, .alternativeCount = 1,
+    .alternatives = alternatives326, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern293[] = {
+constexpr Word pattern294[] = {
     {0xf9400409U, 0xffffffffU},
     {0x528f140aU, 0xffffffffU},
     {0x72b8520aU, 0xffffffffU},
@@ -30123,8 +30189,8 @@ constexpr Word pattern293[] = {
     {0x2a1f03e0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule326{
-    .kind = Kind::Direct, .first = {pattern293, 44, 0}, .body = {}, .second = {},
+constexpr Rule rule328{
+    .kind = Kind::Direct, .first = {pattern294, 44, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30135,7 +30201,7 @@ constexpr Rule rule326{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule327{
+constexpr Rule rule329{
     .kind = Kind::Branch, .first = {pattern77, 16, 0}, .body = {pattern78, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
@@ -30147,13 +30213,13 @@ constexpr Rule rule327{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern294[] = {
+constexpr Word pattern295[] = {
     {0xf9414c08U, 0xffffffffU},
     {0x91002100U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule328{
-    .kind = Kind::Direct, .first = {pattern294, 3, 0}, .body = {}, .second = {},
+constexpr Rule rule330{
+    .kind = Kind::Direct, .first = {pattern295, 3, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30164,7 +30230,7 @@ constexpr Rule rule328{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern295[] = {
+constexpr Word pattern296[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -30187,8 +30253,8 @@ constexpr Word pattern295[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule329{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern295, 21, 0}, .second = {},
+constexpr Rule rule331{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern296, 21, 0}, .second = {},
     .owner = "15EndGatewayBlock", .slot = 142, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30199,7 +30265,7 @@ constexpr Rule rule329{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern296[] = {
+constexpr Word pattern297[] = {
     {0xd10643ffU, 0xffffffffU},
     {0xa9137bfdU, 0xffffffffU},
     {0xf900a3fcU, 0xffffffffU},
@@ -30430,8 +30496,8 @@ constexpr Word pattern296[] = {
     {0x94c72ee3U, 0xfc000000U},
     {0x94c73eedU, 0xfc000000U},
 };
-constexpr Rule rule330{
-    .kind = Kind::Direct, .first = {pattern296, 229, 0}, .body = {}, .second = {},
+constexpr Rule rule332{
+    .kind = Kind::Direct, .first = {pattern297, 229, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30442,7 +30508,7 @@ constexpr Rule rule330{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern297[] = {
+constexpr Word pattern298[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa90457f6U, 0xffffffffU},
@@ -30515,8 +30581,8 @@ constexpr Word pattern297[] = {
     {0x95e15220U, 0xfc000000U},
     {0x95e15225U, 0xfc000000U},
 };
-constexpr Rule rule331{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern297, 71, 0}, .second = {},
+constexpr Rule rule333{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern298, 71, 0}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN25ContainerScreenController23_onContainerSlotPressedERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEiE3$_0NS6_ISB_EEFNS_10shared_ptrIN7NeEvent6ObjectEEEvEEE", .slot = 6, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30527,7 +30593,7 @@ constexpr Rule rule331{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern298[] = {
+constexpr Word pattern299[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa90457f6U, 0xffffffffU},
@@ -30599,8 +30665,8 @@ constexpr Word pattern298[] = {
     {0x95e151bbU, 0xfc000000U},
     {0x95e151c0U, 0xfc000000U},
 };
-constexpr Rule rule332{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern298, 70, 0}, .second = {},
+constexpr Rule rule334{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern299, 70, 0}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN25ContainerScreenController23_onContainerSlotPressedERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEiE3$_1NS6_ISB_EEFNS_10shared_ptrIN7NeEvent6ObjectEEEvEEE", .slot = 6, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30611,7 +30677,7 @@ constexpr Rule rule332{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule333{
+constexpr Rule rule335{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN25ContainerScreenController23_onContainerSlotPressedERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEiE3$_0NS6_ISB_EEFNS_10shared_ptrIN7NeEvent6ObjectEEEvEEE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -30623,7 +30689,7 @@ constexpr Rule rule333{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule334{
+constexpr Rule rule336{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN25ContainerScreenController23_onContainerSlotPressedERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEiE3$_1NS6_ISB_EEFNS_10shared_ptrIN7NeEvent6ObjectEEEvEEE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -30635,7 +30701,7 @@ constexpr Rule rule334{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern299[] = {
+constexpr Word pattern300[] = {
     {0xaa1603e0U, 0xffffffffU},
     {0xaa1403e1U, 0xffffffffU},
     {0xf9400908U, 0xffffffffU},
@@ -30653,7 +30719,7 @@ constexpr Word pattern299[] = {
     {0xeb09019fU, 0xffffffffU},
     {0x9100214cU, 0xffffffffU},
 };
-constexpr Word pattern300[] = {
+constexpr Word pattern301[] = {
     {0xaa1303e0U, 0xffffffffU},
     {0xaa1403e1U, 0xffffffffU},
     {0xf9400908U, 0xffffffffU},
@@ -30683,8 +30749,8 @@ constexpr Word pattern300[] = {
     {0xf942342aU, 0xffffffffU},
     {0xeb0a013fU, 0xffffffffU},
 };
-constexpr Rule rule335{
-    .kind = Kind::Data, .first = {pattern299, 16, 0}, .body = {}, .second = {pattern300, 28, 0},
+constexpr Rule rule337{
+    .kind = Kind::Data, .first = {pattern300, 16, 0}, .body = {}, .second = {pattern301, 28, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30695,7 +30761,7 @@ constexpr Rule rule335{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern301[] = {
+constexpr Word pattern302[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xd0028028U, 0x9f00001fU},
@@ -30725,7 +30791,7 @@ constexpr Word pattern301[] = {
     {0x1a9f07e8U, 0xffffffffU},
     {0x7100011fU, 0xffffffffU},
 };
-constexpr Word pattern302[] = {
+constexpr Word pattern303[] = {
     {0x90f9fc42U, 0x9f00001fU},
     {0x91126c42U, 0xffc003ffU},
     {0xf2ad7201U, 0xffffffffU},
@@ -30743,8 +30809,8 @@ constexpr Word pattern302[] = {
     {0xd10243a1U, 0xffffffffU},
     {0x94e100bcU, 0xfc000000U},
 };
-constexpr Rule rule336{
-    .kind = Kind::Data, .first = {pattern301, 28, 0}, .body = {}, .second = {pattern302, 16, 0},
+constexpr Rule rule338{
+    .kind = Kind::Data, .first = {pattern302, 28, 0}, .body = {}, .second = {pattern303, 16, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30755,7 +30821,7 @@ constexpr Rule rule336{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern303[] = {
+constexpr Word pattern304[] = {
     {0xa9576ffcU, 0xffffffffU},
     {0xa9567bfdU, 0xffffffffU},
     {0x910703ffU, 0xffffffffU},
@@ -30773,7 +30839,7 @@ constexpr Word pattern303[] = {
     {0x9100212bU, 0xffffffffU},
     {0x9a8b212bU, 0xffffffffU},
 };
-constexpr Word pattern304[] = {
+constexpr Word pattern305[] = {
     {0xa94657f6U, 0xffffffffU},
     {0xa9447bfdU, 0xffffffffU},
     {0x910203ffU, 0xffffffffU},
@@ -30791,8 +30857,8 @@ constexpr Word pattern304[] = {
     {0x9100212bU, 0xffffffffU},
     {0x9a8b212bU, 0xffffffffU},
 };
-constexpr Rule rule337{
-    .kind = Kind::Data, .first = {pattern303, 16, 0}, .body = {}, .second = {pattern304, 16, 0},
+constexpr Rule rule339{
+    .kind = Kind::Data, .first = {pattern304, 16, 0}, .body = {}, .second = {pattern305, 16, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30803,7 +30869,7 @@ constexpr Rule rule337{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern305[] = {
+constexpr Word pattern306[] = {
     {0x36000068U, 0xffffffffU},
     {0xf85883a0U, 0xffffffffU},
     {0x94f8592bU, 0xfc000000U},
@@ -30833,7 +30899,7 @@ constexpr Word pattern305[] = {
     {0xf9000509U, 0xffffffffU},
     {0xf9000128U, 0xffffffffU},
 };
-constexpr Word pattern306[] = {
+constexpr Word pattern307[] = {
     {0x36000068U, 0xffffffffU},
     {0xf85883a0U, 0xffffffffU},
     {0x94f2577fU, 0xfc000000U},
@@ -30863,9 +30929,9 @@ constexpr Word pattern306[] = {
     {0xf9000509U, 0xffffffffU},
     {0xf9000128U, 0xffffffffU},
 };
-constexpr unsigned char bytes339[] = {114, 101, 115, 112, 97, 119, 110, 95, 97, 110, 99, 104, 111, 114, 95, 99, 104, 97, 114, 103, 101, 0};
-constexpr Rule rule339{
-    .kind = Kind::NamedData, .first = {pattern305, 28, 0}, .body = {}, .second = {pattern306, 28, 0},
+constexpr unsigned char bytes341[] = {114, 101, 115, 112, 97, 119, 110, 95, 97, 110, 99, 104, 111, 114, 95, 99, 104, 97, 114, 103, 101, 0};
+constexpr Rule rule341{
+    .kind = Kind::NamedData, .first = {pattern306, 28, 0}, .body = {}, .second = {pattern307, 28, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30874,12 +30940,12 @@ constexpr Rule rule339{
     .targetSize = 24, .alignment = 4,
     .writable = true,
     .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = bytes339, .targetBytesCount = 22
+    .targetBytes = bytes341, .targetBytesCount = 22
 };
-constexpr unsigned char bytes338[] = {114, 101, 115, 112, 97, 119, 110, 95, 97, 110, 99, 104, 111, 114, 95, 99, 104, 97, 114, 103, 101, 0};
-constexpr const Rule* alternatives338[] = {&rule339};
-constexpr Rule rule338{
-    .kind = Kind::NamedData, .first = {pattern306, 28, 0}, .body = {}, .second = {pattern306, 28, 0},
+constexpr unsigned char bytes340[] = {114, 101, 115, 112, 97, 119, 110, 95, 97, 110, 99, 104, 111, 114, 95, 99, 104, 97, 114, 103, 101, 0};
+constexpr const Rule* alternatives340[] = {&rule341};
+constexpr Rule rule340{
+    .kind = Kind::NamedData, .first = {pattern307, 28, 0}, .body = {}, .second = {pattern307, 28, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30887,10 +30953,10 @@ constexpr Rule rule338{
     .consumer = {13, 5},
     .targetSize = 24, .alignment = 4,
     .writable = true,
-    .alternatives = alternatives338, .alternativeCount = 1,
-    .targetBytes = bytes338, .targetBytesCount = 22
+    .alternatives = alternatives340, .alternativeCount = 1,
+    .targetBytes = bytes340, .targetBytesCount = 22
 };
-constexpr Word pattern307[] = {
+constexpr Word pattern308[] = {
     {0x52800561U, 0xffffffffU},
     {0x9429f0f2U, 0xfc000000U},
     {0x360003e0U, 0xffffffffU},
@@ -30908,7 +30974,7 @@ constexpr Word pattern307[] = {
     {0xf9404b20U, 0xffffffffU},
     {0x79411723U, 0xffffffffU},
 };
-constexpr Word pattern308[] = {
+constexpr Word pattern309[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xd0027448U, 0x9f00001fU},
@@ -30926,8 +30992,8 @@ constexpr Word pattern308[] = {
     {0x9a8b212bU, 0xffffffffU},
     {0x9a882128U, 0xffffffffU},
 };
-constexpr Rule rule340{
-    .kind = Kind::Data, .first = {pattern307, 16, 0}, .body = {}, .second = {pattern308, 16, 0},
+constexpr Rule rule342{
+    .kind = Kind::Data, .first = {pattern308, 16, 0}, .body = {}, .second = {pattern309, 16, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -30938,7 +31004,7 @@ constexpr Rule rule340{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern309[] = {
+constexpr Word pattern310[] = {
     {0x36000068U, 0xffffffffU},
     {0xf85883a0U, 0xffffffffU},
     {0x94f85ae3U, 0xfc000000U},
@@ -30968,7 +31034,7 @@ constexpr Word pattern309[] = {
     {0xf9000509U, 0xffffffffU},
     {0xf9000128U, 0xffffffffU},
 };
-constexpr Word pattern310[] = {
+constexpr Word pattern311[] = {
     {0x36000068U, 0xffffffffU},
     {0xf85883a0U, 0xffffffffU},
     {0x94f25937U, 0xfc000000U},
@@ -30998,9 +31064,9 @@ constexpr Word pattern310[] = {
     {0xf9000509U, 0xffffffffU},
     {0xf9000128U, 0xffffffffU},
 };
-constexpr unsigned char bytes342[] = {99, 111, 109, 112, 111, 115, 116, 101, 114, 95, 102, 105, 108, 108, 95, 108, 101, 118, 101, 108, 0};
-constexpr Rule rule342{
-    .kind = Kind::NamedData, .first = {pattern309, 28, 0}, .body = {}, .second = {pattern310, 28, 0},
+constexpr unsigned char bytes344[] = {99, 111, 109, 112, 111, 115, 116, 101, 114, 95, 102, 105, 108, 108, 95, 108, 101, 118, 101, 108, 0};
+constexpr Rule rule344{
+    .kind = Kind::NamedData, .first = {pattern310, 28, 0}, .body = {}, .second = {pattern311, 28, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31009,12 +31075,12 @@ constexpr Rule rule342{
     .targetSize = 24, .alignment = 4,
     .writable = true,
     .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = bytes342, .targetBytesCount = 21
+    .targetBytes = bytes344, .targetBytesCount = 21
 };
-constexpr unsigned char bytes341[] = {99, 111, 109, 112, 111, 115, 116, 101, 114, 95, 102, 105, 108, 108, 95, 108, 101, 118, 101, 108, 0};
-constexpr const Rule* alternatives341[] = {&rule342};
-constexpr Rule rule341{
-    .kind = Kind::NamedData, .first = {pattern310, 28, 0}, .body = {}, .second = {pattern310, 28, 0},
+constexpr unsigned char bytes343[] = {99, 111, 109, 112, 111, 115, 116, 101, 114, 95, 102, 105, 108, 108, 95, 108, 101, 118, 101, 108, 0};
+constexpr const Rule* alternatives343[] = {&rule344};
+constexpr Rule rule343{
+    .kind = Kind::NamedData, .first = {pattern311, 28, 0}, .body = {}, .second = {pattern311, 28, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31022,10 +31088,10 @@ constexpr Rule rule341{
     .consumer = {13, 5},
     .targetSize = 24, .alignment = 4,
     .writable = true,
-    .alternatives = alternatives341, .alternativeCount = 1,
-    .targetBytes = bytes341, .targetBytesCount = 21
+    .alternatives = alternatives343, .alternativeCount = 1,
+    .targetBytes = bytes343, .targetBytesCount = 21
 };
-constexpr Word pattern311[] = {
+constexpr Word pattern312[] = {
     {0x94006199U, 0xfc000000U},
     {0x900558c1U, 0x9f00001fU},
     {0x910d2021U, 0xffc003ffU},
@@ -31043,7 +31109,7 @@ constexpr Word pattern311[] = {
     {0xaa0003f3U, 0xffffffffU},
     {0x3dc00100U, 0xffffffffU},
 };
-constexpr Word pattern312[] = {
+constexpr Word pattern313[] = {
     {0xaa0003f4U, 0xffffffffU},
     {0xeb16011fU, 0xffffffffU},
     {0x540010e1U, 0xffffffffU},
@@ -31061,8 +31127,8 @@ constexpr Word pattern312[] = {
     {0x910a600aU, 0xffffffffU},
     {0xaa0a03e8U, 0xffffffffU},
 };
-constexpr Rule rule343{
-    .kind = Kind::Data, .first = {pattern311, 16, 0}, .body = {}, .second = {pattern312, 16, 0},
+constexpr Rule rule345{
+    .kind = Kind::Data, .first = {pattern312, 16, 0}, .body = {}, .second = {pattern313, 16, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31073,7 +31139,7 @@ constexpr Rule rule343{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern313[] = {
+constexpr Word pattern314[] = {
     {0x94e5f14bU, 0xfc000000U},
     {0x2a0003e1U, 0xffffffffU},
     {0xaa1503e0U, 0xffffffffU},
@@ -31091,7 +31157,7 @@ constexpr Word pattern313[] = {
     {0xf94006a1U, 0xffffffffU},
     {0x79411502U, 0xffffffffU},
 };
-constexpr Word pattern314[] = {
+constexpr Word pattern315[] = {
     {0x540005e1U, 0xffffffffU},
     {0xf9404aa0U, 0xffffffffU},
     {0x794116a2U, 0xffffffffU},
@@ -31109,8 +31175,8 @@ constexpr Word pattern314[] = {
     {0x9a892109U, 0xffffffffU},
     {0xf9400168U, 0xffffffffU},
 };
-constexpr Rule rule344{
-    .kind = Kind::Data, .first = {pattern313, 16, 0}, .body = {}, .second = {pattern314, 16, 0},
+constexpr Rule rule346{
+    .kind = Kind::Data, .first = {pattern314, 16, 0}, .body = {}, .second = {pattern315, 16, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31121,7 +31187,7 @@ constexpr Rule rule344{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern315[] = {
+constexpr Word pattern316[] = {
     {0xb94027e8U, 0xffffffffU},
     {0x2a280288U, 0xffffffffU},
     {0x37000428U, 0xffffffffU},
@@ -31139,7 +31205,7 @@ constexpr Word pattern315[] = {
     {0x910a600aU, 0xffffffffU},
     {0xaa0a03e8U, 0xffffffffU},
 };
-constexpr Word pattern316[] = {
+constexpr Word pattern317[] = {
     {0xf2dd9861U, 0xffffffffU},
     {0xf2f82bc1U, 0xffffffffU},
     {0x94e97a4fU, 0xfc000000U},
@@ -31157,8 +31223,8 @@ constexpr Word pattern316[] = {
     {0xf9002a73U, 0xffffffffU},
     {0xb40000a8U, 0xffffffffU},
 };
-constexpr Rule rule346{
-    .kind = Kind::Data, .first = {pattern315, 16, 0}, .body = {}, .second = {pattern316, 16, 0},
+constexpr Rule rule348{
+    .kind = Kind::Data, .first = {pattern316, 16, 0}, .body = {}, .second = {pattern317, 16, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31169,7 +31235,7 @@ constexpr Rule rule346{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern317[] = {
+constexpr Word pattern318[] = {
     {0xb94027e8U, 0xffffffffU},
     {0x2a280288U, 0xffffffffU},
     {0x37000428U, 0xffffffffU},
@@ -31187,7 +31253,7 @@ constexpr Word pattern317[] = {
     {0x910a600aU, 0xffffffffU},
     {0xaa0a03e8U, 0xffffffffU},
 };
-constexpr Word pattern318[] = {
+constexpr Word pattern319[] = {
     {0xf2dd9861U, 0xffffffffU},
     {0xf2f82bc1U, 0xffffffffU},
     {0x94e10d61U, 0xfc000000U},
@@ -31205,9 +31271,9 @@ constexpr Word pattern318[] = {
     {0xf9002a73U, 0xffffffffU},
     {0xb40000a8U, 0xffffffffU},
 };
-constexpr const Rule* alternatives345[] = {&rule346};
-constexpr Rule rule345{
-    .kind = Kind::Data, .first = {pattern317, 16, 0}, .body = {}, .second = {pattern318, 16, 0},
+constexpr const Rule* alternatives347[] = {&rule348};
+constexpr Rule rule347{
+    .kind = Kind::Data, .first = {pattern318, 16, 0}, .body = {}, .second = {pattern319, 16, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31215,10 +31281,10 @@ constexpr Rule rule345{
     .consumer = {5, 5},
     .targetSize = 4, .alignment = 4,
     .writable = true,
-    .alternatives = alternatives345, .alternativeCount = 1,
+    .alternatives = alternatives347, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern319[] = {
+constexpr Word pattern320[] = {
     {0xf2601c1fU, 0xffffffffU},
     {0x79411682U, 0xffffffffU},
     {0x1a8003f7U, 0xffffffffU},
@@ -31236,7 +31302,7 @@ constexpr Word pattern319[] = {
     {0x9a8a212aU, 0xffffffffU},
     {0xf9400189U, 0xffffffffU},
 };
-constexpr Word pattern320[] = {
+constexpr Word pattern321[] = {
     {0x1100054aU, 0xffffffffU},
     {0x1acb258bU, 0xffffffffU},
     {0x1aca244aU, 0xffffffffU},
@@ -31254,8 +31320,8 @@ constexpr Word pattern320[] = {
     {0x97ff5454U, 0xfc000000U},
     {0x34fffd57U, 0xffffffffU},
 };
-constexpr Rule rule347{
-    .kind = Kind::Data, .first = {pattern319, 16, 0}, .body = {}, .second = {pattern320, 16, 0},
+constexpr Rule rule349{
+    .kind = Kind::Data, .first = {pattern320, 16, 0}, .body = {}, .second = {pattern321, 16, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31266,7 +31332,7 @@ constexpr Rule rule347{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern321[] = {
+constexpr Word pattern322[] = {
     {0x36000069U, 0xffffffffU},
     {0xf85883a0U, 0xffffffffU},
     {0x94f856f7U, 0xfc000000U},
@@ -31296,7 +31362,7 @@ constexpr Word pattern321[] = {
     {0xf9000509U, 0xffffffffU},
     {0xf9000128U, 0xffffffffU},
 };
-constexpr Word pattern322[] = {
+constexpr Word pattern323[] = {
     {0x36000069U, 0xffffffffU},
     {0xf85883a0U, 0xffffffffU},
     {0x94f2554bU, 0xfc000000U},
@@ -31326,9 +31392,9 @@ constexpr Word pattern322[] = {
     {0xf9000509U, 0xffffffffU},
     {0xf9000128U, 0xffffffffU},
 };
-constexpr unsigned char bytes349[] = {116, 114, 105, 97, 108, 95, 115, 112, 97, 119, 110, 101, 114, 95, 115, 116, 97, 116, 101, 0};
-constexpr Rule rule349{
-    .kind = Kind::NamedData, .first = {pattern321, 28, 0}, .body = {}, .second = {pattern322, 28, 0},
+constexpr unsigned char bytes351[] = {116, 114, 105, 97, 108, 95, 115, 112, 97, 119, 110, 101, 114, 95, 115, 116, 97, 116, 101, 0};
+constexpr Rule rule351{
+    .kind = Kind::NamedData, .first = {pattern322, 28, 0}, .body = {}, .second = {pattern323, 28, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31337,12 +31403,12 @@ constexpr Rule rule349{
     .targetSize = 24, .alignment = 4,
     .writable = true,
     .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = bytes349, .targetBytesCount = 20
+    .targetBytes = bytes351, .targetBytesCount = 20
 };
-constexpr unsigned char bytes348[] = {116, 114, 105, 97, 108, 95, 115, 112, 97, 119, 110, 101, 114, 95, 115, 116, 97, 116, 101, 0};
-constexpr const Rule* alternatives348[] = {&rule349};
-constexpr Rule rule348{
-    .kind = Kind::NamedData, .first = {pattern322, 28, 0}, .body = {}, .second = {pattern322, 28, 0},
+constexpr unsigned char bytes350[] = {116, 114, 105, 97, 108, 95, 115, 112, 97, 119, 110, 101, 114, 95, 115, 116, 97, 116, 101, 0};
+constexpr const Rule* alternatives350[] = {&rule351};
+constexpr Rule rule350{
+    .kind = Kind::NamedData, .first = {pattern323, 28, 0}, .body = {}, .second = {pattern323, 28, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31350,10 +31416,10 @@ constexpr Rule rule348{
     .consumer = {13, 5},
     .targetSize = 24, .alignment = 4,
     .writable = true,
-    .alternatives = alternatives348, .alternativeCount = 1,
-    .targetBytes = bytes348, .targetBytesCount = 20
+    .alternatives = alternatives350, .alternativeCount = 1,
+    .targetBytes = bytes350, .targetBytesCount = 20
 };
-constexpr Word pattern323[] = {
+constexpr Word pattern324[] = {
     {0x36000068U, 0xffffffffU},
     {0xf85883a0U, 0xffffffffU},
     {0x94f856d8U, 0xfc000000U},
@@ -31383,7 +31449,7 @@ constexpr Word pattern323[] = {
     {0xf9000509U, 0xffffffffU},
     {0xf9000128U, 0xffffffffU},
 };
-constexpr Word pattern324[] = {
+constexpr Word pattern325[] = {
     {0x36000068U, 0xffffffffU},
     {0xf85883a0U, 0xffffffffU},
     {0x94f2552cU, 0xfc000000U},
@@ -31413,9 +31479,9 @@ constexpr Word pattern324[] = {
     {0xf9000509U, 0xffffffffU},
     {0xf9000128U, 0xffffffffU},
 };
-constexpr unsigned char bytes351[] = {118, 97, 117, 108, 116, 95, 115, 116, 97, 116, 101, 0};
-constexpr Rule rule351{
-    .kind = Kind::NamedData, .first = {pattern323, 28, 0}, .body = {}, .second = {pattern324, 28, 0},
+constexpr unsigned char bytes353[] = {118, 97, 117, 108, 116, 95, 115, 116, 97, 116, 101, 0};
+constexpr Rule rule353{
+    .kind = Kind::NamedData, .first = {pattern324, 28, 0}, .body = {}, .second = {pattern325, 28, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31424,12 +31490,12 @@ constexpr Rule rule351{
     .targetSize = 24, .alignment = 4,
     .writable = true,
     .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = bytes351, .targetBytesCount = 12
+    .targetBytes = bytes353, .targetBytesCount = 12
 };
-constexpr unsigned char bytes350[] = {118, 97, 117, 108, 116, 95, 115, 116, 97, 116, 101, 0};
-constexpr const Rule* alternatives350[] = {&rule351};
-constexpr Rule rule350{
-    .kind = Kind::NamedData, .first = {pattern324, 28, 0}, .body = {}, .second = {pattern324, 28, 0},
+constexpr unsigned char bytes352[] = {118, 97, 117, 108, 116, 95, 115, 116, 97, 116, 101, 0};
+constexpr const Rule* alternatives352[] = {&rule353};
+constexpr Rule rule352{
+    .kind = Kind::NamedData, .first = {pattern325, 28, 0}, .body = {}, .second = {pattern325, 28, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31437,10 +31503,10 @@ constexpr Rule rule350{
     .consumer = {13, 5},
     .targetSize = 24, .alignment = 4,
     .writable = true,
-    .alternatives = alternatives350, .alternativeCount = 1,
-    .targetBytes = bytes350, .targetBytesCount = 12
+    .alternatives = alternatives352, .alternativeCount = 1,
+    .targetBytes = bytes352, .targetBytesCount = 12
 };
-constexpr Word pattern325[] = {
+constexpr Word pattern326[] = {
     {0xd63f0100U, 0xffffffffU},
     {0xf9404808U, 0xffffffffU},
     {0xeb15011fU, 0xffffffffU},
@@ -31458,7 +31524,7 @@ constexpr Word pattern325[] = {
     {0xeb01017fU, 0xffffffffU},
     {0x9100212bU, 0xffffffffU},
 };
-constexpr Word pattern326[] = {
+constexpr Word pattern327[] = {
     {0x540005e1U, 0xffffffffU},
     {0xf9404ac0U, 0xffffffffU},
     {0x794116c2U, 0xffffffffU},
@@ -31476,8 +31542,8 @@ constexpr Word pattern326[] = {
     {0x9a892109U, 0xffffffffU},
     {0xf9400168U, 0xffffffffU},
 };
-constexpr Rule rule352{
-    .kind = Kind::Data, .first = {pattern325, 16, 0}, .body = {}, .second = {pattern326, 16, 0},
+constexpr Rule rule354{
+    .kind = Kind::Data, .first = {pattern326, 16, 0}, .body = {}, .second = {pattern327, 16, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31488,7 +31554,7 @@ constexpr Rule rule352{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern327[] = {
+constexpr Word pattern328[] = {
     {0x9400d4b9U, 0xfc000000U},
     {0xf9404a68U, 0xffffffffU},
     {0x79411663U, 0xffffffffU},
@@ -31554,7 +31620,7 @@ constexpr Word pattern327[] = {
     {0x13017d4aU, 0xffffffffU},
     {0x540000ccU, 0xffffffffU},
 };
-constexpr Word pattern328[] = {
+constexpr Word pattern329[] = {
     {0x9400d11aU, 0xfc000000U},
     {0xf9404a68U, 0xffffffffU},
     {0x79411663U, 0xffffffffU},
@@ -31576,8 +31642,8 @@ constexpr Word pattern328[] = {
     {0x5400012dU, 0xffffffffU},
     {0x7100569fU, 0xffffffffU},
 };
-constexpr Rule rule353{
-    .kind = Kind::Data, .first = {pattern327, 64, 0}, .body = {}, .second = {pattern328, 20, 0},
+constexpr Rule rule355{
+    .kind = Kind::Data, .first = {pattern328, 64, 0}, .body = {}, .second = {pattern329, 20, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31588,7 +31654,7 @@ constexpr Rule rule353{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern329[] = {
+constexpr Word pattern330[] = {
     {0x1e2c1009U, 0xffffffffU},
     {0x394003e8U, 0xffffffffU},
     {0x35000988U, 0xffffffffU},
@@ -31606,7 +31672,7 @@ constexpr Word pattern329[] = {
     {0xeb01017fU, 0xffffffffU},
     {0x9100212bU, 0xffffffffU},
 };
-constexpr Word pattern330[] = {
+constexpr Word pattern331[] = {
     {0xb94022a0U, 0xffffffffU},
     {0x52800041U, 0xffffffffU},
     {0x95bcffaeU, 0xfc000000U},
@@ -31624,8 +31690,8 @@ constexpr Word pattern330[] = {
     {0x9a8002c2U, 0xffffffffU},
     {0xaa1503e0U, 0xffffffffU},
 };
-constexpr Rule rule354{
-    .kind = Kind::Data, .first = {pattern329, 16, 0}, .body = {}, .second = {pattern330, 16, 0},
+constexpr Rule rule356{
+    .kind = Kind::Data, .first = {pattern330, 16, 0}, .body = {}, .second = {pattern331, 16, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31636,7 +31702,7 @@ constexpr Rule rule354{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern331[] = {
+constexpr Word pattern332[] = {
     {0xd10243ffU, 0xffffffffU},
     {0x6d022bebU, 0xffffffffU},
     {0x6d0323e9U, 0xffffffffU},
@@ -31894,35 +31960,8 @@ constexpr Word pattern331[] = {
     {0x52800fa4U, 0xffffffffU},
     {0xaa1f03e5U, 0xffffffffU},
 };
-constexpr Rule rule356{
-    .kind = Kind::Direct, .first = {pattern331, 256, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern332[] = {
-    {0xf9404801U, 0xffffffffU},
-};
-constexpr Rule rule355{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern332, 1, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = &rule356, .offset = 84,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule358{
-    .kind = Kind::Direct, .first = {pattern331, 256, 0}, .body = {}, .second = {},
+    .kind = Kind::Direct, .first = {pattern332, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -31934,13 +31973,25 @@ constexpr Rule rule358{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern333[] = {
-    {0x29452129U, 0xffffffffU},
+    {0xf9404801U, 0xffffffffU},
 };
 constexpr Rule rule357{
     .kind = Kind::DerivedWindow, .first = {}, .body = {pattern333, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule358, .offset = 248,
+    .dependency = &rule358, .offset = 84,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule360{
+    .kind = Kind::Direct, .first = {pattern332, 256, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -31949,6 +32000,21 @@ constexpr Rule rule357{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern334[] = {
+    {0x29452129U, 0xffffffffU},
+};
+constexpr Rule rule359{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern334, 1, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = &rule360, .offset = 248,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern335[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xfd001be8U, 0xffffffffU},
     {0xa903fbfdU, 0xffffffffU},
@@ -32100,8 +32166,8 @@ constexpr Word pattern334[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x94e719dbU, 0xfc000000U},
 };
-constexpr Rule rule360{
-    .kind = Kind::Direct, .first = {pattern334, 150, 0}, .body = {}, .second = {},
+constexpr Rule rule362{
+    .kind = Kind::Direct, .first = {pattern335, 150, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -32112,14 +32178,14 @@ constexpr Rule rule360{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern335[] = {
+constexpr Word pattern336[] = {
     {0xb00212aaU, 0x9f00001fU},
 };
-constexpr Rule rule359{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern335, 1, 0}, .second = {},
+constexpr Rule rule361{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern336, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule360, .offset = 92,
+    .dependency = &rule362, .offset = 92,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -32127,7 +32193,7 @@ constexpr Rule rule359{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule361{
+constexpr Rule rule363{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "6EndTag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -32139,7 +32205,7 @@ constexpr Rule rule361{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule362{
+constexpr Rule rule364{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "7ByteTag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -32151,7 +32217,7 @@ constexpr Rule rule362{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule363{
+constexpr Rule rule365{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "8ShortTag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -32163,7 +32229,7 @@ constexpr Rule rule363{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule364{
+constexpr Rule rule366{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "6IntTag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -32175,7 +32241,7 @@ constexpr Rule rule364{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule365{
+constexpr Rule rule367{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "8Int64Tag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -32187,7 +32253,7 @@ constexpr Rule rule365{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule366{
+constexpr Rule rule368{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "8FloatTag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -32199,7 +32265,7 @@ constexpr Rule rule366{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule367{
+constexpr Rule rule369{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "9DoubleTag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -32211,7 +32277,7 @@ constexpr Rule rule367{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule368{
+constexpr Rule rule370{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "12ByteArrayTag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -32223,7 +32289,7 @@ constexpr Rule rule368{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule369{
+constexpr Rule rule371{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "9StringTag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -32235,7 +32301,7 @@ constexpr Rule rule369{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule370{
+constexpr Rule rule372{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "7ListTag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -32247,7 +32313,7 @@ constexpr Rule rule370{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule371{
+constexpr Rule rule373{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "11CompoundTag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -32259,7 +32325,7 @@ constexpr Rule rule371{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule372{
+constexpr Rule rule374{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "11IntArrayTag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -32271,7 +32337,7 @@ constexpr Rule rule372{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern336[] = {
+constexpr Word pattern337[] = {
     {0xd10283ffU, 0xffffffffU},
     {0xa9067bfdU, 0xffffffffU},
     {0xf9003bf7U, 0xffffffffU},
@@ -32420,8 +32486,8 @@ constexpr Word pattern336[] = {
     {0x94ec2e2cU, 0xfc000000U},
     {0x94ec3e36U, 0xfc000000U},
 };
-constexpr Rule rule373{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern336, 147, 0}, .second = {},
+constexpr Rule rule375{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern337, 147, 0}, .second = {},
     .owner = "14SignBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -32432,8 +32498,8 @@ constexpr Rule rule373{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule374{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern336, 147, 0}, .second = {},
+constexpr Rule rule376{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern337, 147, 0}, .second = {},
     .owner = "21HangingSignBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -32444,7 +32510,7 @@ constexpr Rule rule374{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern337[] = {
+constexpr Word pattern338[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -32465,8 +32531,8 @@ constexpr Word pattern337[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule375{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern337, 19, 0}, .second = {},
+constexpr Rule rule377{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern338, 19, 0}, .second = {},
     .owner = "20MobSpawnerBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -32477,7 +32543,7 @@ constexpr Rule rule375{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern338[] = {
+constexpr Word pattern339[] = {
     {0xd10583ffU, 0xffffffffU},
     {0xa9117bfdU, 0xffffffffU},
     {0xf90093fcU, 0xffffffffU},
@@ -32844,8 +32910,8 @@ constexpr Word pattern338[] = {
     {0x94e8eb08U, 0xfc000000U},
     {0x94e8fb12U, 0xfc000000U},
 };
-constexpr Rule rule376{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern338, 365, 0}, .second = {},
+constexpr Rule rule378{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern339, 365, 0}, .second = {},
     .owner = "17FurnaceBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -32856,8 +32922,8 @@ constexpr Rule rule376{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule377{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern338, 365, 0}, .second = {},
+constexpr Rule rule379{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern339, 365, 0}, .second = {},
     .owner = "22BlastFurnaceBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -32868,8 +32934,8 @@ constexpr Rule rule377{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule378{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern338, 365, 0}, .second = {},
+constexpr Rule rule380{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern339, 365, 0}, .second = {},
     .owner = "16SmokerBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -32880,7 +32946,7 @@ constexpr Rule rule378{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern339[] = {
+constexpr Word pattern340[] = {
     {0xd10543ffU, 0xffffffffU},
     {0xa90f7bfdU, 0xffffffffU},
     {0xa9106ffcU, 0xffffffffU},
@@ -33119,8 +33185,8 @@ constexpr Word pattern339[] = {
     {0xf9400008U, 0xffffffffU},
     {0x17ffffe8U, 0xffffffffU},
 };
-constexpr Rule rule379{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern339, 237, 0}, .second = {},
+constexpr Rule rule381{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern340, 237, 0}, .second = {},
     .owner = "16BannerBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -33131,7 +33197,7 @@ constexpr Rule rule379{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern340[] = {
+constexpr Word pattern341[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xa9057bfdU, 0xffffffffU},
     {0xa9065ff8U, 0xffffffffU},
@@ -33389,8 +33455,8 @@ constexpr Word pattern340[] = {
     {0x94e7f22bU, 0xfc000000U},
     {0x94e80235U, 0xfc000000U},
 };
-constexpr Rule rule380{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern340, 256, 0}, .second = {},
+constexpr Rule rule382{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern341, 256, 0}, .second = {},
     .owner = "18CampfireBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -33401,7 +33467,7 @@ constexpr Rule rule380{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern341[] = {
+constexpr Word pattern342[] = {
     {0xd10303ffU, 0xffffffffU},
     {0xa9087bfdU, 0xffffffffU},
     {0xa9095ff8U, 0xffffffffU},
@@ -33565,8 +33631,8 @@ constexpr Word pattern341[] = {
     {0x94e8a7ddU, 0xfc000000U},
     {0x94e8b7e7U, 0xfc000000U},
 };
-constexpr Rule rule381{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern341, 162, 0}, .second = {},
+constexpr Rule rule383{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern342, 162, 0}, .second = {},
     .owner = "17LecternBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -33577,7 +33643,7 @@ constexpr Rule rule381{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern342[] = {
+constexpr Word pattern343[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xf90023f7U, 0xffffffffU},
@@ -33680,8 +33746,8 @@ constexpr Word pattern342[] = {
     {0x54fffd40U, 0xffffffffU},
     {0x94e8cd3dU, 0xfc000000U},
 };
-constexpr Rule rule382{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern342, 101, 0}, .second = {},
+constexpr Rule rule384{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern343, 101, 0}, .second = {},
     .owner = "17JukeboxBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -33692,7 +33758,7 @@ constexpr Rule rule382{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern343[] = {
+constexpr Word pattern344[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa90357f6U, 0xffffffffU},
@@ -33742,8 +33808,8 @@ constexpr Word pattern343[] = {
     {0x94ec7afeU, 0xfc000000U},
     {0x94ec8b08U, 0xfc000000U},
 };
-constexpr Rule rule383{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern343, 48, 0}, .second = {},
+constexpr Rule rule385{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern344, 48, 0}, .second = {},
     .owner = "14NoteBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -33754,7 +33820,7 @@ constexpr Rule rule383{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern344[] = {
+constexpr Word pattern345[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf5U, 0xffffffffU},
@@ -33807,8 +33873,8 @@ constexpr Word pattern344[] = {
     {0x94e78e14U, 0xfc000000U},
     {0x94e79e1eU, 0xfc000000U},
 };
-constexpr Rule rule384{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern344, 51, 0}, .second = {},
+constexpr Rule rule386{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern345, 51, 0}, .second = {},
     .owner = "20ComparatorBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -33819,7 +33885,7 @@ constexpr Rule rule384{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern345[] = {
+constexpr Word pattern346[] = {
     {0xd102c3ffU, 0xffffffffU},
     {0xa9077bfdU, 0xffffffffU},
     {0xf90043f7U, 0xffffffffU},
@@ -33938,8 +34004,8 @@ constexpr Word pattern345[] = {
     {0x94ebf8acU, 0xfc000000U},
     {0x94ec08b6U, 0xfc000000U},
 };
-constexpr Rule rule385{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern345, 117, 0}, .second = {},
+constexpr Rule rule387{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern346, 117, 0}, .second = {},
     .owner = "15SkullBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -33950,7 +34016,7 @@ constexpr Rule rule385{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern346[] = {
+constexpr Word pattern347[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa90457f6U, 0xffffffffU},
@@ -34031,8 +34097,8 @@ constexpr Word pattern346[] = {
     {0x54fffe00U, 0xffffffffU},
     {0x94e90632U, 0xfc000000U},
 };
-constexpr Rule rule386{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern346, 79, 0}, .second = {},
+constexpr Rule rule388{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern347, 79, 0}, .second = {},
     .owner = "19FlowerPotBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -34043,7 +34109,7 @@ constexpr Rule rule386{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern347[] = {
+constexpr Word pattern348[] = {
     {0xd10283ffU, 0xffffffffU},
     {0xa9067bfdU, 0xffffffffU},
     {0xf9003bf7U, 0xffffffffU},
@@ -34188,8 +34254,8 @@ constexpr Word pattern347[] = {
     {0x94e8c88bU, 0xfc000000U},
     {0x94e8d895U, 0xfc000000U},
 };
-constexpr Rule rule387{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern347, 143, 0}, .second = {},
+constexpr Rule rule389{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern348, 143, 0}, .second = {},
     .owner = "19ItemFrameBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -34200,8 +34266,8 @@ constexpr Rule rule387{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule388{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern347, 143, 0}, .second = {},
+constexpr Rule rule390{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern348, 143, 0}, .second = {},
     .owner = "23GlowItemFrameBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -34212,7 +34278,7 @@ constexpr Rule rule388{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern348[] = {
+constexpr Word pattern349[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa90357f6U, 0xffffffffU},
@@ -34272,8 +34338,8 @@ constexpr Word pattern348[] = {
     {0x94e91374U, 0xfc000000U},
     {0x94e9237eU, 0xfc000000U},
 };
-constexpr Rule rule389{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern348, 58, 0}, .second = {},
+constexpr Rule rule391{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern349, 58, 0}, .second = {},
     .owner = "22DecoratedPotBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -34284,7 +34350,7 @@ constexpr Rule rule389{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern349[] = {
+constexpr Word pattern350[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xa9057bfdU, 0xffffffffU},
     {0xf90033f7U, 0xffffffffU},
@@ -34387,8 +34453,8 @@ constexpr Word pattern349[] = {
     {0x94e839f8U, 0xfc000000U},
     {0x94e84a02U, 0xfc000000U},
 };
-constexpr Rule rule390{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern349, 101, 0}, .second = {},
+constexpr Rule rule392{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern350, 101, 0}, .second = {},
     .owner = "13BedBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -34399,7 +34465,7 @@ constexpr Rule rule390{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern350[] = {
+constexpr Word pattern351[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xa9057bfdU, 0xffffffffU},
     {0xf90033f7U, 0xffffffffU},
@@ -34496,8 +34562,8 @@ constexpr Word pattern350[] = {
     {0x94e822efU, 0xfc000000U},
     {0x94e832f9U, 0xfc000000U},
 };
-constexpr Rule rule391{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern350, 95, 0}, .second = {},
+constexpr Rule rule393{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern351, 95, 0}, .second = {},
     .owner = "14BellBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -34508,7 +34574,7 @@ constexpr Rule rule391{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern351[] = {
+constexpr Word pattern352[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa90357f6U, 0xffffffffU},
@@ -34565,8 +34631,8 @@ constexpr Word pattern351[] = {
     {0x94e830b4U, 0xfc000000U},
     {0x94e840beU, 0xfc000000U},
 };
-constexpr Rule rule392{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern351, 55, 0}, .second = {},
+constexpr Rule rule394{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern352, 55, 0}, .second = {},
     .owner = "17BeehiveBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -34577,7 +34643,7 @@ constexpr Rule rule392{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern352[] = {
+constexpr Word pattern353[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xf9002bf7U, 0xffffffffU},
@@ -34654,8 +34720,8 @@ constexpr Word pattern352[] = {
     {0x94e7829dU, 0xfc000000U},
     {0x94e792a7U, 0xfc000000U},
 };
-constexpr Rule rule393{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern352, 75, 0}, .second = {},
+constexpr Rule rule395{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern353, 75, 0}, .second = {},
     .owner = "17ConduitBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -34666,7 +34732,7 @@ constexpr Rule rule393{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern353[] = {
+constexpr Word pattern354[] = {
     {0xd10403ffU, 0xffffffffU},
     {0xa90a7bfdU, 0xffffffffU},
     {0xa90b6ffcU, 0xffffffffU},
@@ -34897,8 +34963,8 @@ constexpr Word pattern353[] = {
     {0x94e7e9a1U, 0xfc000000U},
     {0x94e7f9abU, 0xfc000000U},
 };
-constexpr Rule rule394{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern353, 229, 0}, .second = {},
+constexpr Rule rule396{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern354, 229, 0}, .second = {},
     .owner = "18CauldronBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -34909,7 +34975,7 @@ constexpr Rule rule394{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern354[] = {
+constexpr Word pattern355[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xa90557f6U, 0xffffffffU},
@@ -35008,8 +35074,8 @@ constexpr Word pattern354[] = {
     {0x54fffdc0U, 0xffffffffU},
     {0x94e8b19aU, 0xfc000000U},
 };
-constexpr Rule rule395{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern354, 97, 0}, .second = {},
+constexpr Rule rule397{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern355, 97, 0}, .second = {},
     .owner = "19LodestoneBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -35020,7 +35086,7 @@ constexpr Rule rule395{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern355[] = {
+constexpr Word pattern356[] = {
     {0xd10283ffU, 0xffffffffU},
     {0xa9057bfdU, 0xffffffffU},
     {0xa90667faU, 0xffffffffU},
@@ -35168,8 +35234,8 @@ constexpr Word pattern355[] = {
     {0x94e79a38U, 0xfc000000U},
     {0x94e7aa42U, 0xfc000000U},
 };
-constexpr Rule rule396{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern355, 146, 0}, .second = {},
+constexpr Rule rule398{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern356, 146, 0}, .second = {},
     .owner = "27ChiseledBookshelfBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -35180,7 +35246,7 @@ constexpr Rule rule396{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern356[] = {
+constexpr Word pattern357[] = {
     {0xd10543ffU, 0xffffffffU},
     {0xa90f7bfdU, 0xffffffffU},
     {0xf90083fcU, 0xffffffffU},
@@ -35572,8 +35638,8 @@ constexpr Word pattern356[] = {
     {0x94ec7518U, 0xfc000000U},
     {0x94ec8522U, 0xfc000000U},
 };
-constexpr Rule rule397{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern356, 390, 0}, .second = {},
+constexpr Rule rule399{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern357, 390, 0}, .second = {},
     .owner = "16PistonBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -35584,7 +35650,7 @@ constexpr Rule rule397{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern357[] = {
+constexpr Word pattern358[] = {
     {0xd10543ffU, 0xffffffffU},
     {0xa9107bfdU, 0xffffffffU},
     {0xf9008bfcU, 0xffffffffU},
@@ -35835,8 +35901,8 @@ constexpr Word pattern357[] = {
     {0x94e896e4U, 0xfc000000U},
     {0x94e8a6eeU, 0xfc000000U},
 };
-constexpr Rule rule398{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern357, 249, 0}, .second = {},
+constexpr Rule rule400{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern358, 249, 0}, .second = {},
     .owner = "16MovingBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -35847,7 +35913,7 @@ constexpr Rule rule398{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern358[] = {
+constexpr Word pattern359[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xf9002bf7U, 0xffffffffU},
@@ -35932,8 +35998,8 @@ constexpr Word pattern358[] = {
     {0x94e777c4U, 0xfc000000U},
     {0x94e787ceU, 0xfc000000U},
 };
-constexpr Rule rule399{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern358, 83, 0}, .second = {},
+constexpr Rule rule401{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern359, 83, 0}, .second = {},
     .owner = "23CreakingHeartBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -35944,7 +36010,7 @@ constexpr Rule rule399{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern359[] = {
+constexpr Word pattern360[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xa9067bfdU, 0xffffffffU},
     {0xf9003bf5U, 0xffffffffU},
@@ -36095,8 +36161,8 @@ constexpr Word pattern359[] = {
     {0x955fbeb1U, 0xfc000000U},
     {0x955fbeb6U, 0xfc000000U},
 };
-constexpr Rule rule400{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern359, 149, 0}, .second = {},
+constexpr Rule rule402{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern360, 149, 0}, .second = {},
     .owner = "20EndGatewayBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36107,7 +36173,7 @@ constexpr Rule rule400{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern360[] = {
+constexpr Word pattern361[] = {
     {0xd10403ffU, 0xffffffffU},
     {0xa90b7bfdU, 0xffffffffU},
     {0xa90c67faU, 0xffffffffU},
@@ -36318,8 +36384,8 @@ constexpr Word pattern360[] = {
     {0x94e7f989U, 0xfc000000U},
     {0x94e80993U, 0xfc000000U},
 };
-constexpr Rule rule401{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern360, 209, 0}, .second = {},
+constexpr Rule rule403{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern361, 209, 0}, .second = {},
     .owner = "19BrushableBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36330,7 +36396,7 @@ constexpr Rule rule401{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern361[] = {
+constexpr Word pattern362[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xa9067bfdU, 0xffffffffU},
     {0xa90757f6U, 0xffffffffU},
@@ -36432,8 +36498,8 @@ constexpr Word pattern361[] = {
     {0x94e8fa31U, 0xfc000000U},
     {0x94e90a3bU, 0xfc000000U},
 };
-constexpr Rule rule402{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern361, 100, 0}, .second = {},
+constexpr Rule rule404{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern362, 100, 0}, .second = {},
     .owner = "25EnchantingTableBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36444,7 +36510,7 @@ constexpr Rule rule402{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern362[] = {
+constexpr Word pattern363[] = {
     {0xd10343ffU, 0xffffffffU},
     {0xa90a7bfdU, 0xffffffffU},
     {0xa90b57f6U, 0xffffffffU},
@@ -36612,8 +36678,8 @@ constexpr Word pattern362[] = {
     {0x94e798ceU, 0xfc000000U},
     {0x94e7a8d8U, 0xfc000000U},
 };
-constexpr Rule rule403{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern362, 166, 0}, .second = {},
+constexpr Rule rule405{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern363, 166, 0}, .second = {},
     .owner = "17CommandBlockActor", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36624,11 +36690,11 @@ constexpr Rule rule403{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern363[] = {
+constexpr Word pattern364[] = {
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule404{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern363, 1, 0}, .second = {},
+constexpr Rule rule406{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern364, 1, 0}, .second = {},
     .owner = "6EndTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36639,7 +36705,7 @@ constexpr Rule rule404{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule405{
+constexpr Rule rule407{
     .kind = Kind::VtableSlot, .first = {}, .body = {pattern88, 2, 0}, .second = {},
     .owner = "6EndTag", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
@@ -36651,7 +36717,7 @@ constexpr Rule rule405{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern364[] = {
+constexpr Word pattern365[] = {
     {0xf9400029U, 0xffffffffU},
     {0xaa0103e8U, 0xffffffffU},
     {0x39402001U, 0xffffffffU},
@@ -36659,8 +36725,8 @@ constexpr Word pattern364[] = {
     {0xf9401922U, 0xffffffffU},
     {0xd61f0040U, 0xffffffffU},
 };
-constexpr Rule rule406{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern364, 6, 0}, .second = {},
+constexpr Rule rule408{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern365, 6, 0}, .second = {},
     .owner = "7ByteTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36671,12 +36737,12 @@ constexpr Rule rule406{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern365[] = {
+constexpr Word pattern366[] = {
     {0x52800020U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule407{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern365, 2, 0}, .second = {},
+constexpr Rule rule409{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern366, 2, 0}, .second = {},
     .owner = "7ByteTag", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36687,7 +36753,7 @@ constexpr Rule rule407{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern366[] = {
+constexpr Word pattern367[] = {
     {0xf9400029U, 0xffffffffU},
     {0xaa0103e8U, 0xffffffffU},
     {0x79401001U, 0xffffffffU},
@@ -36695,8 +36761,8 @@ constexpr Word pattern366[] = {
     {0xf9401d22U, 0xffffffffU},
     {0xd61f0040U, 0xffffffffU},
 };
-constexpr Rule rule408{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern366, 6, 0}, .second = {},
+constexpr Rule rule410{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern367, 6, 0}, .second = {},
     .owner = "8ShortTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36707,12 +36773,12 @@ constexpr Rule rule408{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern367[] = {
+constexpr Word pattern368[] = {
     {0x52800040U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule409{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern367, 2, 0}, .second = {},
+constexpr Rule rule411{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern368, 2, 0}, .second = {},
     .owner = "8ShortTag", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36723,7 +36789,7 @@ constexpr Rule rule409{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern368[] = {
+constexpr Word pattern369[] = {
     {0xf9400029U, 0xffffffffU},
     {0xaa0103e8U, 0xffffffffU},
     {0xb9400801U, 0xffffffffU},
@@ -36731,8 +36797,8 @@ constexpr Word pattern368[] = {
     {0xf9402122U, 0xffffffffU},
     {0xd61f0040U, 0xffffffffU},
 };
-constexpr Rule rule410{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern368, 6, 0}, .second = {},
+constexpr Rule rule412{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern369, 6, 0}, .second = {},
     .owner = "6IntTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36743,12 +36809,12 @@ constexpr Rule rule410{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern369[] = {
+constexpr Word pattern370[] = {
     {0x52800060U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule411{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern369, 2, 0}, .second = {},
+constexpr Rule rule413{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern370, 2, 0}, .second = {},
     .owner = "6IntTag", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36759,7 +36825,7 @@ constexpr Rule rule411{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern370[] = {
+constexpr Word pattern371[] = {
     {0xf9400029U, 0xffffffffU},
     {0xaa0103e8U, 0xffffffffU},
     {0xf9400401U, 0xffffffffU},
@@ -36767,8 +36833,8 @@ constexpr Word pattern370[] = {
     {0xf9402522U, 0xffffffffU},
     {0xd61f0040U, 0xffffffffU},
 };
-constexpr Rule rule412{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern370, 6, 0}, .second = {},
+constexpr Rule rule414{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern371, 6, 0}, .second = {},
     .owner = "8Int64Tag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36779,12 +36845,12 @@ constexpr Rule rule412{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern371[] = {
+constexpr Word pattern372[] = {
     {0x52800080U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule413{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern371, 2, 0}, .second = {},
+constexpr Rule rule415{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern372, 2, 0}, .second = {},
     .owner = "8Int64Tag", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36795,7 +36861,7 @@ constexpr Rule rule413{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern372[] = {
+constexpr Word pattern373[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -36814,8 +36880,8 @@ constexpr Word pattern372[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd61f0020U, 0xffffffffU},
 };
-constexpr Rule rule414{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern372, 17, 0}, .second = {},
+constexpr Rule rule416{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern373, 17, 0}, .second = {},
     .owner = "8FloatTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36826,7 +36892,7 @@ constexpr Rule rule414{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule415{
+constexpr Rule rule417{
     .kind = Kind::VtableSlot, .first = {}, .body = {pattern59, 2, 0}, .second = {},
     .owner = "8FloatTag", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
@@ -36838,7 +36904,7 @@ constexpr Rule rule415{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern373[] = {
+constexpr Word pattern374[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -36857,8 +36923,8 @@ constexpr Word pattern373[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd61f0020U, 0xffffffffU},
 };
-constexpr Rule rule416{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern373, 17, 0}, .second = {},
+constexpr Rule rule418{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern374, 17, 0}, .second = {},
     .owner = "9DoubleTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36869,12 +36935,12 @@ constexpr Rule rule416{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern374[] = {
+constexpr Word pattern375[] = {
     {0x528000c0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule417{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern374, 2, 0}, .second = {},
+constexpr Rule rule419{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern375, 2, 0}, .second = {},
     .owner = "9DoubleTag", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36885,7 +36951,7 @@ constexpr Rule rule417{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern375[] = {
+constexpr Word pattern376[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -36907,8 +36973,8 @@ constexpr Word pattern375[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd61f0060U, 0xffffffffU},
 };
-constexpr Rule rule418{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern375, 20, 0}, .second = {},
+constexpr Rule rule420{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern376, 20, 0}, .second = {},
     .owner = "12ByteArrayTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36919,12 +36985,12 @@ constexpr Rule rule418{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern376[] = {
+constexpr Word pattern377[] = {
     {0x528000e0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule419{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern376, 2, 0}, .second = {},
+constexpr Rule rule421{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern377, 2, 0}, .second = {},
     .owner = "12ByteArrayTag", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36935,7 +37001,7 @@ constexpr Rule rule419{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern377[] = {
+constexpr Word pattern378[] = {
     {0x39402009U, 0xffffffffU},
     {0xa941280bU, 0xffffffffU},
     {0xf940002dU, 0xffffffffU},
@@ -36949,8 +37015,8 @@ constexpr Word pattern377[] = {
     {0x9a8b0182U, 0xffffffffU},
     {0xd61f0060U, 0xffffffffU},
 };
-constexpr Rule rule420{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern377, 12, 0}, .second = {},
+constexpr Rule rule422{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern378, 12, 0}, .second = {},
     .owner = "9StringTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36961,12 +37027,12 @@ constexpr Rule rule420{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern378[] = {
+constexpr Word pattern379[] = {
     {0x52800100U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule421{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern378, 2, 0}, .second = {},
+constexpr Rule rule423{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern379, 2, 0}, .second = {},
     .owner = "9StringTag", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36977,12 +37043,12 @@ constexpr Rule rule421{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern379[] = {
+constexpr Word pattern380[] = {
     {0x2a1f03e2U, 0xffffffffU},
     {0x14000001U, 0xfc000000U},
 };
-constexpr Rule rule422{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern379, 2, 0}, .second = {},
+constexpr Rule rule424{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern380, 2, 0}, .second = {},
     .owner = "7ListTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -36993,12 +37059,12 @@ constexpr Rule rule422{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern380[] = {
+constexpr Word pattern381[] = {
     {0x52800120U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule423{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern380, 2, 0}, .second = {},
+constexpr Rule rule425{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern381, 2, 0}, .second = {},
     .owner = "7ListTag", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -37009,8 +37075,8 @@ constexpr Rule rule423{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule424{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern379, 2, 0}, .second = {},
+constexpr Rule rule426{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern380, 2, 0}, .second = {},
     .owner = "11CompoundTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -37021,12 +37087,12 @@ constexpr Rule rule424{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern381[] = {
+constexpr Word pattern382[] = {
     {0x52800140U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule425{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern381, 2, 0}, .second = {},
+constexpr Rule rule427{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern382, 2, 0}, .second = {},
     .owner = "11CompoundTag", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -37037,7 +37103,7 @@ constexpr Rule rule425{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern382[] = {
+constexpr Word pattern383[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -37066,8 +37132,8 @@ constexpr Word pattern382[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule426{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern382, 27, 0}, .second = {},
+constexpr Rule rule428{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern383, 27, 0}, .second = {},
     .owner = "11IntArrayTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -37078,7 +37144,7 @@ constexpr Rule rule426{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule427{
+constexpr Rule rule429{
     .kind = Kind::VtableSlot, .first = {}, .body = {pattern60, 2, 0}, .second = {},
     .owner = "11IntArrayTag", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37090,8 +37156,8 @@ constexpr Rule rule427{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule429{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern379, 2, 0}, .second = {},
+constexpr Rule rule431{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern380, 2, 0}, .second = {},
     .owner = "11CompoundTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -37102,7 +37168,7 @@ constexpr Rule rule429{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern383[] = {
+constexpr Word pattern384[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa9036ffcU, 0xffffffffU},
@@ -37256,11 +37322,11 @@ constexpr Word pattern383[] = {
     {0x96f209b7U, 0xfc000000U},
     {0x95dd0e39U, 0xfc000000U},
 };
-constexpr Rule rule428{
-    .kind = Kind::OwnedBranch, .first = {pattern379, 2, 0}, .body = {pattern383, 152, 0}, .second = {},
+constexpr Rule rule430{
+    .kind = Kind::OwnedBranch, .first = {pattern380, 2, 0}, .body = {pattern384, 152, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 1,
     .secondBranchWord = 0,
-    .dependency = &rule429, .offset = 0,
+    .dependency = &rule431, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -37268,8 +37334,8 @@ constexpr Rule rule428{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule431{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern379, 2, 0}, .second = {},
+constexpr Rule rule433{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern380, 2, 0}, .second = {},
     .owner = "7ListTag", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -37280,7 +37346,7 @@ constexpr Rule rule431{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern384[] = {
+constexpr Word pattern385[] = {
     {0xa9bc7bfdU, 0xffffffffU},
     {0xf9000bf7U, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
@@ -37348,11 +37414,11 @@ constexpr Word pattern384[] = {
     {0xa8c47bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule430{
-    .kind = Kind::OwnedBranch, .first = {pattern379, 2, 0}, .body = {pattern384, 66, 0}, .second = {},
+constexpr Rule rule432{
+    .kind = Kind::OwnedBranch, .first = {pattern380, 2, 0}, .body = {pattern385, 66, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 1,
     .secondBranchWord = 0,
-    .dependency = &rule431, .offset = 0,
+    .dependency = &rule433, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -37360,7 +37426,7 @@ constexpr Rule rule430{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule432{
+constexpr Rule rule434{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "14SignBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37372,7 +37438,7 @@ constexpr Rule rule432{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule433{
+constexpr Rule rule435{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "21HangingSignBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37384,7 +37450,7 @@ constexpr Rule rule433{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule434{
+constexpr Rule rule436{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "20MobSpawnerBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37396,7 +37462,7 @@ constexpr Rule rule434{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule435{
+constexpr Rule rule437{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "17FurnaceBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37408,7 +37474,7 @@ constexpr Rule rule435{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule436{
+constexpr Rule rule438{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "22BlastFurnaceBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37420,7 +37486,7 @@ constexpr Rule rule436{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule437{
+constexpr Rule rule439{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "16SmokerBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37432,7 +37498,7 @@ constexpr Rule rule437{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule438{
+constexpr Rule rule440{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "16BannerBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37444,7 +37510,7 @@ constexpr Rule rule438{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule439{
+constexpr Rule rule441{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "18CampfireBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37456,7 +37522,7 @@ constexpr Rule rule439{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule440{
+constexpr Rule rule442{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "17LecternBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37468,7 +37534,7 @@ constexpr Rule rule440{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule441{
+constexpr Rule rule443{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "17JukeboxBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37480,7 +37546,7 @@ constexpr Rule rule441{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule442{
+constexpr Rule rule444{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "14NoteBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37492,7 +37558,7 @@ constexpr Rule rule442{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule443{
+constexpr Rule rule445{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "20ComparatorBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37504,7 +37570,7 @@ constexpr Rule rule443{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule444{
+constexpr Rule rule446{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "15SkullBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37516,7 +37582,7 @@ constexpr Rule rule444{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule445{
+constexpr Rule rule447{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "19FlowerPotBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37528,7 +37594,7 @@ constexpr Rule rule445{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule446{
+constexpr Rule rule448{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "19ItemFrameBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37540,7 +37606,7 @@ constexpr Rule rule446{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule447{
+constexpr Rule rule449{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "23GlowItemFrameBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37552,7 +37618,7 @@ constexpr Rule rule447{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule448{
+constexpr Rule rule450{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "22DecoratedPotBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37564,7 +37630,7 @@ constexpr Rule rule448{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule449{
+constexpr Rule rule451{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "13BedBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37576,7 +37642,7 @@ constexpr Rule rule449{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule450{
+constexpr Rule rule452{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "14BellBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37588,7 +37654,7 @@ constexpr Rule rule450{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule451{
+constexpr Rule rule453{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "17BeehiveBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37600,7 +37666,7 @@ constexpr Rule rule451{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule452{
+constexpr Rule rule454{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "17ConduitBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37612,7 +37678,7 @@ constexpr Rule rule452{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule453{
+constexpr Rule rule455{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "18CauldronBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37624,7 +37690,7 @@ constexpr Rule rule453{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule454{
+constexpr Rule rule456{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "19LodestoneBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37636,7 +37702,7 @@ constexpr Rule rule454{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule455{
+constexpr Rule rule457{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "27ChiseledBookshelfBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37648,7 +37714,7 @@ constexpr Rule rule455{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule456{
+constexpr Rule rule458{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "16PistonBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37660,7 +37726,7 @@ constexpr Rule rule456{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule457{
+constexpr Rule rule459{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "23CreakingHeartBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37672,7 +37738,7 @@ constexpr Rule rule457{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule458{
+constexpr Rule rule460{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "20EndGatewayBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37684,7 +37750,7 @@ constexpr Rule rule458{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule459{
+constexpr Rule rule461{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "19BrushableBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37696,7 +37762,7 @@ constexpr Rule rule459{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule460{
+constexpr Rule rule462{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "25EnchantingTableBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37708,7 +37774,7 @@ constexpr Rule rule460{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule461{
+constexpr Rule rule463{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "17CommandBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37720,7 +37786,7 @@ constexpr Rule rule461{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule462{
+constexpr Rule rule464{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "15ChestBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37732,7 +37798,7 @@ constexpr Rule rule462{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule463{
+constexpr Rule rule465{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "16MovingBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -37744,7 +37810,7 @@ constexpr Rule rule463{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern385[] = {
+constexpr Word pattern386[] = {
     {0xd003d7e8U, 0x9f00001fU},
     {0x9118e108U, 0xffc003ffU},
     {0xaa0003e9U, 0xffffffffU},
@@ -37753,8 +37819,8 @@ constexpr Word pattern385[] = {
     {0xa9002408U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule464{
-    .kind = Kind::Direct, .first = {pattern385, 7, 0}, .body = {}, .second = {},
+constexpr Rule rule466{
+    .kind = Kind::Direct, .first = {pattern386, 7, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -37765,7 +37831,7 @@ constexpr Rule rule464{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern386[] = {
+constexpr Word pattern387[] = {
     {0xf9400801U, 0xffffffffU},
     {0xaa0003e8U, 0xffffffffU},
     {0x91002000U, 0xffffffffU},
@@ -37774,8 +37840,8 @@ constexpr Word pattern386[] = {
     {0xf9000109U, 0xffffffffU},
     {0x14008e46U, 0xfc000000U},
 };
-constexpr Rule rule465{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern386, 7, 0}, .second = {},
+constexpr Rule rule467{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern387, 7, 0}, .second = {},
     .owner = "11CompoundTag", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -37786,7 +37852,7 @@ constexpr Rule rule465{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern387[] = {
+constexpr Word pattern388[] = {
     {0xd102c3ffU, 0xffffffffU},
     {0xa9087bfdU, 0xffffffffU},
     {0xa90957f6U, 0xffffffffU},
@@ -37863,20 +37929,8 @@ constexpr Word pattern387[] = {
     {0x94e90d20U, 0xfc000000U},
     {0x94e91d2aU, 0xfc000000U},
 };
-constexpr Rule rule466{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern387, 75, 0}, .second = {},
-    .owner = "22DecoratedPotBlockActor", .slot = 69, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule468{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern387, 75, 0}, .second = {},
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern388, 75, 0}, .second = {},
     .owner = "22DecoratedPotBlockActor", .slot = 69, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -37887,7 +37941,19 @@ constexpr Rule rule468{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern388[] = {
+constexpr Rule rule470{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern388, 75, 0}, .second = {},
+    .owner = "22DecoratedPotBlockActor", .slot = 69, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern389[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -37901,11 +37967,11 @@ constexpr Word pattern388[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule467{
-    .kind = Kind::OwnedBranch, .first = {pattern387, 75, 0}, .body = {pattern388, 12, 0}, .second = {},
+constexpr Rule rule469{
+    .kind = Kind::OwnedBranch, .first = {pattern388, 75, 0}, .body = {pattern389, 12, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 13,
     .secondBranchWord = 0,
-    .dependency = &rule468, .offset = 0,
+    .dependency = &rule470, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -37913,7 +37979,7 @@ constexpr Rule rule467{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern389[] = {
+constexpr Word pattern390[] = {
     {0x91044280U, 0xffffffffU},
     {0x95fbe9d8U, 0xfc000000U},
     {0xf90007e0U, 0xffffffffU},
@@ -37931,7 +37997,7 @@ constexpr Word pattern389[] = {
     {0xaa1403e0U, 0xffffffffU},
     {0x95d928e1U, 0xfc000000U},
 };
-constexpr Word pattern390[] = {
+constexpr Word pattern391[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
@@ -37965,7 +38031,7 @@ constexpr Word pattern390[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x95209470U, 0xfc000000U},
 };
-constexpr Word pattern391[] = {
+constexpr Word pattern392[] = {
     {0xb4000840U, 0xffffffffU},
     {0xb9402016U, 0xffffffffU},
     {0xf9472660U, 0xffffffffU},
@@ -37983,8 +38049,8 @@ constexpr Word pattern391[] = {
     {0x52803269U, 0xffffffffU},
     {0xf005d4aaU, 0x9f00001fU},
 };
-constexpr Rule rule469{
-    .kind = Kind::Branch, .first = {pattern389, 16, 0}, .body = {pattern390, 32, 0}, .second = {pattern391, 16, 0},
+constexpr Rule rule471{
+    .kind = Kind::Branch, .first = {pattern390, 16, 0}, .body = {pattern391, 32, 0}, .second = {pattern392, 16, 0},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 6,
     .dependency = nullptr, .offset = 0,
@@ -37995,7 +38061,7 @@ constexpr Rule rule469{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule470{
+constexpr Rule rule472{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "22BrewingStandBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -38007,7 +38073,7 @@ constexpr Rule rule470{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule471{
+constexpr Rule rule473{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "16BeaconBlockActor", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -38019,7 +38085,7 @@ constexpr Rule rule471{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern392[] = {
+constexpr Word pattern393[] = {
     {0xd10403ffU, 0xffffffffU},
     {0xa90a7bfdU, 0xffffffffU},
     {0xf9005bfbU, 0xffffffffU},
@@ -38246,8 +38312,8 @@ constexpr Word pattern392[] = {
     {0x94e808d9U, 0xfc000000U},
     {0x94e818e3U, 0xfc000000U},
 };
-constexpr Rule rule473{
-    .kind = Kind::Direct, .first = {pattern392, 225, 0}, .body = {}, .second = {},
+constexpr Rule rule475{
+    .kind = Kind::Direct, .first = {pattern393, 225, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -38258,14 +38324,14 @@ constexpr Rule rule473{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern393[] = {
+constexpr Word pattern394[] = {
     {0xd28de869U, 0xffffffffU},
 };
-constexpr Rule rule472{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern393, 1, 0}, .second = {},
+constexpr Rule rule474{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern394, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule473, .offset = 200,
+    .dependency = &rule475, .offset = 200,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -38273,7 +38339,7 @@ constexpr Rule rule472{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern394[] = {
+constexpr Word pattern395[] = {
     {0xd10443ffU, 0xffffffffU},
     {0x6d073befU, 0xffffffffU},
     {0x6d0833edU, 0xffffffffU},
@@ -38744,8 +38810,8 @@ constexpr Word pattern394[] = {
     {0x94e84788U, 0xfc000000U},
     {0x94e85792U, 0xfc000000U},
 };
-constexpr Rule rule475{
-    .kind = Kind::Direct, .first = {pattern394, 469, 0}, .body = {}, .second = {},
+constexpr Rule rule477{
+    .kind = Kind::Direct, .first = {pattern395, 469, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -38756,14 +38822,14 @@ constexpr Rule rule475{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern395[] = {
+constexpr Word pattern396[] = {
     {0x394a2a88U, 0xffffffffU},
 };
-constexpr Rule rule474{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern395, 1, 0}, .second = {},
+constexpr Rule rule476{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern396, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule475, .offset = 168,
+    .dependency = &rule477, .offset = 168,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -38771,7 +38837,7 @@ constexpr Rule rule474{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern396[] = {
+constexpr Word pattern397[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xf90023f7U, 0xffffffffU},
@@ -38885,8 +38951,8 @@ constexpr Word pattern396[] = {
     {0x94e87bbbU, 0xfc000000U},
     {0x94e88bc5U, 0xfc000000U},
 };
-constexpr Rule rule477{
-    .kind = Kind::Direct, .first = {pattern396, 112, 0}, .body = {}, .second = {},
+constexpr Rule rule479{
+    .kind = Kind::Direct, .first = {pattern397, 112, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -38897,14 +38963,14 @@ constexpr Rule rule477{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern397[] = {
+constexpr Word pattern398[] = {
     {0xb9400848U, 0xffffffffU},
 };
-constexpr Rule rule476{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern397, 1, 0}, .second = {},
+constexpr Rule rule478{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern398, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule477, .offset = 88,
+    .dependency = &rule479, .offset = 88,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -38912,7 +38978,7 @@ constexpr Rule rule476{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern398[] = {
+constexpr Word pattern399[] = {
     {0xd10403ffU, 0xffffffffU},
     {0xa90d7bfdU, 0xffffffffU},
     {0xf90073f5U, 0xffffffffU},
@@ -38993,8 +39059,8 @@ constexpr Word pattern398[] = {
     {0x54fffe60U, 0xffffffffU},
     {0x95f99ec6U, 0xfc000000U},
 };
-constexpr Rule rule478{
-    .kind = Kind::Direct, .first = {pattern398, 79, 0}, .body = {}, .second = {},
+constexpr Rule rule480{
+    .kind = Kind::Direct, .first = {pattern399, 79, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -39005,7 +39071,7 @@ constexpr Rule rule478{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern399[] = {
+constexpr Word pattern400[] = {
     {0x6db923e9U, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9026ffcU, 0xffffffffU},
@@ -39951,8 +40017,8 @@ constexpr Word pattern399[] = {
     {0x952061c3U, 0xfc000000U},
     {0x952071cdU, 0xfc000000U},
 };
-constexpr Rule rule480{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern399, 944, 0}, .second = {},
+constexpr Rule rule482{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern400, 944, 0}, .second = {},
     .owner = "11BlockSource", .slot = 52, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -39963,7 +40029,7 @@ constexpr Rule rule480{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern400[] = {
+constexpr Word pattern401[] = {
     {0x6db923e9U, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9026ffcU, 0xffffffffU},
@@ -40909,9 +40975,9 @@ constexpr Word pattern400[] = {
     {0x95206076U, 0xfc000000U},
     {0x95207080U, 0xfc000000U},
 };
-constexpr const Rule* alternatives479[] = {&rule480};
-constexpr Rule rule479{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern400, 944, 0}, .second = {},
+constexpr const Rule* alternatives481[] = {&rule482};
+constexpr Rule rule481{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern401, 944, 0}, .second = {},
     .owner = "11BlockSource", .slot = 52, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -40919,10 +40985,10 @@ constexpr Rule rule479{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives479, .alternativeCount = 1,
+    .alternatives = alternatives481, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule481{
+constexpr Rule rule483{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "11BlockSource", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -40934,8 +41000,8 @@ constexpr Rule rule481{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule482{
-    .kind = Kind::Data, .first = {pattern398, 79, 0}, .body = {}, .second = {},
+constexpr Rule rule484{
+    .kind = Kind::Data, .first = {pattern399, 79, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -40946,11 +41012,11 @@ constexpr Rule rule482{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern401[] = {
+constexpr Word pattern402[] = {
     {0x14ec3250U, 0xfc000000U},
 };
-constexpr Rule rule484{
-    .kind = Kind::Branch, .first = {pattern398, 79, 0}, .body = {pattern401, 1, 0}, .second = {},
+constexpr Rule rule486{
+    .kind = Kind::Branch, .first = {pattern399, 79, 0}, .body = {pattern402, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 51,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -40961,12 +41027,12 @@ constexpr Rule rule484{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern402[] = {
+constexpr Word pattern403[] = {
     {0x14ec2851U, 0xfc000000U},
 };
-constexpr const Rule* alternatives483[] = {&rule484};
-constexpr Rule rule483{
-    .kind = Kind::Branch, .first = {pattern398, 79, 0}, .body = {pattern402, 1, 0}, .second = {},
+constexpr const Rule* alternatives485[] = {&rule486};
+constexpr Rule rule485{
+    .kind = Kind::Branch, .first = {pattern399, 79, 0}, .body = {pattern403, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 51,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -40974,10 +41040,10 @@ constexpr Rule rule483{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives483, .alternativeCount = 1,
+    .alternatives = alternatives485, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern403[] = {
+constexpr Word pattern404[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf7U, 0xffffffffU},
@@ -41026,7 +41092,7 @@ constexpr Word pattern403[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x95245cc0U, 0xfc000000U},
 };
-constexpr Word pattern404[] = {
+constexpr Word pattern405[] = {
     {0xd10143ffU, 0xffffffffU},
     {0x6d0223e9U, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
@@ -41222,8 +41288,8 @@ constexpr Word pattern404[] = {
     {0x910143ffU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule486{
-    .kind = Kind::Branch, .first = {pattern403, 47, 0}, .body = {pattern404, 194, 0}, .second = {},
+constexpr Rule rule488{
+    .kind = Kind::Branch, .first = {pattern404, 47, 0}, .body = {pattern405, 194, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 24,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -41234,7 +41300,7 @@ constexpr Rule rule486{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern405[] = {
+constexpr Word pattern406[] = {
     {0xd10143ffU, 0xffffffffU},
     {0x6d0223e9U, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
@@ -41430,9 +41496,9 @@ constexpr Word pattern405[] = {
     {0x910143ffU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr const Rule* alternatives485[] = {&rule486};
-constexpr Rule rule485{
-    .kind = Kind::Branch, .first = {pattern403, 47, 0}, .body = {pattern405, 194, 0}, .second = {},
+constexpr const Rule* alternatives487[] = {&rule488};
+constexpr Rule rule487{
+    .kind = Kind::Branch, .first = {pattern404, 47, 0}, .body = {pattern406, 194, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 24,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -41440,50 +41506,50 @@ constexpr Rule rule485{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives485, .alternativeCount = 1,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern406[] = {
-    {0xf9425000U, 0xffffffffU},
-    {0x14405f98U, 0xfc000000U},
-};
-constexpr Rule rule487{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern406, 2, 0}, .second = {},
-    .owner = "5Level", .slot = 446, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule489{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern406, 2, 0}, .second = {},
-    .owner = "5Level", .slot = 446, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule488{
-    .kind = Kind::OwnedBranch, .first = {pattern406, 2, 0}, .body = {pattern363, 1, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 1,
-    .secondBranchWord = 0,
-    .dependency = &rule489, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
+    .alternatives = alternatives487, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern407[] = {
+    {0xf9425000U, 0xffffffffU},
+    {0x14405f98U, 0xfc000000U},
+};
+constexpr Rule rule489{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern407, 2, 0}, .second = {},
+    .owner = "5Level", .slot = 446, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule491{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern407, 2, 0}, .second = {},
+    .owner = "5Level", .slot = 446, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule490{
+    .kind = Kind::OwnedBranch, .first = {pattern407, 2, 0}, .body = {pattern364, 1, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 1,
+    .secondBranchWord = 0,
+    .dependency = &rule491, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern408[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xa9016ffcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -41741,8 +41807,8 @@ constexpr Word pattern407[] = {
     {0x54000502U, 0xffffffffU},
     {0x7100051fU, 0xffffffffU},
 };
-constexpr Rule rule490{
-    .kind = Kind::Direct, .first = {pattern407, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule492{
+    .kind = Kind::Direct, .first = {pattern408, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -41753,7 +41819,7 @@ constexpr Rule rule490{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern408[] = {
+constexpr Word pattern409[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xf90023f3U, 0xffffffffU},
@@ -41784,8 +41850,8 @@ constexpr Word pattern408[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x94e1e40aU, 0xfc000000U},
 };
-constexpr Rule rule491{
-    .kind = Kind::Direct, .first = {pattern408, 29, 0}, .body = {}, .second = {},
+constexpr Rule rule493{
+    .kind = Kind::Direct, .first = {pattern409, 29, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -41796,7 +41862,7 @@ constexpr Rule rule491{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern409[] = {
+constexpr Word pattern410[] = {
     {0x39052268U, 0xffffffffU},
     {0xb400027aU, 0xffffffffU},
     {0xaa1a03e0U, 0xffffffffU},
@@ -41814,12 +41880,12 @@ constexpr Word pattern409[] = {
     {0x370003a8U, 0xffffffffU},
     {0xf9400808U, 0xffffffffU},
 };
-constexpr Word pattern410[] = {
+constexpr Word pattern411[] = {
     {0x5282b608U, 0xffffffffU},
     {0x8b080000U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Word pattern411[] = {
+constexpr Word pattern412[] = {
     {0x910003fdU, 0xffffffffU},
     {0xaa0003f4U, 0xffffffffU},
     {0xf9402800U, 0xffffffffU},
@@ -41837,8 +41903,8 @@ constexpr Word pattern411[] = {
     {0x3d800260U, 0xffffffffU},
     {0xa9414ff4U, 0xffffffffU},
 };
-constexpr Rule rule492{
-    .kind = Kind::Branch, .first = {pattern409, 16, 0}, .body = {pattern410, 3, 0}, .second = {pattern411, 16, 0},
+constexpr Rule rule494{
+    .kind = Kind::Branch, .first = {pattern410, 16, 0}, .body = {pattern411, 3, 0}, .second = {pattern412, 16, 0},
     .owner = "", .slot = 0, .branchWord = 8,
     .secondBranchWord = 8,
     .dependency = nullptr, .offset = 0,
@@ -41849,7 +41915,7 @@ constexpr Rule rule492{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern412[] = {
+constexpr Word pattern413[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -41939,8 +42005,8 @@ constexpr Word pattern412[] = {
     {0xaa1303e0U, 0xffffffffU},
     {0x95326822U, 0xfc000000U},
 };
-constexpr Rule rule493{
-    .kind = Kind::Direct, .first = {pattern412, 88, 0}, .body = {}, .second = {},
+constexpr Rule rule495{
+    .kind = Kind::Direct, .first = {pattern413, 88, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -41951,7 +42017,7 @@ constexpr Rule rule493{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern413[] = {
+constexpr Word pattern414[] = {
     {0x959de2dfU, 0xfc000000U},
     {0x394123e8U, 0xffffffffU},
     {0x36000068U, 0xffffffffU},
@@ -41969,12 +42035,12 @@ constexpr Word pattern413[] = {
     {0x3943c3e8U, 0xffffffffU},
     {0x36000068U, 0xffffffffU},
 };
-constexpr Word pattern414[] = {
+constexpr Word pattern415[] = {
     {0x91018000U, 0xffffffffU},
     {0x152a567eU, 0xfc000000U},
 };
-constexpr Rule rule494{
-    .kind = Kind::Branch, .first = {pattern413, 16, 0}, .body = {pattern414, 2, 0}, .second = {},
+constexpr Rule rule496{
+    .kind = Kind::Branch, .first = {pattern414, 16, 0}, .body = {pattern415, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -41985,7 +42051,7 @@ constexpr Rule rule494{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern415[] = {
+constexpr Word pattern416[] = {
     {0xf9400809U, 0xffffffffU},
     {0x52831d8aU, 0xffffffffU},
     {0x72a5078aU, 0xffffffffU},
@@ -42042,8 +42108,8 @@ constexpr Word pattern415[] = {
     {0x2a1f03e0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule495{
-    .kind = Kind::Direct, .first = {pattern415, 55, 0}, .body = {}, .second = {},
+constexpr Rule rule497{
+    .kind = Kind::Direct, .first = {pattern416, 55, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42054,7 +42120,7 @@ constexpr Rule rule495{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern416[] = {
+constexpr Word pattern417[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -42120,14 +42186,14 @@ constexpr Word pattern416[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Word pattern417[] = {
+constexpr Word pattern418[] = {
     {0xb9400c08U, 0xffffffffU},
     {0x51000508U, 0xffffffffU},
     {0xb9000c08U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule496{
-    .kind = Kind::TailBranch, .first = {pattern416, 64, 0}, .body = {pattern417, 4, 0}, .second = {},
+constexpr Rule rule498{
+    .kind = Kind::TailBranch, .first = {pattern417, 64, 0}, .body = {pattern418, 4, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 59,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42138,7 +42204,7 @@ constexpr Rule rule496{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern418[] = {
+constexpr Word pattern419[] = {
     {0xf9401c20U, 0xffffffffU},
     {0xb4000140U, 0xffffffffU},
     {0xa9bf7bfdU, 0xffffffffU},
@@ -42148,8 +42214,8 @@ constexpr Word pattern418[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0x36000080U, 0xffffffffU},
 };
-constexpr Rule rule497{
-    .kind = Kind::Direct, .first = {pattern418, 8, 0}, .body = {}, .second = {},
+constexpr Rule rule499{
+    .kind = Kind::Direct, .first = {pattern419, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42160,7 +42226,7 @@ constexpr Rule rule497{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern419[] = {
+constexpr Word pattern420[] = {
     {0xf9401c20U, 0xffffffffU},
     {0xb4000140U, 0xffffffffU},
     {0xa9bf7bfdU, 0xffffffffU},
@@ -42176,25 +42242,8 @@ constexpr Word pattern419[] = {
     {0x91000000U, 0xffc003ffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule498{
-    .kind = Kind::Direct, .first = {pattern419, 14, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern420[] = {
-    {0x91002000U, 0xffffffffU},
-    {0x52800161U, 0xffffffffU},
-    {0x14ec5513U, 0xfc000000U},
-};
-constexpr Rule rule499{
-    .kind = Kind::Direct, .first = {pattern420, 3, 0}, .body = {}, .second = {},
+constexpr Rule rule500{
+    .kind = Kind::Direct, .first = {pattern420, 14, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42206,6 +42255,23 @@ constexpr Rule rule499{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern421[] = {
+    {0x91002000U, 0xffffffffU},
+    {0x52800161U, 0xffffffffU},
+    {0x14ec5513U, 0xfc000000U},
+};
+constexpr Rule rule501{
+    .kind = Kind::Direct, .first = {pattern421, 3, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern422[] = {
     {0x91008320U, 0xffffffffU},
     {0x9445f8faU, 0xfc000000U},
     {0x2a0003e8U, 0xffffffffU},
@@ -42223,12 +42289,12 @@ constexpr Word pattern421[] = {
     {0x1e220000U, 0xffffffffU},
     {0xaa1a03e0U, 0xffffffffU},
 };
-constexpr Word pattern422[] = {
+constexpr Word pattern423[] = {
     {0xb9400000U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule500{
-    .kind = Kind::Branch, .first = {pattern421, 16, 0}, .body = {pattern422, 2, 0}, .second = {},
+constexpr Rule rule502{
+    .kind = Kind::Branch, .first = {pattern422, 16, 0}, .body = {pattern423, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42239,7 +42305,7 @@ constexpr Rule rule500{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern423[] = {
+constexpr Word pattern424[] = {
     {0xaa1403e0U, 0xffffffffU},
     {0x1a9fd7e2U, 0xffffffffU},
     {0x528000e1U, 0xffffffffU},
@@ -42257,12 +42323,12 @@ constexpr Word pattern423[] = {
     {0x528000e1U, 0xffffffffU},
     {0x2a1f03e2U, 0xffffffffU},
 };
-constexpr Word pattern424[] = {
+constexpr Word pattern425[] = {
     {0xb9400c00U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule501{
-    .kind = Kind::Branch, .first = {pattern423, 16, 0}, .body = {pattern424, 2, 0}, .second = {},
+constexpr Rule rule503{
+    .kind = Kind::Branch, .first = {pattern424, 16, 0}, .body = {pattern425, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42273,7 +42339,7 @@ constexpr Rule rule501{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern425[] = {
+constexpr Word pattern426[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -42313,7 +42379,7 @@ constexpr Word pattern425[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Word pattern426[] = {
+constexpr Word pattern427[] = {
     {0xf9461408U, 0xffffffffU},
     {0x39446109U, 0xffffffffU},
     {0x34000089U, 0xffffffffU},
@@ -42326,8 +42392,8 @@ constexpr Word pattern426[] = {
     {0xf9402122U, 0xffffffffU},
     {0xd61f0040U, 0xffffffffU},
 };
-constexpr Rule rule503{
-    .kind = Kind::Branch, .first = {pattern425, 38, 0}, .body = {pattern426, 11, 0}, .second = {},
+constexpr Rule rule505{
+    .kind = Kind::Branch, .first = {pattern426, 38, 0}, .body = {pattern427, 11, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 12,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42338,7 +42404,7 @@ constexpr Rule rule503{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern427[] = {
+constexpr Word pattern428[] = {
     {0xf9400268U, 0xffffffffU},
     {0xaa1303e0U, 0xffffffffU},
     {0xf9409108U, 0xffffffffU},
@@ -42356,7 +42422,7 @@ constexpr Word pattern427[] = {
     {0xa94b2018U, 0xffffffffU},
     {0xaa0003f4U, 0xffffffffU},
 };
-constexpr Word pattern428[] = {
+constexpr Word pattern429[] = {
     {0xf94002c8U, 0xffffffffU},
     {0xb40012e8U, 0xffffffffU},
     {0xf94002a8U, 0xffffffffU},
@@ -42374,9 +42440,9 @@ constexpr Word pattern428[] = {
     {0x95f0a8a7U, 0xfc000000U},
     {0x37000220U, 0xffffffffU},
 };
-constexpr const Rule* alternatives502[] = {&rule503};
-constexpr Rule rule502{
-    .kind = Kind::Branch, .first = {pattern427, 16, 0}, .body = {pattern426, 11, 0}, .second = {pattern428, 16, 0},
+constexpr const Rule* alternatives504[] = {&rule505};
+constexpr Rule rule504{
+    .kind = Kind::Branch, .first = {pattern428, 16, 0}, .body = {pattern427, 11, 0}, .second = {pattern429, 16, 0},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 6,
     .dependency = nullptr, .offset = 0,
@@ -42384,10 +42450,10 @@ constexpr Rule rule502{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives502, .alternativeCount = 1,
+    .alternatives = alternatives504, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern429[] = {
+constexpr Word pattern430[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -42401,12 +42467,12 @@ constexpr Word pattern429[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Word pattern430[] = {
+constexpr Word pattern431[] = {
     {0x79415400U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule504{
-    .kind = Kind::Branch, .first = {pattern429, 12, 0}, .body = {pattern430, 2, 0}, .second = {},
+constexpr Rule rule506{
+    .kind = Kind::Branch, .first = {pattern430, 12, 0}, .body = {pattern431, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42417,7 +42483,7 @@ constexpr Rule rule504{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern431[] = {
+constexpr Word pattern432[] = {
     {0xf9400408U, 0xffffffffU},
     {0xb40000e8U, 0xffffffffU},
     {0xaa0003e2U, 0xffffffffU},
@@ -42429,8 +42495,8 @@ constexpr Word pattern431[] = {
     {0x2a1f03e0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule505{
-    .kind = Kind::Direct, .first = {pattern431, 10, 0}, .body = {}, .second = {},
+constexpr Rule rule507{
+    .kind = Kind::Direct, .first = {pattern432, 10, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42441,7 +42507,7 @@ constexpr Rule rule505{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern432[] = {
+constexpr Word pattern433[] = {
     {0xd104c3ffU, 0xffffffffU},
     {0xfd007be8U, 0xffffffffU},
     {0xa90ffbfdU, 0xffffffffU},
@@ -42503,8 +42569,8 @@ constexpr Word pattern432[] = {
     {0x950e50bcU, 0xfc000000U},
     {0x950e60c6U, 0xfc000000U},
 };
-constexpr Rule rule507{
-    .kind = Kind::Direct, .first = {pattern432, 60, 0}, .body = {}, .second = {},
+constexpr Rule rule509{
+    .kind = Kind::Direct, .first = {pattern433, 60, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42515,9 +42581,9 @@ constexpr Rule rule507{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr const Rule* alternatives506[] = {&rule507};
-constexpr Rule rule506{
-    .kind = Kind::Direct, .first = {pattern432, 60, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives508[] = {&rule509};
+constexpr Rule rule508{
+    .kind = Kind::Direct, .first = {pattern433, 60, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42525,10 +42591,10 @@ constexpr Rule rule506{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives506, .alternativeCount = 1,
+    .alternatives = alternatives508, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern433[] = {
+constexpr Word pattern434[] = {
     {0xa9bc7bfdU, 0xffffffffU},
     {0xf9000bf7U, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
@@ -42573,8 +42639,8 @@ constexpr Word pattern433[] = {
     {0xa8c47bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule508{
-    .kind = Kind::Direct, .first = {pattern433, 43, 0}, .body = {}, .second = {},
+constexpr Rule rule510{
+    .kind = Kind::Direct, .first = {pattern434, 43, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42585,7 +42651,7 @@ constexpr Rule rule508{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern434[] = {
+constexpr Word pattern435[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -42613,8 +42679,8 @@ constexpr Word pattern434[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule509{
-    .kind = Kind::Direct, .first = {pattern434, 26, 0}, .body = {}, .second = {},
+constexpr Rule rule511{
+    .kind = Kind::Direct, .first = {pattern435, 26, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42625,7 +42691,7 @@ constexpr Rule rule509{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern435[] = {
+constexpr Word pattern436[] = {
     {0xf9400408U, 0xffffffffU},
     {0xf9409c29U, 0xffffffffU},
     {0xf9409d08U, 0xffffffffU},
@@ -42633,8 +42699,8 @@ constexpr Word pattern435[] = {
     {0x1a9f17e0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule510{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern435, 6, 0}, .second = {},
+constexpr Rule rule512{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern436, 6, 0}, .second = {},
     .owner = "23SubChunkStoragePalettedI5BlockLm0ELN19SubChunkStorageUnit4TypeE0EE", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42645,7 +42711,7 @@ constexpr Rule rule510{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule511{
+constexpr Rule rule513{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "23SubChunkStoragePalettedI5BlockLm0ELN19SubChunkStorageUnit4TypeE0EE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -42657,7 +42723,7 @@ constexpr Rule rule511{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern436[] = {
+constexpr Word pattern437[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -42695,8 +42761,8 @@ constexpr Word pattern436[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule512{
-    .kind = Kind::Direct, .first = {pattern436, 36, 0}, .body = {pattern436, 36, 0}, .second = {},
+constexpr Rule rule514{
+    .kind = Kind::Direct, .first = {pattern437, 36, 0}, .body = {pattern437, 36, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -42707,7 +42773,7 @@ constexpr Rule rule512{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern437[] = {
+constexpr Word pattern438[] = {
     {0x1a88b3e2U, 0xffffffffU},
     {0x7100041fU, 0xffffffffU},
     {0x1a9f17e5U, 0xffffffffU},
@@ -42733,7 +42799,7 @@ constexpr Word pattern437[] = {
     {0xf94043e0U, 0xffffffffU},
     {0x91010129U, 0xffffffffU},
 };
-constexpr Word pattern438[] = {
+constexpr Word pattern439[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xa9016ffcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -43267,8 +43333,8 @@ constexpr Word pattern438[] = {
     {0x9531c47bU, 0xfc000000U},
     {0x9531d485U, 0xfc000000U},
 };
-constexpr Rule rule513{
-    .kind = Kind::Branch, .first = {pattern437, 24, 0}, .body = {pattern438, 532, 0}, .second = {},
+constexpr Rule rule515{
+    .kind = Kind::Branch, .first = {pattern438, 24, 0}, .body = {pattern439, 532, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 18,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -43279,7 +43345,7 @@ constexpr Rule rule513{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern439[] = {
+constexpr Word pattern440[] = {
     {0xb9800809U, 0xffffffffU},
     {0x71009d3fU, 0xffffffffU},
     {0x92407d2aU, 0xffffffffU},
@@ -43351,8 +43417,8 @@ constexpr Word pattern439[] = {
     {0x54ffff20U, 0xffffffffU},
     {0x17ffffd7U, 0xffffffffU},
 };
-constexpr Rule rule514{
-    .kind = Kind::Direct, .first = {pattern439, 70, 0}, .body = {pattern439, 70, 0}, .second = {},
+constexpr Rule rule516{
+    .kind = Kind::Direct, .first = {pattern440, 70, 0}, .body = {pattern440, 70, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -43363,7 +43429,7 @@ constexpr Rule rule514{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern440[] = {
+constexpr Word pattern441[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xa9016ffcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -43493,7 +43559,7 @@ constexpr Word pattern440[] = {
     {0xd63f0100U, 0xffffffffU},
     {0xf81803a0U, 0xffffffffU},
 };
-constexpr Word pattern441[] = {
+constexpr Word pattern442[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9400809U, 0xffffffffU},
@@ -43549,8 +43615,8 @@ constexpr Word pattern441[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule515{
-    .kind = Kind::Branch, .first = {pattern440, 128, 0}, .body = {pattern441, 54, 0}, .second = {},
+constexpr Rule rule517{
+    .kind = Kind::Branch, .first = {pattern441, 128, 0}, .body = {pattern442, 54, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 23,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -43561,7 +43627,7 @@ constexpr Rule rule515{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern442[] = {
+constexpr Word pattern443[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -43688,8 +43754,8 @@ constexpr Word pattern442[] = {
     {0xaa1303e0U, 0xffffffffU},
     {0x9531bf94U, 0xfc000000U},
 };
-constexpr Rule rule516{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern442, 125, 0}, .second = {},
+constexpr Rule rule518{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern443, 125, 0}, .second = {},
     .owner = "11LocalPlayer", .slot = 119, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -43700,7 +43766,7 @@ constexpr Rule rule516{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern443[] = {
+constexpr Word pattern444[] = {
     {0x95ddcd5bU, 0xfc000000U},
     {0x370003e0U, 0xffffffffU},
     {0xaa1503e0U, 0xffffffffU},
@@ -43718,11 +43784,11 @@ constexpr Word pattern443[] = {
     {0x9342fd29U, 0xffffffffU},
     {0xcb080168U, 0xffffffffU},
 };
-constexpr Word pattern444[] = {
+constexpr Word pattern445[] = {
     {0x1400010bU, 0xfc000000U},
 };
-constexpr Rule rule517{
-    .kind = Kind::Branch, .first = {pattern443, 16, 0}, .body = {pattern444, 1, 0}, .second = {},
+constexpr Rule rule519{
+    .kind = Kind::Branch, .first = {pattern444, 16, 0}, .body = {pattern445, 1, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -43733,7 +43799,7 @@ constexpr Rule rule517{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern445[] = {
+constexpr Word pattern446[] = {
     {0xb002a638U, 0x9f00001fU},
     {0x1e220000U, 0xffffffffU},
     {0xaa1303e0U, 0xffffffffU},
@@ -43751,7 +43817,7 @@ constexpr Word pattern445[] = {
     {0x54000362U, 0xffffffffU},
     {0xb002a5e1U, 0x9f00001fU},
 };
-constexpr Word pattern446[] = {
+constexpr Word pattern447[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9400809U, 0xffffffffU},
@@ -43769,8 +43835,8 @@ constexpr Word pattern446[] = {
     {0xf940292cU, 0xffffffffU},
     {0x8b0b158bU, 0xffffffffU},
 };
-constexpr Rule rule518{
-    .kind = Kind::Branch, .first = {pattern445, 16, 0}, .body = {pattern446, 16, 0}, .second = {},
+constexpr Rule rule520{
+    .kind = Kind::Branch, .first = {pattern446, 16, 0}, .body = {pattern447, 16, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -43781,7 +43847,7 @@ constexpr Rule rule518{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern447[] = {
+constexpr Word pattern448[] = {
     {0xaa1303e0U, 0xffffffffU},
     {0x940d9351U, 0xfc000000U},
     {0x36000840U, 0xffffffffU},
@@ -43791,8 +43857,8 @@ constexpr Word pattern447[] = {
     {0x9749c8cbU, 0xfc000000U},
     {0xaa1303e0U, 0xffffffffU},
 };
-constexpr Rule rule520{
-    .kind = Kind::Direct, .first = {pattern447, 8, 0}, .body = {}, .second = {},
+constexpr Rule rule522{
+    .kind = Kind::Direct, .first = {pattern448, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -43803,7 +43869,7 @@ constexpr Rule rule520{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern448[] = {
+constexpr Word pattern449[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xf9000bfcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -44588,11 +44654,11 @@ constexpr Word pattern448[] = {
     {0x953fafdfU, 0xfc000000U},
     {0x953fbfe9U, 0xfc000000U},
 };
-constexpr Rule rule519{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern448, 783, 0}, .second = {},
+constexpr Rule rule521{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern449, 783, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule520, .offset = -1228,
+    .dependency = &rule522, .offset = -1228,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -44600,7 +44666,7 @@ constexpr Rule rule519{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern449[] = {
+constexpr Word pattern450[] = {
     {0xb94002a9U, 0xffffffffU},
     {0x52800088U, 0xffffffffU},
     {0xb9400aaaU, 0xffffffffU},
@@ -44610,8 +44676,8 @@ constexpr Word pattern449[] = {
     {0x7100013fU, 0xffffffffU},
     {0xf9000274U, 0xffffffffU},
 };
-constexpr Rule rule522{
-    .kind = Kind::Direct, .first = {pattern449, 8, 0}, .body = {}, .second = {},
+constexpr Rule rule524{
+    .kind = Kind::Direct, .first = {pattern450, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -44622,7 +44688,7 @@ constexpr Rule rule522{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern450[] = {
+constexpr Word pattern451[] = {
     {0xd10503ffU, 0xffffffffU},
     {0xa9107bfdU, 0xffffffffU},
     {0xa9115ffcU, 0xffffffffU},
@@ -44927,11 +44993,11 @@ constexpr Word pattern450[] = {
     {0x54ffff00U, 0xffffffffU},
     {0x95285a7aU, 0xfc000000U},
 };
-constexpr Rule rule521{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern450, 303, 0}, .second = {},
+constexpr Rule rule523{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern451, 303, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule522, .offset = -60,
+    .dependency = &rule524, .offset = -60,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -44939,7 +45005,7 @@ constexpr Rule rule521{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern451[] = {
+constexpr Word pattern452[] = {
     {0xf0fa6b49U, 0x9f00001fU},
     {0x91382d29U, 0xffc003ffU},
     {0x52800348U, 0xffffffffU},
@@ -44949,25 +45015,9 @@ constexpr Word pattern451[] = {
     {0x3900e3e8U, 0xffffffffU},
     {0xf80393eaU, 0xffffffffU},
 };
-constexpr Rule rule523{
-    .kind = Kind::Direct, .first = {pattern451, 8, 0}, .body = {}, .second = {},
+constexpr Rule rule525{
+    .kind = Kind::Direct, .first = {pattern452, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern452[] = {
-    {0xf9464400U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
-constexpr Rule rule524{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern452, 2, 0}, .second = {},
-    .owner = "14ClientInstance", .slot = 186, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
@@ -44978,6 +45028,22 @@ constexpr Rule rule524{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern453[] = {
+    {0xf9464400U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule526{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern453, 2, 0}, .second = {},
+    .owner = "14ClientInstance", .slot = 186, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern454[] = {
     {0xb9590408U, 0xffffffffU},
     {0x3100051fU, 0xffffffffU},
     {0x54000060U, 0xffffffffU},
@@ -44992,8 +45058,8 @@ constexpr Word pattern453[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0x14c07e65U, 0xfc000000U},
 };
-constexpr Rule rule525{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern453, 13, 0}, .second = {},
+constexpr Rule rule527{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern454, 13, 0}, .second = {},
     .owner = "7Options", .slot = 126, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45004,7 +45070,7 @@ constexpr Rule rule525{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern454[] = {
+constexpr Word pattern455[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9400008U, 0xffffffffU},
@@ -45067,24 +45133,8 @@ constexpr Word pattern454[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule526{
-    .kind = Kind::Direct, .first = {pattern454, 61, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern455[] = {
-    {0x2d048400U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
-constexpr Rule rule527{
-    .kind = Kind::Direct, .first = {pattern455, 2, 0}, .body = {}, .second = {},
+constexpr Rule rule528{
+    .kind = Kind::Direct, .first = {pattern455, 61, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45096,6 +45146,22 @@ constexpr Rule rule527{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern456[] = {
+    {0x2d048400U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule529{
+    .kind = Kind::Direct, .first = {pattern456, 2, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern457[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0x6d0323e9U, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
@@ -45220,13 +45286,13 @@ constexpr Word pattern456[] = {
     {0x95269d6eU, 0xfc000000U},
     {0x95269d73U, 0xfc000000U},
 };
-constexpr Word pattern457[] = {
+constexpr Word pattern458[] = {
     {0x2a0103e2U, 0xffffffffU},
     {0x528000c1U, 0xffffffffU},
     {0x1717b521U, 0xfc000000U},
 };
-constexpr Rule rule529{
-    .kind = Kind::CallIdentity, .first = {pattern456, 123, 0}, .body = {pattern457, 3, 0}, .second = {},
+constexpr Rule rule531{
+    .kind = Kind::CallIdentity, .first = {pattern457, 123, 0}, .body = {pattern458, 3, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 25,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45237,11 +45303,11 @@ constexpr Rule rule529{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule528{
-    .kind = Kind::OwnedBranch, .first = {pattern456, 123, 0}, .body = {pattern457, 3, 0}, .second = {},
+constexpr Rule rule530{
+    .kind = Kind::OwnedBranch, .first = {pattern457, 123, 0}, .body = {pattern458, 3, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 25,
     .secondBranchWord = 0,
-    .dependency = &rule529, .offset = 0,
+    .dependency = &rule531, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -45249,7 +45315,7 @@ constexpr Rule rule528{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern458[] = {
+constexpr Word pattern459[] = {
     {0x71000c3fU, 0xffffffffU},
     {0x2a0103e8U, 0xffffffffU},
     {0xaa0003e9U, 0xffffffffU},
@@ -45259,26 +45325,8 @@ constexpr Word pattern458[] = {
     {0xb9007928U, 0xffffffffU},
     {0x174993f2U, 0xfc000000U},
 };
-constexpr Rule rule530{
-    .kind = Kind::Direct, .first = {pattern458, 8, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern459[] = {
-    {0x2a0103e2U, 0xffffffffU},
-    {0x91006000U, 0xffffffffU},
-    {0x2a1f03e1U, 0xffffffffU},
-    {0x174995a0U, 0xfc000000U},
-};
-constexpr Rule rule531{
-    .kind = Kind::Direct, .first = {pattern459, 4, 0}, .body = {}, .second = {},
+constexpr Rule rule532{
+    .kind = Kind::Direct, .first = {pattern459, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45290,6 +45338,24 @@ constexpr Rule rule531{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern460[] = {
+    {0x2a0103e2U, 0xffffffffU},
+    {0x91006000U, 0xffffffffU},
+    {0x2a1f03e1U, 0xffffffffU},
+    {0x174995a0U, 0xfc000000U},
+};
+constexpr Rule rule533{
+    .kind = Kind::Direct, .first = {pattern460, 4, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern461[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf5U, 0xffffffffU},
@@ -45362,12 +45428,12 @@ constexpr Word pattern460[] = {
     {0x95269ad3U, 0xfc000000U},
     {0x95269ad8U, 0xfc000000U},
 };
-constexpr Word pattern461[] = {
+constexpr Word pattern462[] = {
     {0x2a1f03e1U, 0xffffffffU},
     {0x174995eeU, 0xfc000000U},
 };
-constexpr Rule rule533{
-    .kind = Kind::CallIdentity, .first = {pattern460, 71, 0}, .body = {pattern461, 2, 0}, .second = {},
+constexpr Rule rule535{
+    .kind = Kind::CallIdentity, .first = {pattern461, 71, 0}, .body = {pattern462, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 19,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45378,11 +45444,11 @@ constexpr Rule rule533{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule532{
-    .kind = Kind::OwnedBranch, .first = {pattern460, 71, 0}, .body = {pattern461, 2, 0}, .second = {},
+constexpr Rule rule534{
+    .kind = Kind::OwnedBranch, .first = {pattern461, 71, 0}, .body = {pattern462, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 19,
     .secondBranchWord = 0,
-    .dependency = &rule533, .offset = 0,
+    .dependency = &rule535, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -45390,8 +45456,8 @@ constexpr Rule rule532{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule534{
-    .kind = Kind::Direct, .first = {pattern126, 15, 0}, .body = {}, .second = {},
+constexpr Rule rule536{
+    .kind = Kind::Direct, .first = {pattern127, 15, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45402,7 +45468,7 @@ constexpr Rule rule534{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern462[] = {
+constexpr Word pattern463[] = {
     {0x93407c28U, 0xffffffffU},
     {0x52800029U, 0xffffffffU},
     {0x1ac12129U, 0xffffffffU},
@@ -45417,29 +45483,8 @@ constexpr Word pattern462[] = {
     {0xb8287809U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule535{
-    .kind = Kind::Direct, .first = {pattern462, 13, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern463[] = {
-    {0x93407c28U, 0xffffffffU},
-    {0xd343fd08U, 0xffffffffU},
-    {0x927ee908U, 0xffffffffU},
-    {0xb8686808U, 0xffffffffU},
-    {0x1ac12508U, 0xffffffffU},
-    {0x12000100U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
-constexpr Rule rule536{
-    .kind = Kind::Direct, .first = {pattern463, 7, 0}, .body = {}, .second = {},
+constexpr Rule rule537{
+    .kind = Kind::Direct, .first = {pattern463, 13, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45451,6 +45496,27 @@ constexpr Rule rule536{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern464[] = {
+    {0x93407c28U, 0xffffffffU},
+    {0xd343fd08U, 0xffffffffU},
+    {0x927ee908U, 0xffffffffU},
+    {0xb8686808U, 0xffffffffU},
+    {0x1ac12508U, 0xffffffffU},
+    {0x12000100U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule538{
+    .kind = Kind::Direct, .first = {pattern464, 7, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern465[] = {
     {0xf9412808U, 0xffffffffU},
     {0xb4000108U, 0xffffffffU},
     {0xa9bf7bfdU, 0xffffffffU},
@@ -45463,8 +45529,8 @@ constexpr Word pattern464[] = {
     {0x2a1f03e0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule537{
-    .kind = Kind::Direct, .first = {pattern464, 11, 0}, .body = {}, .second = {},
+constexpr Rule rule539{
+    .kind = Kind::Direct, .first = {pattern465, 11, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45475,7 +45541,7 @@ constexpr Rule rule537{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern465[] = {
+constexpr Word pattern466[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -45544,27 +45610,8 @@ constexpr Word pattern465[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd61f0060U, 0xffffffffU},
 };
-constexpr Rule rule538{
-    .kind = Kind::Direct, .first = {pattern465, 67, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern466[] = {
-    {0xb9400008U, 0xffffffffU},
-    {0x12bfff89U, 0xffffffffU},
-    {0x6a28013fU, 0xffffffffU},
-    {0x1a9f17e0U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
-constexpr Rule rule539{
-    .kind = Kind::Direct, .first = {pattern466, 5, 0}, .body = {}, .second = {},
+constexpr Rule rule540{
+    .kind = Kind::Direct, .first = {pattern466, 67, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45576,6 +45623,25 @@ constexpr Rule rule539{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern467[] = {
+    {0xb9400008U, 0xffffffffU},
+    {0x12bfff89U, 0xffffffffU},
+    {0x6a28013fU, 0xffffffffU},
+    {0x1a9f17e0U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule541{
+    .kind = Kind::Direct, .first = {pattern467, 5, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern468[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xf90023f9U, 0xffffffffU},
@@ -45706,8 +45772,8 @@ constexpr Word pattern467[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x94fdd6baU, 0xfc000000U},
 };
-constexpr Rule rule540{
-    .kind = Kind::VtableSlot, .first = {pattern467, 129, 0}, .body = {pattern467, 129, 0}, .second = {},
+constexpr Rule rule542{
+    .kind = Kind::VtableSlot, .first = {pattern468, 129, 0}, .body = {pattern468, 129, 0}, .second = {},
     .owner = "18OverworldDimension", .slot = 12, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45718,7 +45784,7 @@ constexpr Rule rule540{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern468[] = {
+constexpr Word pattern469[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -45782,8 +45848,8 @@ constexpr Word pattern468[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0x14461b7cU, 0xfc000000U},
 };
-constexpr Rule rule541{
-    .kind = Kind::Direct, .first = {pattern468, 62, 0}, .body = {}, .second = {},
+constexpr Rule rule543{
+    .kind = Kind::Direct, .first = {pattern469, 62, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45794,8 +45860,8 @@ constexpr Rule rule541{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule543{
-    .kind = Kind::VtableSlot, .first = {pattern467, 129, 0}, .body = {pattern467, 129, 0}, .second = {},
+constexpr Rule rule545{
+    .kind = Kind::VtableSlot, .first = {pattern468, 129, 0}, .body = {pattern468, 129, 0}, .second = {},
     .owner = "18OverworldDimension", .slot = 12, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45806,7 +45872,7 @@ constexpr Rule rule543{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern469[] = {
+constexpr Word pattern470[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -45875,11 +45941,11 @@ constexpr Word pattern469[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule542{
-    .kind = Kind::OwnedBranch, .first = {pattern467, 129, 0}, .body = {pattern469, 67, 0}, .second = {},
+constexpr Rule rule544{
+    .kind = Kind::OwnedBranch, .first = {pattern468, 129, 0}, .body = {pattern470, 67, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 90,
     .secondBranchWord = 0,
-    .dependency = &rule543, .offset = 0,
+    .dependency = &rule545, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -45887,8 +45953,8 @@ constexpr Rule rule542{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule546{
-    .kind = Kind::VtableSlot, .first = {pattern467, 129, 0}, .body = {pattern467, 129, 0}, .second = {},
+constexpr Rule rule548{
+    .kind = Kind::VtableSlot, .first = {pattern468, 129, 0}, .body = {pattern468, 129, 0}, .second = {},
     .owner = "18OverworldDimension", .slot = 12, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45899,11 +45965,11 @@ constexpr Rule rule546{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule545{
-    .kind = Kind::OwnedBranch, .first = {pattern467, 129, 0}, .body = {pattern469, 67, 0}, .second = {},
+constexpr Rule rule547{
+    .kind = Kind::OwnedBranch, .first = {pattern468, 129, 0}, .body = {pattern470, 67, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 90,
     .secondBranchWord = 0,
-    .dependency = &rule546, .offset = 0,
+    .dependency = &rule548, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -45911,11 +45977,11 @@ constexpr Rule rule545{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule544{
-    .kind = Kind::OwnedBranch, .first = {pattern469, 67, 0}, .body = {pattern26, 2, 0}, .second = {},
+constexpr Rule rule546{
+    .kind = Kind::OwnedBranch, .first = {pattern470, 67, 0}, .body = {pattern26, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 53,
     .secondBranchWord = 0,
-    .dependency = &rule545, .offset = 0,
+    .dependency = &rule547, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -45923,7 +45989,7 @@ constexpr Rule rule544{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule547{
+constexpr Rule rule549{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "11FishingHook", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -45935,7 +46001,7 @@ constexpr Rule rule547{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern470[] = {
+constexpr Word pattern471[] = {
     {0x12001c28U, 0xffffffffU},
     {0x7100391fU, 0xffffffffU},
     {0x540000e0U, 0xffffffffU},
@@ -45948,8 +46014,8 @@ constexpr Word pattern470[] = {
     {0x14000179U, 0xfc000000U},
     {0x140bb0acU, 0xfc000000U},
 };
-constexpr Rule rule548{
-    .kind = Kind::VtableSlot, .first = {pattern470, 11, 0}, .body = {pattern470, 11, 0}, .second = {},
+constexpr Rule rule550{
+    .kind = Kind::VtableSlot, .first = {pattern471, 11, 0}, .body = {pattern471, 11, 0}, .second = {},
     .owner = "11FishingHook", .slot = 75, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45960,14 +46026,14 @@ constexpr Rule rule548{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern471[] = {
+constexpr Word pattern472[] = {
     {0xf9422408U, 0xffffffffU},
     {0xb100051fU, 0xffffffffU},
     {0x1a9f07e0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule549{
-    .kind = Kind::Direct, .first = {pattern471, 4, 0}, .body = {}, .second = {},
+constexpr Rule rule551{
+    .kind = Kind::Direct, .first = {pattern472, 4, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -45978,7 +46044,7 @@ constexpr Rule rule549{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern472[] = {
+constexpr Word pattern473[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa9045ff8U, 0xffffffffU},
@@ -46085,12 +46151,12 @@ constexpr Word pattern472[] = {
     {0x54fff8a0U, 0xffffffffU},
     {0x95268e3dU, 0xfc000000U},
 };
-constexpr Word pattern473[] = {
+constexpr Word pattern474[] = {
     {0xf9414400U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule550{
-    .kind = Kind::Branch, .first = {pattern472, 105, 0}, .body = {pattern473, 2, 0}, .second = {},
+constexpr Rule rule552{
+    .kind = Kind::Branch, .first = {pattern473, 105, 0}, .body = {pattern474, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 53,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -46101,8 +46167,8 @@ constexpr Rule rule550{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule551{
-    .kind = Kind::Direct, .first = {pattern412, 88, 0}, .body = {}, .second = {},
+constexpr Rule rule553{
+    .kind = Kind::Direct, .first = {pattern413, 88, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -46113,8 +46179,8 @@ constexpr Rule rule551{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule552{
-    .kind = Kind::Branch, .first = {pattern413, 16, 0}, .body = {pattern414, 2, 0}, .second = {},
+constexpr Rule rule554{
+    .kind = Kind::Branch, .first = {pattern414, 16, 0}, .body = {pattern415, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -46125,7 +46191,7 @@ constexpr Rule rule552{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern474[] = {
+constexpr Word pattern475[] = {
     {0xf9404e60U, 0xffffffffU},
     {0xd10203a8U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
@@ -46156,7 +46222,7 @@ constexpr Word pattern474[] = {
     {0xb4000174U, 0xffffffffU},
     {0x91002281U, 0xffffffffU},
 };
-constexpr Word pattern475[] = {
+constexpr Word pattern476[] = {
     {0xf946080aU, 0xffffffffU},
     {0xf9460c09U, 0xffffffffU},
     {0xa900250aU, 0xffffffffU},
@@ -46169,7 +46235,7 @@ constexpr Word pattern475[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Word pattern476[] = {
+constexpr Word pattern477[] = {
     {0xd63f0100U, 0xffffffffU},
     {0xb4000b80U, 0xffffffffU},
     {0x3940ba68U, 0xffffffffU},
@@ -46196,8 +46262,8 @@ constexpr Word pattern476[] = {
     {0xf94013e0U, 0xffffffffU},
     {0xb4000040U, 0xffffffffU},
 };
-constexpr Rule rule553{
-    .kind = Kind::Branch, .first = {pattern474, 29, 0}, .body = {pattern475, 11, 0}, .second = {pattern476, 25, 0},
+constexpr Rule rule555{
+    .kind = Kind::Branch, .first = {pattern475, 29, 0}, .body = {pattern476, 11, 0}, .second = {pattern477, 25, 0},
     .owner = "", .slot = 0, .branchWord = 2,
     .secondBranchWord = 6,
     .dependency = nullptr, .offset = 0,
@@ -46208,10 +46274,10 @@ constexpr Rule rule553{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern477[] = {
+constexpr Word pattern478[] = {
     {0x14000000U, 0xfc000000U},
 };
-constexpr Word pattern478[] = {
+constexpr Word pattern479[] = {
     {0xf9407c00U, 0xffffffffU},
     {0xf9400008U, 0xffffffffU},
     {0xf9409108U, 0xffffffffU},
@@ -46238,8 +46304,8 @@ constexpr Word pattern478[] = {
     {0xf9400ff5U, 0xffffffffU},
     {0x71006d1fU, 0xffffffffU},
 };
-constexpr Rule rule554{
-    .kind = Kind::Branch, .first = {pattern474, 29, 0}, .body = {pattern477, 1, 0}, .second = {pattern478, 25, 0},
+constexpr Rule rule556{
+    .kind = Kind::Branch, .first = {pattern475, 29, 0}, .body = {pattern478, 1, 0}, .second = {pattern479, 25, 0},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 10,
     .dependency = nullptr, .offset = 0,
@@ -46250,8 +46316,8 @@ constexpr Rule rule554{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule555{
-    .kind = Kind::Branch, .first = {pattern474, 29, 0}, .body = {pattern477, 1, 0}, .second = {pattern478, 25, 0},
+constexpr Rule rule557{
+    .kind = Kind::Branch, .first = {pattern475, 29, 0}, .body = {pattern478, 1, 0}, .second = {pattern479, 25, 0},
     .owner = "", .slot = 0, .branchWord = 13,
     .secondBranchWord = 16,
     .dependency = nullptr, .offset = 0,
@@ -46262,7 +46328,7 @@ constexpr Rule rule555{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule556{
+constexpr Rule rule558{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "26ChestContainerManagerModel", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -46274,12 +46340,12 @@ constexpr Rule rule556{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern479[] = {
+constexpr Word pattern480[] = {
     {0x39414000U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule557{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern479, 2, 0}, .second = {},
+constexpr Rule rule559{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern480, 2, 0}, .second = {},
     .owner = "26ChestContainerManagerModel", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -46290,12 +46356,12 @@ constexpr Rule rule557{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern480[] = {
+constexpr Word pattern481[] = {
     {0x39414400U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule558{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern480, 2, 0}, .second = {},
+constexpr Rule rule560{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern481, 2, 0}, .second = {},
     .owner = "26ChestContainerManagerModel", .slot = 4, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -46306,7 +46372,7 @@ constexpr Rule rule558{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern481[] = {
+constexpr Word pattern482[] = {
     {0xd10383ffU, 0xffffffffU},
     {0xa9087bfdU, 0xffffffffU},
     {0xf9004bfbU, 0xffffffffU},
@@ -46663,8 +46729,8 @@ constexpr Word pattern481[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule559{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern481, 355, 0}, .second = {},
+constexpr Rule rule561{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern482, 355, 0}, .second = {},
     .owner = "26ChestContainerManagerModel", .slot = 23, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -46675,7 +46741,7 @@ constexpr Rule rule559{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern482[] = {
+constexpr Word pattern483[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf5U, 0xffffffffU},
@@ -46727,8 +46793,8 @@ constexpr Word pattern482[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule562{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern482, 50, 0}, .second = {},
+constexpr Rule rule564{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern483, 50, 0}, .second = {},
     .owner = "26ChestContainerManagerModel", .slot = 10, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -46739,7 +46805,7 @@ constexpr Rule rule562{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern483[] = {
+constexpr Word pattern484[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf5U, 0xffffffffU},
@@ -46785,11 +46851,11 @@ constexpr Word pattern483[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule561{
-    .kind = Kind::OwnedBranch, .first = {pattern482, 50, 0}, .body = {pattern483, 44, 0}, .second = {},
+constexpr Rule rule563{
+    .kind = Kind::OwnedBranch, .first = {pattern483, 50, 0}, .body = {pattern484, 44, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 11,
     .secondBranchWord = 0,
-    .dependency = &rule562, .offset = 0,
+    .dependency = &rule564, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -46797,8 +46863,8 @@ constexpr Rule rule561{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule563{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern482, 50, 0}, .second = {},
+constexpr Rule rule565{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern483, 50, 0}, .second = {},
     .owner = "26ChestContainerManagerModel", .slot = 10, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -46809,7 +46875,7 @@ constexpr Rule rule563{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern484[] = {
+constexpr Word pattern485[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf5U, 0xffffffffU},
@@ -46855,20 +46921,20 @@ constexpr Word pattern484[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr const Rule* alternatives560[] = {&rule561};
-constexpr Rule rule560{
-    .kind = Kind::OwnedBranch, .first = {pattern482, 50, 0}, .body = {pattern484, 44, 0}, .second = {},
+constexpr const Rule* alternatives562[] = {&rule563};
+constexpr Rule rule562{
+    .kind = Kind::OwnedBranch, .first = {pattern483, 50, 0}, .body = {pattern485, 44, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 11,
     .secondBranchWord = 0,
-    .dependency = &rule563, .offset = 0,
+    .dependency = &rule565, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives560, .alternativeCount = 1,
+    .alternatives = alternatives562, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule564{
+constexpr Rule rule566{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "19LevelContainerModel", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -46880,7 +46946,7 @@ constexpr Rule rule564{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule565{
+constexpr Rule rule567{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "22PlayerUIContainerModel", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -46892,14 +46958,14 @@ constexpr Rule rule565{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern485[] = {
+constexpr Word pattern486[] = {
     {0xa951a009U, 0xffffffffU},
     {0xcb090108U, 0xffffffffU},
     {0xd348fd00U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule566{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern485, 4, 0}, .second = {},
+constexpr Rule rule568{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern486, 4, 0}, .second = {},
     .owner = "19LevelContainerModel", .slot = 5, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -46910,7 +46976,7 @@ constexpr Rule rule566{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern486[] = {
+constexpr Word pattern487[] = {
     {0x37f80161U, 0xffffffffU},
     {0xa951a009U, 0xffffffffU},
     {0x2a0103eaU, 0xffffffffU},
@@ -46926,8 +46992,8 @@ constexpr Word pattern486[] = {
     {0x91000000U, 0xffc003ffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule567{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern486, 14, 0}, .second = {},
+constexpr Rule rule569{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern487, 14, 0}, .second = {},
     .owner = "19LevelContainerModel", .slot = 9, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -46938,7 +47004,7 @@ constexpr Rule rule567{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern487[] = {
+constexpr Word pattern488[] = {
     {0xa9bb7bfdU, 0xffffffffU},
     {0xa90167fcU, 0xffffffffU},
     {0xa9025ff8U, 0xffffffffU},
@@ -46972,7 +47038,7 @@ constexpr Word pattern487[] = {
     {0x37002040U, 0xffffffffU},
     {0x1400026bU, 0xffffffffU},
 };
-constexpr Word pattern488[] = {
+constexpr Word pattern489[] = {
     {0xa9bb7bfdU, 0xffffffffU},
     {0xa90167fcU, 0xffffffffU},
     {0xa9025ff8U, 0xffffffffU},
@@ -47732,8 +47798,8 @@ constexpr Word pattern488[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule569{
-    .kind = Kind::Direct, .first = {pattern487, 32, 0}, .body = {pattern488, 758, 0}, .second = {},
+constexpr Rule rule571{
+    .kind = Kind::Direct, .first = {pattern488, 32, 0}, .body = {pattern489, 758, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -47744,7 +47810,7 @@ constexpr Rule rule569{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern489[] = {
+constexpr Word pattern490[] = {
     {0x910403e1U, 0xffffffffU},
     {0xaa1403e0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
@@ -47758,11 +47824,11 @@ constexpr Word pattern489[] = {
     {0x910403e1U, 0xffffffffU},
     {0xd63f0100U, 0xffffffffU},
 };
-constexpr Rule rule568{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern489, 12, 0}, .second = {},
+constexpr Rule rule570{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern490, 12, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule569, .offset = 2340,
+    .dependency = &rule571, .offset = 2340,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -47770,8 +47836,8 @@ constexpr Rule rule568{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule571{
-    .kind = Kind::Direct, .first = {pattern487, 32, 0}, .body = {pattern488, 758, 0}, .second = {},
+constexpr Rule rule573{
+    .kind = Kind::Direct, .first = {pattern488, 32, 0}, .body = {pattern489, 758, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -47782,7 +47848,7 @@ constexpr Rule rule571{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern490[] = {
+constexpr Word pattern491[] = {
     {0x394163e8U, 0xffffffffU},
     {0x370007e8U, 0xffffffffU},
     {0x394103e8U, 0xffffffffU},
@@ -47796,11 +47862,11 @@ constexpr Word pattern490[] = {
     {0x37000868U, 0xffffffffU},
     {0xf9404fe0U, 0xffffffffU},
 };
-constexpr Rule rule570{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern490, 12, 0}, .second = {},
+constexpr Rule rule572{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern491, 12, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule571, .offset = 2388,
+    .dependency = &rule573, .offset = 2388,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -47808,7 +47874,7 @@ constexpr Rule rule570{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern491[] = {
+constexpr Word pattern492[] = {
     {0xaa1603e0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
     {0x90000008U, 0x9f00001fU},
@@ -47835,8 +47901,8 @@ constexpr Word pattern491[] = {
     {0xd63f0100U, 0xffffffffU},
     {0x9102c3e0U, 0xffffffffU},
 };
-constexpr Rule rule572{
-    .kind = Kind::Direct, .first = {pattern491, 25, 92}, .body = {}, .second = {},
+constexpr Rule rule574{
+    .kind = Kind::Direct, .first = {pattern492, 25, 92}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -47847,7 +47913,7 @@ constexpr Rule rule572{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern492[] = {
+constexpr Word pattern493[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xf9002bf5U, 0xffffffffU},
@@ -47915,8 +47981,8 @@ constexpr Word pattern492[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule573{
-    .kind = Kind::VtableSlot, .first = {pattern492, 66, 0}, .body = {pattern492, 66, 0}, .second = {},
+constexpr Rule rule575{
+    .kind = Kind::VtableSlot, .first = {pattern493, 66, 0}, .body = {pattern493, 66, 0}, .second = {},
     .owner = "10SceneStack", .slot = 21, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -47927,7 +47993,7 @@ constexpr Rule rule573{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern493[] = {
+constexpr Word pattern494[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9402800U, 0xffffffffU},
@@ -47942,8 +48008,8 @@ constexpr Word pattern493[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule574{
-    .kind = Kind::Direct, .first = {pattern493, 13, 0}, .body = {}, .second = {},
+constexpr Rule rule576{
+    .kind = Kind::Direct, .first = {pattern494, 13, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -47954,7 +48020,7 @@ constexpr Rule rule574{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern494[] = {
+constexpr Word pattern495[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -47984,8 +48050,8 @@ constexpr Word pattern494[] = {
     {0xf9470a60U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule576{
-    .kind = Kind::Direct, .first = {pattern494, 28, 68}, .body = {}, .second = {},
+constexpr Rule rule578{
+    .kind = Kind::Direct, .first = {pattern495, 28, 68}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -47996,7 +48062,7 @@ constexpr Rule rule576{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern495[] = {
+constexpr Word pattern496[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -48026,9 +48092,9 @@ constexpr Word pattern495[] = {
     {0xf9470a60U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr const Rule* alternatives575[] = {&rule576};
-constexpr Rule rule575{
-    .kind = Kind::Direct, .first = {pattern495, 28, 68}, .body = {}, .second = {},
+constexpr const Rule* alternatives577[] = {&rule578};
+constexpr Rule rule577{
+    .kind = Kind::Direct, .first = {pattern496, 28, 68}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -48036,10 +48102,10 @@ constexpr Rule rule575{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives575, .alternativeCount = 1,
+    .alternatives = alternatives577, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule577{
+constexpr Rule rule579{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "NSt6__ndk120__shared_ptr_emplaceI7UISceneNS_9allocatorIS1_EEEE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -48051,7 +48117,7 @@ constexpr Rule rule577{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule578{
+constexpr Rule rule580{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "21ChestScreenController", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -48063,7 +48129,7 @@ constexpr Rule rule578{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule579{
+constexpr Rule rule581{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "NSt6__ndk120__shared_ptr_emplaceI21ChestScreenControllerNS_9allocatorIS1_EEEE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -48075,7 +48141,7 @@ constexpr Rule rule579{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern496[] = {
+constexpr Word pattern497[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa9046ffcU, 0xffffffffU},
@@ -48123,8 +48189,8 @@ constexpr Word pattern496[] = {
     {0xaa1c03e7U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule580{
-    .kind = Kind::ClassTableIdentity, .first = {pattern496, 46, 0}, .body = {}, .second = {},
+constexpr Rule rule582{
+    .kind = Kind::ClassTableIdentity, .first = {pattern497, 46, 0}, .body = {}, .second = {},
     .owner = "7UIScene", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -48135,7 +48201,7 @@ constexpr Rule rule580{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern497[] = {
+constexpr Word pattern498[] = {
     {0x52801400U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
     {0xaa0003f3U, 0xffffffffU},
@@ -48159,8 +48225,8 @@ constexpr Word pattern497[] = {
     {0xf940b7fcU, 0xffffffffU},
     {0xa90d4ff8U, 0xffffffffU},
 };
-constexpr Rule rule581{
-    .kind = Kind::ClassTableIdentity, .first = {pattern497, 22, 0}, .body = {}, .second = {},
+constexpr Rule rule583{
+    .kind = Kind::ClassTableIdentity, .first = {pattern498, 22, 0}, .body = {}, .second = {},
     .owner = "NSt6__ndk120__shared_ptr_emplaceI7UISceneNS_9allocatorIS1_EEEE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -48171,7 +48237,7 @@ constexpr Rule rule581{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern498[] = {
+constexpr Word pattern499[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xa9055ff8U, 0xffffffffU},
@@ -48220,8 +48286,8 @@ constexpr Word pattern498[] = {
     {0xf9072674U, 0xffffffffU},
     {0x39388268U, 0xffffffffU},
 };
-constexpr Rule rule582{
-    .kind = Kind::ClassTableIdentity, .first = {pattern498, 47, 0}, .body = {}, .second = {},
+constexpr Rule rule584{
+    .kind = Kind::ClassTableIdentity, .first = {pattern499, 47, 0}, .body = {}, .second = {},
     .owner = "21ChestScreenController", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -48232,7 +48298,7 @@ constexpr Rule rule582{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern499[] = {
+constexpr Word pattern500[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bfbU, 0xffffffffU},
@@ -48283,8 +48349,8 @@ constexpr Word pattern499[] = {
     {0xa9004ed5U, 0xffffffffU},
     {0xb4000397U, 0xffffffffU},
 };
-constexpr Rule rule583{
-    .kind = Kind::ClassTableIdentity, .first = {pattern499, 49, 0}, .body = {}, .second = {},
+constexpr Rule rule585{
+    .kind = Kind::ClassTableIdentity, .first = {pattern500, 49, 0}, .body = {}, .second = {},
     .owner = "NSt6__ndk120__shared_ptr_emplaceI21ChestScreenControllerNS_9allocatorIS1_EEEE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -48295,7 +48361,7 @@ constexpr Rule rule583{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern500[] = {
+constexpr Word pattern501[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9057bfdU, 0xffffffffU},
     {0xf90033f5U, 0xffffffffU},
@@ -48362,8 +48428,8 @@ constexpr Word pattern500[] = {
     {0x95de625dU, 0xfc000000U},
     {0x95de6262U, 0xfc000000U},
 };
-constexpr Rule rule584{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern500, 65, 0}, .second = {},
+constexpr Rule rule586{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern501, 65, 0}, .second = {},
     .owner = "10SceneStack", .slot = 22, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -48374,7 +48440,7 @@ constexpr Rule rule584{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern501[] = {
+constexpr Word pattern502[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa90367faU, 0xffffffffU},
@@ -48470,7 +48536,7 @@ constexpr Word pattern501[] = {
     {0x95de629eU, 0xfc000000U},
     {0x95de62a3U, 0xfc000000U},
 };
-constexpr Word pattern502[] = {
+constexpr Word pattern503[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9057bfdU, 0xffffffffU},
     {0xf90033f5U, 0xffffffffU},
@@ -48553,8 +48619,8 @@ constexpr Word pattern502[] = {
     {0x95de62fcU, 0xfc000000U},
     {0x95de6301U, 0xfc000000U},
 };
-constexpr Rule rule585{
-    .kind = Kind::Branch, .first = {pattern500, 65, 0}, .body = {pattern501, 94, 0}, .second = {pattern502, 81, 0},
+constexpr Rule rule587{
+    .kind = Kind::Branch, .first = {pattern501, 65, 0}, .body = {pattern502, 94, 0}, .second = {pattern503, 81, 0},
     .owner = "", .slot = 0, .branchWord = 14,
     .secondBranchWord = 30,
     .dependency = nullptr, .offset = 0,
@@ -48565,8 +48631,8 @@ constexpr Rule rule585{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule586{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern502, 81, 0}, .second = {},
+constexpr Rule rule588{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern503, 81, 0}, .second = {},
     .owner = "10SceneStack", .slot = 20, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -48577,7 +48643,7 @@ constexpr Rule rule586{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern503[] = {
+constexpr Word pattern504[] = {
     {0xb9400829U, 0xffffffffU},
     {0xf940002aU, 0xffffffffU},
     {0x52800028U, 0xffffffffU},
@@ -48586,8 +48652,8 @@ constexpr Word pattern503[] = {
     {0xf9049c0aU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule587{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern503, 7, 0}, .second = {},
+constexpr Rule rule589{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern504, 7, 0}, .second = {},
     .owner = "21ChestScreenController", .slot = 22, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -48598,7 +48664,7 @@ constexpr Rule rule587{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern504[] = {
+constexpr Word pattern505[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -48624,8 +48690,8 @@ constexpr Word pattern504[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd61f0020U, 0xffffffffU},
 };
-constexpr Rule rule588{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern504, 24, 0}, .second = {},
+constexpr Rule rule590{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern505, 24, 0}, .second = {},
     .owner = "14ClientInstance", .slot = 256, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -48636,7 +48702,7 @@ constexpr Rule rule588{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern505[] = {
+constexpr Word pattern506[] = {
     {0xb9408809U, 0xffffffffU},
     {0x340002a9U, 0xffffffffU},
     {0xb940900aU, 0xffffffffU},
@@ -48662,8 +48728,8 @@ constexpr Word pattern505[] = {
     {0xa9007d1fU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule589{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern505, 24, 0}, .second = {},
+constexpr Rule rule591{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern506, 24, 0}, .second = {},
     .owner = "10SceneStack", .slot = 51, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -48674,7 +48740,7 @@ constexpr Rule rule589{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern506[] = {
+constexpr Word pattern507[] = {
     {0x90000001U, 0x9f00001fU},
     {0x91000021U, 0xffc003ffU},
     {0xd100e3a0U, 0xffffffffU},
@@ -48701,7 +48767,7 @@ constexpr Word pattern506[] = {
     {0x14000072U, 0xffffffffU},
     {0xaa1603e0U, 0xffffffffU},
 };
-constexpr Word pattern507[] = {
+constexpr Word pattern508[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -48723,7 +48789,7 @@ constexpr Word pattern507[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0x14000000U, 0xfc000000U},
 };
-constexpr Word pattern508[] = {
+constexpr Word pattern509[] = {
     {0xaa0003f3U, 0xffffffffU},
     {0xd102c3a0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
@@ -48750,8 +48816,8 @@ constexpr Word pattern508[] = {
     {0x14000006U, 0xffffffffU},
     {0x14000007U, 0xffffffffU},
 };
-constexpr Rule rule590{
-    .kind = Kind::Branch, .first = {pattern506, 25, 0}, .body = {pattern507, 20, 0}, .second = {pattern508, 25, 0},
+constexpr Rule rule592{
+    .kind = Kind::Branch, .first = {pattern507, 25, 0}, .body = {pattern508, 20, 0}, .second = {pattern509, 25, 0},
     .owner = "", .slot = 0, .branchWord = 18,
     .secondBranchWord = 2,
     .dependency = nullptr, .offset = 0,
@@ -48762,7 +48828,7 @@ constexpr Rule rule590{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule591{
+constexpr Rule rule593{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "7UIScene", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -48774,7 +48840,7 @@ constexpr Rule rule591{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule592{
+constexpr Rule rule594{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "21AnvilScreenController", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -48786,7 +48852,7 @@ constexpr Rule rule592{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule593{
+constexpr Rule rule595{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "31AnvilContainerManagerController", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -48798,7 +48864,7 @@ constexpr Rule rule593{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern509[] = {
+constexpr Word pattern510[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xa90557f6U, 0xffffffffU},
@@ -48855,8 +48921,8 @@ constexpr Word pattern509[] = {
     {0x95fa1f69U, 0xfc000000U},
     {0x95fa1f6eU, 0xfc000000U},
 };
-constexpr Rule rule595{
-    .kind = Kind::Direct, .first = {pattern509, 55, 0}, .body = {pattern509, 55, 0}, .second = {},
+constexpr Rule rule597{
+    .kind = Kind::Direct, .first = {pattern510, 55, 0}, .body = {pattern510, 55, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -48867,7 +48933,7 @@ constexpr Rule rule595{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern510[] = {
+constexpr Word pattern511[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xa90557f6U, 0xffffffffU},
@@ -48877,11 +48943,11 @@ constexpr Word pattern510[] = {
     {0xaa0103f3U, 0xffffffffU},
     {0xf94016a8U, 0xffffffffU},
 };
-constexpr Rule rule594{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern510, 8, 0}, .second = {},
+constexpr Rule rule596{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern511, 8, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule595, .offset = 0,
+    .dependency = &rule597, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -48889,7 +48955,7 @@ constexpr Rule rule594{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern511[] = {
+constexpr Word pattern512[] = {
     {0xd102c3ffU, 0xffffffffU},
     {0xa9077bfdU, 0xffffffffU},
     {0xf90043f7U, 0xffffffffU},
@@ -48955,7 +49021,7 @@ constexpr Word pattern511[] = {
     {0x9512fa10U, 0xfc000000U},
     {0xaa0003e1U, 0xffffffffU},
 };
-constexpr Word pattern512[] = {
+constexpr Word pattern513[] = {
     {0xd102c3ffU, 0xffffffffU},
     {0xa9077bfdU, 0xffffffffU},
     {0xf90043f7U, 0xffffffffU},
@@ -49188,8 +49254,8 @@ constexpr Word pattern512[] = {
     {0x95fba4a0U, 0xfc000000U},
     {0x95fba4a5U, 0xfc000000U},
 };
-constexpr Rule rule597{
-    .kind = Kind::Direct, .first = {pattern511, 64, 0}, .body = {pattern512, 231, 0}, .second = {},
+constexpr Rule rule599{
+    .kind = Kind::Direct, .first = {pattern512, 64, 0}, .body = {pattern513, 231, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -49200,7 +49266,7 @@ constexpr Rule rule597{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern513[] = {
+constexpr Word pattern514[] = {
     {0xd102c3ffU, 0xffffffffU},
     {0xa9077bfdU, 0xffffffffU},
     {0xf90043f7U, 0xffffffffU},
@@ -49210,11 +49276,11 @@ constexpr Word pattern513[] = {
     {0xd53bd057U, 0xffffffffU},
     {0x52800049U, 0xffffffffU},
 };
-constexpr Rule rule596{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern513, 8, 0}, .second = {},
+constexpr Rule rule598{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern514, 8, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule597, .offset = 0,
+    .dependency = &rule599, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -49222,7 +49288,7 @@ constexpr Rule rule596{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern514[] = {
+constexpr Word pattern515[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xa9054ff4U, 0xffffffffU},
@@ -49270,8 +49336,8 @@ constexpr Word pattern514[] = {
     {0x9527db38U, 0xfc000000U},
     {0x9527eb42U, 0xfc000000U},
 };
-constexpr Rule rule599{
-    .kind = Kind::Direct, .first = {pattern514, 46, 0}, .body = {pattern514, 46, 0}, .second = {},
+constexpr Rule rule601{
+    .kind = Kind::Direct, .first = {pattern515, 46, 0}, .body = {pattern515, 46, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -49282,7 +49348,7 @@ constexpr Rule rule599{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern515[] = {
+constexpr Word pattern516[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xa9054ff4U, 0xffffffffU},
@@ -49292,32 +49358,8 @@ constexpr Word pattern515[] = {
     {0x910033e0U, 0xffffffffU},
     {0xf9401688U, 0xffffffffU},
 };
-constexpr Rule rule598{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern515, 8, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = &rule599, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule601{
-    .kind = Kind::Direct, .first = {pattern503, 7, 0}, .body = {pattern503, 7, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule600{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern503, 7, 0}, .second = {},
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern516, 8, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = &rule601, .offset = 0,
@@ -49328,7 +49370,31 @@ constexpr Rule rule600{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
+constexpr Rule rule603{
+    .kind = Kind::Direct, .first = {pattern504, 7, 0}, .body = {pattern504, 7, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
 constexpr Rule rule602{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern504, 7, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = &rule603, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule604{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "19HudScreenController", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -49340,7 +49406,7 @@ constexpr Rule rule602{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule603{
+constexpr Rule rule605{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "25ClientInstanceScreenModel", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -49352,7 +49418,7 @@ constexpr Rule rule603{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule604{
+constexpr Rule rule606{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "10BoolOption", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -49364,7 +49430,7 @@ constexpr Rule rule604{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern516[] = {
+constexpr Word pattern517[] = {
     {0x90000008U, 0x9f00001fU},
     {0xf9412908U, 0xffc003ffU},
     {0xb40002a8U, 0xffffffffU},
@@ -49386,7 +49452,7 @@ constexpr Word pattern516[] = {
     {0x90000000U, 0x9f00001fU},
     {0x9105c000U, 0xffc003ffU},
 };
-constexpr Word pattern517[] = {
+constexpr Word pattern518[] = {
     {0x90000008U, 0x9f00001fU},
     {0xf9412908U, 0xffc003ffU},
     {0xb40002e8U, 0xffffffffU},
@@ -49407,8 +49473,8 @@ constexpr Word pattern517[] = {
     {0x390e6509U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule605{
-    .kind = Kind::Data, .first = {pattern516, 20, 0}, .body = {}, .second = {pattern517, 19, 0},
+constexpr Rule rule607{
+    .kind = Kind::Data, .first = {pattern517, 20, 0}, .body = {}, .second = {pattern518, 19, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -49419,7 +49485,7 @@ constexpr Rule rule605{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule606{
+constexpr Rule rule608{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "14ClientInstance", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -49431,7 +49497,7 @@ constexpr Rule rule606{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule607{
+constexpr Rule rule609{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "10SceneStack", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -49443,7 +49509,7 @@ constexpr Rule rule607{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule608{
+constexpr Rule rule610{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "7Options", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -49455,7 +49521,7 @@ constexpr Rule rule608{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern518[] = {
+constexpr Word pattern519[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -49533,20 +49599,8 @@ constexpr Word pattern518[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule609{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern518, 76, 0}, .second = {},
-    .owner = "7Options", .slot = 102, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule611{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern518, 76, 0}, .second = {},
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern519, 76, 0}, .second = {},
     .owner = "7Options", .slot = 102, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -49557,19 +49611,11 @@ constexpr Rule rule611{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern519[] = {
-    {0xf9400809U, 0xffffffffU},
-    {0xaa0003e8U, 0xffffffffU},
-    {0xf940a520U, 0xffffffffU},
-    {0xb5ffffa0U, 0xffffffffU},
-    {0x39406100U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
-constexpr Rule rule610{
-    .kind = Kind::OwnedBranch, .first = {pattern518, 76, 0}, .body = {pattern519, 6, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 42,
+constexpr Rule rule613{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern519, 76, 0}, .second = {},
+    .owner = "7Options", .slot = 102, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule611, .offset = 0,
+    .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -49578,6 +49624,26 @@ constexpr Rule rule610{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern520[] = {
+    {0xf9400809U, 0xffffffffU},
+    {0xaa0003e8U, 0xffffffffU},
+    {0xf940a520U, 0xffffffffU},
+    {0xb5ffffa0U, 0xffffffffU},
+    {0x39406100U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule612{
+    .kind = Kind::OwnedBranch, .first = {pattern519, 76, 0}, .body = {pattern520, 6, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 42,
+    .secondBranchWord = 0,
+    .dependency = &rule613, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern521[] = {
     {0x529f7048U, 0xffffffffU},
     {0x72adae08U, 0xffffffffU},
     {0x6b08005fU, 0xffffffffU},
@@ -49597,8 +49663,8 @@ constexpr Word pattern520[] = {
     {0x0a200108U, 0xffffffffU},
     {0x14000000U, 0xfc000000U},
 };
-constexpr Rule rule612{
-    .kind = Kind::VtableSlot, .first = {pattern520, 18, 0}, .body = {pattern520, 18, 0}, .second = {},
+constexpr Rule rule614{
+    .kind = Kind::VtableSlot, .first = {pattern521, 18, 0}, .body = {pattern521, 18, 0}, .second = {},
     .owner = "19HudScreenController", .slot = 20, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 2740,
@@ -49609,8 +49675,8 @@ constexpr Rule rule612{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule614{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern477, 1, 0}, .second = {},
+constexpr Rule rule616{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern478, 1, 0}, .second = {},
     .owner = "7Options", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -49621,7 +49687,7 @@ constexpr Rule rule614{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern521[] = {
+constexpr Word pattern522[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xf9002bf3U, 0xffffffffU},
@@ -49648,11 +49714,11 @@ constexpr Word pattern521[] = {
     {0x910183ffU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule613{
-    .kind = Kind::OwnedBranch, .first = {pattern477, 1, 0}, .body = {pattern521, 25, 0}, .second = {},
+constexpr Rule rule615{
+    .kind = Kind::OwnedBranch, .first = {pattern478, 1, 0}, .body = {pattern522, 25, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule614, .offset = 0,
+    .dependency = &rule616, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -49660,36 +49726,12 @@ constexpr Rule rule613{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern522[] = {
+constexpr Word pattern523[] = {
     {0xf94a0000U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule617{
-    .kind = Kind::Direct, .first = {pattern522, 2, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule616{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern522, 2, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = &rule617, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule619{
-    .kind = Kind::Direct, .first = {pattern522, 2, 0}, .body = {}, .second = {},
+    .kind = Kind::Direct, .first = {pattern523, 2, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -49701,7 +49743,7 @@ constexpr Rule rule619{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Rule rule618{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern522, 2, 0}, .second = {},
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern523, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = &rule619, .offset = 0,
@@ -49712,7 +49754,31 @@ constexpr Rule rule618{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern523[] = {
+constexpr Rule rule621{
+    .kind = Kind::Direct, .first = {pattern523, 2, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule620{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern523, 2, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = &rule621, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern524[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa9035ff8U, 0xffffffffU},
@@ -49855,8 +49921,8 @@ constexpr Word pattern523[] = {
     {0x9529e853U, 0xfc000000U},
     {0x9529e858U, 0xfc000000U},
 };
-constexpr Rule rule620{
-    .kind = Kind::CallIdentity, .first = {pattern523, 141, 0}, .body = {pattern522, 2, 0}, .second = {},
+constexpr Rule rule622{
+    .kind = Kind::CallIdentity, .first = {pattern524, 141, 0}, .body = {pattern523, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 98,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -49867,20 +49933,20 @@ constexpr Rule rule620{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr const Rule* alternatives615[] = {&rule616, &rule618};
-constexpr Rule rule615{
-    .kind = Kind::OwnedBranch, .first = {pattern523, 141, 0}, .body = {pattern522, 2, 0}, .second = {},
+constexpr const Rule* alternatives617[] = {&rule618, &rule620};
+constexpr Rule rule617{
+    .kind = Kind::OwnedBranch, .first = {pattern524, 141, 0}, .body = {pattern523, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 98,
     .secondBranchWord = 0,
-    .dependency = &rule620, .offset = 0,
+    .dependency = &rule622, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives615, .alternativeCount = 2,
+    .alternatives = alternatives617, .alternativeCount = 2,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern524[] = {
+constexpr Word pattern525[] = {
     {0xd10403ffU, 0xffffffffU},
     {0x6d092bebU, 0xffffffffU},
     {0x6d0a23e9U, 0xffffffffU},
@@ -50138,12 +50204,12 @@ constexpr Word pattern524[] = {
     {0x1e202008U, 0xffffffffU},
     {0xbd400aabU, 0xffffffffU},
 };
-constexpr Word pattern525[] = {
+constexpr Word pattern526[] = {
     {0xbd402400U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule621{
-    .kind = Kind::Branch, .first = {pattern524, 256, 0}, .body = {pattern525, 2, 0}, .second = {pattern283, 256, 0},
+constexpr Rule rule623{
+    .kind = Kind::Branch, .first = {pattern525, 256, 0}, .body = {pattern526, 2, 0}, .second = {pattern284, 256, 0},
     .owner = "", .slot = 0, .branchWord = 252,
     .secondBranchWord = 150,
     .dependency = nullptr, .offset = 0,
@@ -50154,7 +50220,7 @@ constexpr Rule rule621{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern526[] = {
+constexpr Word pattern527[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0x91364000U, 0xffffffffU},
@@ -50164,54 +50230,7 @@ constexpr Word pattern526[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule624{
-    .kind = Kind::Direct, .first = {pattern526, 8, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule623{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern526, 8, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = &rule624, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr const Rule* alternatives622[] = {&rule623};
-constexpr Rule rule622{
-    .kind = Kind::Direct, .first = {pattern526, 8, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = alternatives622, .alternativeCount = 1,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern527[] = {
-    {0xf9400809U, 0xffffffffU},
-    {0x52815deaU, 0xffffffffU},
-    {0x72a0b72aU, 0xffffffffU},
-    {0xb9404128U, 0xffffffffU},
-    {0xf9401d2bU, 0xffffffffU},
-    {0x4b0b0108U, 0xffffffffU},
-    {0x53037d08U, 0xffffffffU},
-    {0x51000508U, 0xffffffffU},
-};
-constexpr Rule rule625{
+constexpr Rule rule626{
     .kind = Kind::Direct, .first = {pattern527, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -50223,7 +50242,54 @@ constexpr Rule rule625{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
+constexpr Rule rule625{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern527, 8, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = &rule626, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr const Rule* alternatives624[] = {&rule625};
+constexpr Rule rule624{
+    .kind = Kind::Direct, .first = {pattern527, 8, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = alternatives624, .alternativeCount = 1,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
 constexpr Word pattern528[] = {
+    {0xf9400809U, 0xffffffffU},
+    {0x52815deaU, 0xffffffffU},
+    {0x72a0b72aU, 0xffffffffU},
+    {0xb9404128U, 0xffffffffU},
+    {0xf9401d2bU, 0xffffffffU},
+    {0x4b0b0108U, 0xffffffffU},
+    {0x53037d08U, 0xffffffffU},
+    {0x51000508U, 0xffffffffU},
+};
+constexpr Rule rule627{
+    .kind = Kind::Direct, .first = {pattern528, 8, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern529[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -50268,8 +50334,8 @@ constexpr Word pattern528[] = {
     {0xaa1303e0U, 0xffffffffU},
     {0x950e384fU, 0xfc000000U},
 };
-constexpr Rule rule626{
-    .kind = Kind::Direct, .first = {pattern528, 43, 0}, .body = {}, .second = {},
+constexpr Rule rule628{
+    .kind = Kind::Direct, .first = {pattern529, 43, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -50280,12 +50346,12 @@ constexpr Rule rule626{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern529[] = {
+constexpr Word pattern530[] = {
     {0xb9413400U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule627{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern529, 2, 0}, .second = {},
+constexpr Rule rule629{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern530, 2, 0}, .second = {},
     .owner = "4Item", .slot = 6, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -50296,8 +50362,8 @@ constexpr Rule rule627{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule629{
-    .kind = Kind::Direct, .first = {pattern425, 38, 0}, .body = {}, .second = {},
+constexpr Rule rule631{
+    .kind = Kind::Direct, .first = {pattern426, 38, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -50308,11 +50374,11 @@ constexpr Rule rule629{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule628{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern425, 38, 0}, .second = {},
+constexpr Rule rule630{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern426, 38, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule629, .offset = 0,
+    .dependency = &rule631, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -50320,7 +50386,7 @@ constexpr Rule rule628{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern530[] = {
+constexpr Word pattern531[] = {
     {0x3941e008U, 0xffffffffU},
     {0x340004a8U, 0xffffffffU},
     {0xa9be7bfdU, 0xffffffffU},
@@ -50376,8 +50442,8 @@ constexpr Word pattern530[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule631{
-    .kind = Kind::Direct, .first = {pattern530, 54, 0}, .body = {}, .second = {},
+constexpr Rule rule633{
+    .kind = Kind::Direct, .first = {pattern531, 54, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -50388,11 +50454,11 @@ constexpr Rule rule631{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule630{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern530, 54, 0}, .second = {},
+constexpr Rule rule632{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern531, 54, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule631, .offset = 0,
+    .dependency = &rule633, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -50400,7 +50466,7 @@ constexpr Rule rule630{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern531[] = {
+constexpr Word pattern532[] = {
     {0xd100c3ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -50458,8 +50524,8 @@ constexpr Word pattern531[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x95a9dee5U, 0xfc000000U},
 };
-constexpr Rule rule632{
-    .kind = Kind::CallIdentity, .first = {pattern531, 56, 0}, .body = {pattern522, 2, 0}, .second = {},
+constexpr Rule rule634{
+    .kind = Kind::CallIdentity, .first = {pattern532, 56, 0}, .body = {pattern523, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 24,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -50470,7 +50536,7 @@ constexpr Rule rule632{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern532[] = {
+constexpr Word pattern533[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -50485,7 +50551,7 @@ constexpr Word pattern532[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0x1493b35aU, 0xfc000000U},
 };
-constexpr Word pattern533[] = {
+constexpr Word pattern534[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9400008U, 0xffffffffU},
@@ -50498,8 +50564,8 @@ constexpr Word pattern533[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule633{
-    .kind = Kind::Branch, .first = {pattern531, 56, 0}, .body = {pattern532, 13, 0}, .second = {pattern533, 11, 0},
+constexpr Rule rule635{
+    .kind = Kind::Branch, .first = {pattern532, 56, 0}, .body = {pattern533, 13, 0}, .second = {pattern534, 11, 0},
     .owner = "", .slot = 0, .branchWord = 12,
     .secondBranchWord = 6,
     .dependency = nullptr, .offset = 0,
@@ -50510,7 +50576,7 @@ constexpr Rule rule633{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern534[] = {
+constexpr Word pattern535[] = {
     {0xf9400400U, 0xffffffffU},
     {0xbd58c800U, 0xffffffffU},
     {0x1e202008U, 0xffffffffU},
@@ -50539,8 +50605,8 @@ constexpr Word pattern534[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule634{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern534, 27, 0}, .second = {},
+constexpr Rule rule636{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern535, 27, 0}, .second = {},
     .owner = "12SurvivalMode", .slot = 11, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -50551,7 +50617,7 @@ constexpr Rule rule634{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule635{
+constexpr Rule rule637{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "8GameMode", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -50563,7 +50629,7 @@ constexpr Rule rule635{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule636{
+constexpr Rule rule638{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "12SurvivalMode", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -50575,7 +50641,7 @@ constexpr Rule rule636{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern535[] = {
+constexpr Word pattern536[] = {
     {0xf9400408U, 0xffffffffU},
     {0xb4000068U, 0xffffffffU},
     {0xf9400100U, 0xffffffffU},
@@ -50583,8 +50649,8 @@ constexpr Word pattern535[] = {
     {0xaa1f03e0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule637{
-    .kind = Kind::Direct, .first = {pattern535, 6, 0}, .body = {}, .second = {},
+constexpr Rule rule639{
+    .kind = Kind::Direct, .first = {pattern536, 6, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -50595,7 +50661,7 @@ constexpr Rule rule637{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern536[] = {
+constexpr Word pattern537[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa9035ff8U, 0xffffffffU},
@@ -50725,8 +50791,8 @@ constexpr Word pattern536[] = {
     {0x950e9e8bU, 0xfc000000U},
     {0x950eae95U, 0xfc000000U},
 };
-constexpr Rule rule638{
-    .kind = Kind::Direct, .first = {pattern536, 128, 0}, .body = {}, .second = {},
+constexpr Rule rule640{
+    .kind = Kind::Direct, .first = {pattern537, 128, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -50737,7 +50803,7 @@ constexpr Rule rule638{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern537[] = {
+constexpr Word pattern538[] = {
     {0xf9400408U, 0xffffffffU},
     {0xb4000348U, 0xffffffffU},
     {0xa9be7bfdU, 0xffffffffU},
@@ -50768,8 +50834,8 @@ constexpr Word pattern537[] = {
     {0x2a1f03e0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule639{
-    .kind = Kind::Direct, .first = {pattern537, 29, 0}, .body = {}, .second = {},
+constexpr Rule rule641{
+    .kind = Kind::Direct, .first = {pattern538, 29, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -50780,7 +50846,7 @@ constexpr Rule rule639{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern538[] = {
+constexpr Word pattern539[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
     {0xa9bf7bfdU, 0xffffffffU},
@@ -50802,7 +50868,7 @@ constexpr Word pattern538[] = {
     {0xf868796bU, 0xffffffffU},
     {0xb100057fU, 0xffffffffU},
 };
-constexpr Word pattern539[] = {
+constexpr Word pattern540[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9400409U, 0xffffffffU},
@@ -50857,7 +50923,7 @@ constexpr Word pattern539[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Word pattern540[] = {
+constexpr Word pattern541[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -50879,8 +50945,8 @@ constexpr Word pattern540[] = {
     {0xaa0003f3U, 0xffffffffU},
     {0x5292c241U, 0xffffffffU},
 };
-constexpr Rule rule640{
-    .kind = Kind::Branch, .first = {pattern538, 20, 0}, .body = {pattern539, 53, 0}, .second = {pattern540, 20, 0},
+constexpr Rule rule642{
+    .kind = Kind::Branch, .first = {pattern539, 20, 0}, .body = {pattern540, 53, 0}, .second = {pattern541, 20, 0},
     .owner = "", .slot = 0, .branchWord = 4,
     .secondBranchWord = 4,
     .dependency = nullptr, .offset = 0,
@@ -50891,7 +50957,7 @@ constexpr Rule rule640{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern541[] = {
+constexpr Word pattern542[] = {
     {0x37f80161U, 0xffffffffU},
     {0xa9542009U, 0xffffffffU},
     {0x2a0103eaU, 0xffffffffU},
@@ -50907,8 +50973,8 @@ constexpr Word pattern541[] = {
     {0x91302000U, 0xffc003ffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule641{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern541, 14, 0}, .second = {},
+constexpr Rule rule643{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern542, 14, 0}, .second = {},
     .owner = "15SimpleContainer", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -50919,7 +50985,7 @@ constexpr Rule rule641{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern542[] = {
+constexpr Word pattern543[] = {
     {0x37f80161U, 0xffffffffU},
     {0xa9542009U, 0xffffffffU},
     {0x2a0103eaU, 0xffffffffU},
@@ -50935,8 +51001,8 @@ constexpr Word pattern542[] = {
     {0x91302000U, 0xffc003ffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule642{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern542, 14, 0}, .second = {},
+constexpr Rule rule644{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern543, 14, 0}, .second = {},
     .owner = "16FillingContainer", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -50947,7 +51013,7 @@ constexpr Rule rule642{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern543[] = {
+constexpr Word pattern544[] = {
     {0x35000101U, 0xffffffffU},
     {0x39402008U, 0xffffffffU},
     {0x71004d1fU, 0xffffffffU},
@@ -50971,8 +51037,8 @@ constexpr Word pattern543[] = {
     {0x9102a000U, 0xffc003ffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule643{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern543, 22, 0}, .second = {},
+constexpr Rule rule645{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern544, 22, 0}, .second = {},
     .owner = "21SimplePlayerContainer", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -50983,7 +51049,7 @@ constexpr Rule rule643{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern544[] = {
+constexpr Word pattern545[] = {
     {0xd10543ffU, 0xffffffffU},
     {0xa9117bfdU, 0xffffffffU},
     {0xa9125ffcU, 0xffffffffU},
@@ -51005,8 +51071,8 @@ constexpr Word pattern544[] = {
     {0x913d6108U, 0xffc003ffU},
     {0x3900b276U, 0xffffffffU},
 };
-constexpr Rule rule644{
-    .kind = Kind::Direct, .first = {pattern544, 20, 0}, .body = {}, .second = {},
+constexpr Rule rule646{
+    .kind = Kind::Direct, .first = {pattern545, 20, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -51017,7 +51083,7 @@ constexpr Rule rule644{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule645{
+constexpr Rule rule647{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "19InventorySlotPacket", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -51029,7 +51095,7 @@ constexpr Rule rule645{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule646{
+constexpr Rule rule648{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "12BinaryStream", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -51041,7 +51107,7 @@ constexpr Rule rule646{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern545[] = {
+constexpr Word pattern546[] = {
     {0xf9400800U, 0xffffffffU},
     {0xb40000c0U, 0xffffffffU},
     {0x90fa98c1U, 0x9f00001fU},
@@ -51051,29 +51117,7 @@ constexpr Word pattern545[] = {
     {0x1715067cU, 0xfc000000U},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule647{
-    .kind = Kind::Direct, .first = {pattern545, 8, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern546[] = {
-    {0xf9400408U, 0xffffffffU},
-    {0xb40000a8U, 0xffffffffU},
-    {0xf9400108U, 0xffffffffU},
-    {0xb4000068U, 0xffffffffU},
-    {0x3940b900U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-    {0x2a1f03e0U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
-constexpr Rule rule648{
+constexpr Rule rule649{
     .kind = Kind::Direct, .first = {pattern546, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -51087,18 +51131,16 @@ constexpr Rule rule648{
 };
 constexpr Word pattern547[] = {
     {0xf9400408U, 0xffffffffU},
-    {0xb40000e8U, 0xffffffffU},
-    {0xaa0003e1U, 0xffffffffU},
-    {0xf9400100U, 0xffffffffU},
-    {0xb4000080U, 0xffffffffU},
-    {0xf9400008U, 0xffffffffU},
-    {0xf940c502U, 0xffffffffU},
-    {0xd61f0040U, 0xffffffffU},
+    {0xb40000a8U, 0xffffffffU},
+    {0xf9400108U, 0xffffffffU},
+    {0xb4000068U, 0xffffffffU},
+    {0x3940b900U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
     {0x2a1f03e0U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule649{
-    .kind = Kind::Direct, .first = {pattern547, 10, 0}, .body = {}, .second = {},
+constexpr Rule rule650{
+    .kind = Kind::Direct, .first = {pattern547, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -51110,17 +51152,19 @@ constexpr Rule rule649{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern548[] = {
-    {0xa9be7bfdU, 0xffffffffU},
-    {0xf9000bf3U, 0xffffffffU},
-    {0x910003fdU, 0xffffffffU},
-    {0xf9400828U, 0xffffffffU},
-    {0xaa0003f3U, 0xffffffffU},
-    {0xb40001a8U, 0xffffffffU},
-    {0x90fa98c1U, 0x9f00001fU},
-    {0x91052421U, 0xffc003ffU},
+    {0xf9400408U, 0xffffffffU},
+    {0xb40000e8U, 0xffffffffU},
+    {0xaa0003e1U, 0xffffffffU},
+    {0xf9400100U, 0xffffffffU},
+    {0xb4000080U, 0xffffffffU},
+    {0xf9400008U, 0xffffffffU},
+    {0xf940c502U, 0xffffffffU},
+    {0xd61f0040U, 0xffffffffU},
+    {0x2a1f03e0U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule650{
-    .kind = Kind::Direct, .first = {pattern548, 8, 0}, .body = {}, .second = {},
+constexpr Rule rule651{
+    .kind = Kind::Direct, .first = {pattern548, 10, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -51135,13 +51179,13 @@ constexpr Word pattern549[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
+    {0xf9400828U, 0xffffffffU},
     {0xaa0003f3U, 0xffffffffU},
-    {0xaa0103e0U, 0xffffffffU},
-    {0x940b0a8aU, 0xfc000000U},
-    {0x79426668U, 0xffffffffU},
-    {0x2a080008U, 0xffffffffU},
+    {0xb40001a8U, 0xffffffffU},
+    {0x90fa98c1U, 0x9f00001fU},
+    {0x91052421U, 0xffc003ffU},
 };
-constexpr Rule rule651{
+constexpr Rule rule652{
     .kind = Kind::Direct, .first = {pattern549, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -51154,11 +51198,17 @@ constexpr Rule rule651{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern550[] = {
-    {0xb941f400U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
+    {0xa9be7bfdU, 0xffffffffU},
+    {0xf9000bf3U, 0xffffffffU},
+    {0x910003fdU, 0xffffffffU},
+    {0xaa0003f3U, 0xffffffffU},
+    {0xaa0103e0U, 0xffffffffU},
+    {0x940b0a8aU, 0xfc000000U},
+    {0x79426668U, 0xffffffffU},
+    {0x2a080008U, 0xffffffffU},
 };
-constexpr Rule rule652{
-    .kind = Kind::Direct, .first = {pattern550, 2, 0}, .body = {}, .second = {},
+constexpr Rule rule653{
+    .kind = Kind::Direct, .first = {pattern550, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -51170,6 +51220,22 @@ constexpr Rule rule652{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern551[] = {
+    {0xb941f400U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule654{
+    .kind = Kind::Direct, .first = {pattern551, 2, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern552[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -51209,8 +51275,8 @@ constexpr Word pattern551[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule653{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern551, 38, 0}, .second = {},
+constexpr Rule rule655{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern552, 38, 0}, .second = {},
     .owner = "4Item", .slot = 53, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -51221,7 +51287,7 @@ constexpr Rule rule653{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern552[] = {
+constexpr Word pattern553[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf5U, 0xffffffffU},
@@ -51302,8 +51368,8 @@ constexpr Word pattern552[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule654{
-    .kind = Kind::Direct, .first = {pattern552, 79, 0}, .body = {}, .second = {},
+constexpr Rule rule656{
+    .kind = Kind::Direct, .first = {pattern553, 79, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -51314,7 +51380,7 @@ constexpr Rule rule654{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern553[] = {
+constexpr Word pattern554[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -51413,8 +51479,8 @@ constexpr Word pattern553[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule655{
-    .kind = Kind::CallIdentity, .first = {pattern553, 97, 0}, .body = {pattern552, 79, 0}, .second = {},
+constexpr Rule rule657{
+    .kind = Kind::CallIdentity, .first = {pattern554, 97, 0}, .body = {pattern553, 79, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 15,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -51425,8 +51491,8 @@ constexpr Rule rule655{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule657{
-    .kind = Kind::Direct, .first = {pattern292, 52, 0}, .body = {}, .second = {},
+constexpr Rule rule659{
+    .kind = Kind::Direct, .first = {pattern293, 52, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -51437,9 +51503,9 @@ constexpr Rule rule657{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr const Rule* alternatives656[] = {&rule657};
-constexpr Rule rule656{
-    .kind = Kind::Direct, .first = {pattern292, 52, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives658[] = {&rule659};
+constexpr Rule rule658{
+    .kind = Kind::Direct, .first = {pattern293, 52, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -51447,10 +51513,10 @@ constexpr Rule rule656{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives656, .alternativeCount = 1,
+    .alternatives = alternatives658, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern554[] = {
+constexpr Word pattern555[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa90467faU, 0xffffffffU},
@@ -51604,8 +51670,8 @@ constexpr Word pattern554[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule659{
-    .kind = Kind::Direct, .first = {pattern554, 152, 0}, .body = {}, .second = {},
+constexpr Rule rule661{
+    .kind = Kind::Direct, .first = {pattern555, 152, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -51616,7 +51682,7 @@ constexpr Rule rule659{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern555[] = {
+constexpr Word pattern556[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa90467faU, 0xffffffffU},
@@ -51770,111 +51836,9 @@ constexpr Word pattern555[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr const Rule* alternatives658[] = {&rule659};
-constexpr Rule rule658{
-    .kind = Kind::Direct, .first = {pattern555, 152, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = alternatives658, .alternativeCount = 1,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule662{
-    .kind = Kind::Direct, .first = {pattern554, 152, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr const Rule* alternatives661[] = {&rule662};
-constexpr Rule rule661{
-    .kind = Kind::Direct, .first = {pattern555, 152, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = alternatives661, .alternativeCount = 1,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern556[] = {
-    {0xd10203ffU, 0xffffffffU},
-    {0xa9037bfdU, 0xffffffffU},
-    {0xa90467faU, 0xffffffffU},
-    {0xa9055ff8U, 0xffffffffU},
-    {0xa90657f6U, 0xffffffffU},
-    {0xa9074ff4U, 0xffffffffU},
-    {0x9100c3fdU, 0xffffffffU},
-    {0xd53bd057U, 0xffffffffU},
-    {0xaa0003f3U, 0xffffffffU},
-    {0xaa0103e0U, 0xffffffffU},
-    {0xf94016e8U, 0xffffffffU},
-    {0xaa0103f4U, 0xffffffffU},
-    {0xf81f83a8U, 0xffffffffU},
-    {0x910043e8U, 0xffffffffU},
-    {0x94000000U, 0xfc000000U},
-    {0x9100a280U, 0xffffffffU},
-    {0x94000000U, 0xfc000000U},
-    {0x910043e1U, 0xffffffffU},
-    {0x12001c02U, 0xffffffffU},
-    {0xaa1303e0U, 0xffffffffU},
-    {0x94000000U, 0xfc000000U},
-    {0xf0024cb8U, 0xffffffffU},
-    {0x91064318U, 0xffc003ffU},
-    {0xf9400fe0U, 0xffffffffU},
-    {0x91004308U, 0xffffffffU},
-    {0xa9017fe8U, 0xffffffffU},
-    {0xb4000080U, 0xffffffffU},
-    {0xf9400008U, 0xffffffffU},
-    {0xf9404508U, 0xffffffffU},
-    {0xd63f0100U, 0xffffffffU},
-    {0xf0022d68U, 0xffffffffU},
-    {0x911e8108U, 0xffc003ffU},
-    {0x39005e7fU, 0xffffffffU},
-    {0xf9000268U, 0xffffffffU},
-    {0x91006260U, 0xffffffffU},
-    {0x94000000U, 0xfc000000U},
-    {0xaa1303f9U, 0xffffffffU},
-    {0xf8038f3fU, 0xffffffffU},
-    {0xb81f833fU, 0xffffffffU},
-    {0xa900ff3fU, 0xffffffffU},
-    {0xaa1403e0U, 0xffffffffU},
-    {0x94000000U, 0xfc000000U},
-    {0xaa0003e1U, 0xffffffffU},
-    {0x91006260U, 0xffffffffU},
-    {0x94000000U, 0xfc000000U},
-    {0xaa1403e0U, 0xffffffffU},
-    {0x94000000U, 0xfc000000U},
-};
-constexpr Word pattern557[] = {
-    {0xf9400c00U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
+constexpr const Rule* alternatives660[] = {&rule661};
 constexpr Rule rule660{
-    .kind = Kind::OwnedBranch, .first = {pattern556, 47, 0}, .body = {pattern557, 2, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 46,
-    .secondBranchWord = 0,
-    .dependency = &rule661, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule665{
-    .kind = Kind::Direct, .first = {pattern554, 152, 0}, .body = {}, .second = {},
+    .kind = Kind::Direct, .first = {pattern556, 152, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -51882,10 +51846,9 @@ constexpr Rule rule665{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
+    .alternatives = alternatives660, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr const Rule* alternatives664[] = {&rule665};
 constexpr Rule rule664{
     .kind = Kind::Direct, .first = {pattern555, 152, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
@@ -51895,10 +51858,113 @@ constexpr Rule rule664{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives664, .alternativeCount = 1,
+    .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
+constexpr const Rule* alternatives663[] = {&rule664};
+constexpr Rule rule663{
+    .kind = Kind::Direct, .first = {pattern556, 152, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = alternatives663, .alternativeCount = 1,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern557[] = {
+    {0xd10203ffU, 0xffffffffU},
+    {0xa9037bfdU, 0xffffffffU},
+    {0xa90467faU, 0xffffffffU},
+    {0xa9055ff8U, 0xffffffffU},
+    {0xa90657f6U, 0xffffffffU},
+    {0xa9074ff4U, 0xffffffffU},
+    {0x9100c3fdU, 0xffffffffU},
+    {0xd53bd057U, 0xffffffffU},
+    {0xaa0003f3U, 0xffffffffU},
+    {0xaa0103e0U, 0xffffffffU},
+    {0xf94016e8U, 0xffffffffU},
+    {0xaa0103f4U, 0xffffffffU},
+    {0xf81f83a8U, 0xffffffffU},
+    {0x910043e8U, 0xffffffffU},
+    {0x94000000U, 0xfc000000U},
+    {0x9100a280U, 0xffffffffU},
+    {0x94000000U, 0xfc000000U},
+    {0x910043e1U, 0xffffffffU},
+    {0x12001c02U, 0xffffffffU},
+    {0xaa1303e0U, 0xffffffffU},
+    {0x94000000U, 0xfc000000U},
+    {0xf0024cb8U, 0xffffffffU},
+    {0x91064318U, 0xffc003ffU},
+    {0xf9400fe0U, 0xffffffffU},
+    {0x91004308U, 0xffffffffU},
+    {0xa9017fe8U, 0xffffffffU},
+    {0xb4000080U, 0xffffffffU},
+    {0xf9400008U, 0xffffffffU},
+    {0xf9404508U, 0xffffffffU},
+    {0xd63f0100U, 0xffffffffU},
+    {0xf0022d68U, 0xffffffffU},
+    {0x911e8108U, 0xffc003ffU},
+    {0x39005e7fU, 0xffffffffU},
+    {0xf9000268U, 0xffffffffU},
+    {0x91006260U, 0xffffffffU},
+    {0x94000000U, 0xfc000000U},
+    {0xaa1303f9U, 0xffffffffU},
+    {0xf8038f3fU, 0xffffffffU},
+    {0xb81f833fU, 0xffffffffU},
+    {0xa900ff3fU, 0xffffffffU},
+    {0xaa1403e0U, 0xffffffffU},
+    {0x94000000U, 0xfc000000U},
+    {0xaa0003e1U, 0xffffffffU},
+    {0x91006260U, 0xffffffffU},
+    {0x94000000U, 0xfc000000U},
+    {0xaa1403e0U, 0xffffffffU},
+    {0x94000000U, 0xfc000000U},
+};
 constexpr Word pattern558[] = {
+    {0xf9400c00U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule662{
+    .kind = Kind::OwnedBranch, .first = {pattern557, 47, 0}, .body = {pattern558, 2, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 46,
+    .secondBranchWord = 0,
+    .dependency = &rule663, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule667{
+    .kind = Kind::Direct, .first = {pattern555, 152, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr const Rule* alternatives666[] = {&rule667};
+constexpr Rule rule666{
+    .kind = Kind::Direct, .first = {pattern556, 152, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = alternatives666, .alternativeCount = 1,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern559[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa90467faU, 0xffffffffU},
@@ -51949,11 +52015,11 @@ constexpr Word pattern558[] = {
     {0xb4000080U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule663{
-    .kind = Kind::OwnedBranch, .first = {pattern558, 49, 0}, .body = {pattern189, 2, 0}, .second = {},
+constexpr Rule rule665{
+    .kind = Kind::OwnedBranch, .first = {pattern559, 49, 0}, .body = {pattern190, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 48,
     .secondBranchWord = 0,
-    .dependency = &rule664, .offset = 0,
+    .dependency = &rule666, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -51961,7 +52027,7 @@ constexpr Rule rule663{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern559[] = {
+constexpr Word pattern560[] = {
     {0xd63f0100U, 0xffffffffU},
     {0xb4fffd20U, 0xffffffffU},
     {0xaa0003f5U, 0xffffffffU},
@@ -51979,11 +52045,11 @@ constexpr Word pattern559[] = {
     {0x6b34011fU, 0xffffffffU},
     {0x54fffb60U, 0xffffffffU},
 };
-constexpr Word pattern560[] = {
+constexpr Word pattern561[] = {
     {0xf9461400U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Word pattern561[] = {
+constexpr Word pattern562[] = {
     {0x529999aaU, 0xffffffffU},
     {0x72b9998aU, 0xffffffffU},
     {0x9baa7d08U, 0xffffffffU},
@@ -52001,8 +52067,8 @@ constexpr Word pattern561[] = {
     {0x54fffda0U, 0xffffffffU},
     {0x95f57890U, 0xfc000000U},
 };
-constexpr Rule rule666{
-    .kind = Kind::Branch, .first = {pattern559, 16, 0}, .body = {pattern560, 2, 0}, .second = {pattern561, 16, 0},
+constexpr Rule rule668{
+    .kind = Kind::Branch, .first = {pattern560, 16, 0}, .body = {pattern561, 2, 0}, .second = {pattern562, 16, 0},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 6,
     .dependency = nullptr, .offset = 0,
@@ -52013,14 +52079,14 @@ constexpr Rule rule666{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern562[] = {
+constexpr Word pattern563[] = {
     {0x39446008U, 0xffffffffU},
     {0xb9401009U, 0xffffffffU},
     {0xaa098100U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule667{
-    .kind = Kind::Direct, .first = {pattern562, 4, 0}, .body = {}, .second = {},
+constexpr Rule rule669{
+    .kind = Kind::Direct, .first = {pattern563, 4, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -52031,7 +52097,7 @@ constexpr Rule rule667{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern563[] = {
+constexpr Word pattern564[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -52085,8 +52151,8 @@ constexpr Word pattern563[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0x17e4649eU, 0xfc000000U},
 };
-constexpr Rule rule668{
-    .kind = Kind::VtableSlot, .first = {pattern563, 52, 0}, .body = {pattern563, 52, 0}, .second = {},
+constexpr Rule rule670{
+    .kind = Kind::VtableSlot, .first = {pattern564, 52, 0}, .body = {pattern564, 52, 0}, .second = {},
     .owner = "19InventorySlotPacket", .slot = 8, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -52097,7 +52163,7 @@ constexpr Rule rule668{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern564[] = {
+constexpr Word pattern565[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xf90013f7U, 0xffffffffU},
@@ -52119,30 +52185,8 @@ constexpr Word pattern564[] = {
     {0x36000069U, 0xffffffffU},
     {0xf9407260U, 0xffffffffU},
 };
-constexpr Rule rule669{
-    .kind = Kind::Direct, .first = {pattern564, 20, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern565[] = {
-    {0xd0006548U, 0x9f00001fU},
-    {0x9105e108U, 0xffc003ffU},
-    {0xaa0003e9U, 0xffffffffU},
-    {0x9100240aU, 0xffffffffU},
-    {0xa9017c1fU, 0xffffffffU},
-    {0xf8008d3fU, 0xffffffffU},
-    {0xa902fc1fU, 0xffffffffU},
-    {0xf900100aU, 0xffffffffU},
-};
-constexpr Rule rule670{
-    .kind = Kind::Direct, .first = {pattern565, 8, 0}, .body = {}, .second = {},
+constexpr Rule rule671{
+    .kind = Kind::Direct, .first = {pattern565, 20, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -52154,16 +52198,18 @@ constexpr Rule rule670{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern566[] = {
-    {0x39402008U, 0xffffffffU},
-    {0xb00064e9U, 0x9f00001fU},
-    {0x91054129U, 0xffc003ffU},
-    {0xf9000009U, 0xffffffffU},
-    {0x37000048U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
+    {0xd0006548U, 0x9f00001fU},
+    {0x9105e108U, 0xffc003ffU},
+    {0xaa0003e9U, 0xffffffffU},
+    {0x9100240aU, 0xffffffffU},
+    {0xa9017c1fU, 0xffffffffU},
+    {0xf8008d3fU, 0xffffffffU},
+    {0xa902fc1fU, 0xffffffffU},
+    {0xf900100aU, 0xffffffffU},
 };
-constexpr Rule rule671{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern566, 6, 0}, .second = {},
-    .owner = "20ReadOnlyBinaryStream", .slot = 0, .branchWord = 0,
+constexpr Rule rule672{
+    .kind = Kind::Direct, .first = {pattern566, 8, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
@@ -52174,6 +52220,26 @@ constexpr Rule rule671{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern567[] = {
+    {0x39402008U, 0xffffffffU},
+    {0xb00064e9U, 0x9f00001fU},
+    {0x91054129U, 0xffc003ffU},
+    {0xf9000009U, 0xffffffffU},
+    {0x37000048U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule673{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern567, 6, 0}, .second = {},
+    .owner = "20ReadOnlyBinaryStream", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern568[] = {
     {0xf9401708U, 0xffffffffU},
     {0xaa0003f3U, 0xffffffffU},
     {0xf81e03a8U, 0xffffffffU},
@@ -52191,7 +52257,7 @@ constexpr Word pattern567[] = {
     {0xaa1303e0U, 0xffffffffU},
     {0x1e20400aU, 0xffffffffU},
 };
-constexpr Word pattern568[] = {
+constexpr Word pattern569[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9400809U, 0xffffffffU},
@@ -52209,20 +52275,8 @@ constexpr Word pattern568[] = {
     {0xf940292cU, 0xffffffffU},
     {0x8b0b158bU, 0xffffffffU},
 };
-constexpr Rule rule672{
-    .kind = Kind::Branch, .first = {pattern567, 16, 0}, .body = {pattern568, 16, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 6,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule674{
-    .kind = Kind::Branch, .first = {pattern567, 16, 0}, .body = {pattern568, 16, 0}, .second = {},
+    .kind = Kind::Branch, .first = {pattern568, 16, 0}, .body = {pattern569, 16, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -52233,18 +52287,11 @@ constexpr Rule rule674{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern569[] = {
-    {0x92404549U, 0xffffffffU},
-    {0x92401929U, 0xffffffffU},
-    {0x8b091500U, 0xffffffffU},
-    {0xa8c17bfdU, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
-constexpr Rule rule673{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern569, 5, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
+constexpr Rule rule676{
+    .kind = Kind::Branch, .first = {pattern568, 16, 0}, .body = {pattern569, 16, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
-    .dependency = &rule674, .offset = 192,
+    .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -52253,6 +52300,25 @@ constexpr Rule rule673{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern570[] = {
+    {0x92404549U, 0xffffffffU},
+    {0x92401929U, 0xffffffffU},
+    {0x8b091500U, 0xffffffffU},
+    {0xa8c17bfdU, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule675{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern570, 5, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = &rule676, .offset = 192,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern571[] = {
     {0xd106c3ffU, 0xffffffffU},
     {0x6d123befU, 0xffffffffU},
     {0x6d1333edU, 0xffffffffU},
@@ -52510,42 +52576,8 @@ constexpr Word pattern570[] = {
     {0x5400038cU, 0xffffffffU},
     {0x11000ae8U, 0xffffffffU},
 };
-constexpr Rule rule676{
-    .kind = Kind::Direct, .first = {pattern570, 256, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern571[] = {
-    {0xfc40c260U, 0xffffffffU},
-    {0xfd400261U, 0xffffffffU},
-    {0xf94002a8U, 0xffffffffU},
-    {0xa9077fffU, 0xffffffffU},
-    {0x0ea1d403U, 0xffffffffU},
-    {0x3cc903e1U, 0xffffffffU},
-    {0xf9405d08U, 0xffffffffU},
-    {0xf90043ffU, 0xffffffffU},
-};
-constexpr Rule rule675{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern571, 8, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = &rule676, .offset = 616,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule677{
-    .kind = Kind::Direct, .first = {pattern570, 256, 0}, .body = {}, .second = {},
+constexpr Rule rule678{
+    .kind = Kind::Direct, .first = {pattern571, 256, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -52557,6 +52589,40 @@ constexpr Rule rule677{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern572[] = {
+    {0xfc40c260U, 0xffffffffU},
+    {0xfd400261U, 0xffffffffU},
+    {0xf94002a8U, 0xffffffffU},
+    {0xa9077fffU, 0xffffffffU},
+    {0x0ea1d403U, 0xffffffffU},
+    {0x3cc903e1U, 0xffffffffU},
+    {0xf9405d08U, 0xffffffffU},
+    {0xf90043ffU, 0xffffffffU},
+};
+constexpr Rule rule677{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern572, 8, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = &rule678, .offset = 616,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule679{
+    .kind = Kind::Direct, .first = {pattern571, 256, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern573[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xfd001beaU, 0xffffffffU},
     {0x6d03a3e9U, 0xffffffffU},
@@ -52630,42 +52696,20 @@ constexpr Word pattern572[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x9524e2cfU, 0xfc000000U},
 };
-constexpr Rule rule678{
-    .kind = Kind::Direct, .first = {pattern572, 72, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule679{
-    .kind = Kind::Direct, .first = {pattern293, 44, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern573[] = {
-    {0xf9400409U, 0xffffffffU},
-    {0x52914c6aU, 0xffffffffU},
-    {0x72b12e2aU, 0xffffffffU},
-    {0xa943a12bU, 0xffffffffU},
-    {0xcb0b0108U, 0xffffffffU},
-    {0xd343fd08U, 0xffffffffU},
-    {0x51000508U, 0xffffffffU},
-    {0x8a0a0108U, 0xffffffffU},
-};
 constexpr Rule rule680{
-    .kind = Kind::Direct, .first = {pattern573, 8, 0}, .body = {}, .second = {},
+    .kind = Kind::Direct, .first = {pattern573, 72, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule681{
+    .kind = Kind::Direct, .first = {pattern294, 44, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -52677,6 +52721,28 @@ constexpr Rule rule680{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern574[] = {
+    {0xf9400409U, 0xffffffffU},
+    {0x52914c6aU, 0xffffffffU},
+    {0x72b12e2aU, 0xffffffffU},
+    {0xa943a12bU, 0xffffffffU},
+    {0xcb0b0108U, 0xffffffffU},
+    {0xd343fd08U, 0xffffffffU},
+    {0x51000508U, 0xffffffffU},
+    {0x8a0a0108U, 0xffffffffU},
+};
+constexpr Rule rule682{
+    .kind = Kind::Direct, .first = {pattern574, 8, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern575[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -52768,24 +52834,12 @@ constexpr Word pattern574[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Word pattern575[] = {
+constexpr Word pattern576[] = {
     {0x79402400U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule681{
-    .kind = Kind::CallIdentity, .first = {pattern574, 90, 0}, .body = {pattern575, 2, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 81,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule683{
-    .kind = Kind::CallIdentity, .first = {pattern574, 90, 0}, .body = {pattern575, 2, 0}, .second = {},
+    .kind = Kind::CallIdentity, .first = {pattern575, 90, 0}, .body = {pattern576, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 81,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -52796,11 +52850,11 @@ constexpr Rule rule683{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule682{
-    .kind = Kind::OwnedBranch, .first = {pattern574, 90, 0}, .body = {pattern575, 2, 0}, .second = {},
+constexpr Rule rule685{
+    .kind = Kind::CallIdentity, .first = {pattern575, 90, 0}, .body = {pattern576, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 81,
     .secondBranchWord = 0,
-    .dependency = &rule683, .offset = 0,
+    .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -52808,7 +52862,19 @@ constexpr Rule rule682{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern576[] = {
+constexpr Rule rule684{
+    .kind = Kind::OwnedBranch, .first = {pattern575, 90, 0}, .body = {pattern576, 2, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 81,
+    .secondBranchWord = 0,
+    .dependency = &rule685, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern577[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xf90023f3U, 0xffffffffU},
@@ -52841,8 +52907,8 @@ constexpr Word pattern576[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x95e6e7e8U, 0xfc000000U},
 };
-constexpr Rule rule684{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern576, 31, 0}, .second = {},
+constexpr Rule rule686{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern577, 31, 0}, .second = {},
     .owner = "14ClientInstance", .slot = 35, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -52853,7 +52919,7 @@ constexpr Rule rule684{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern577[] = {
+constexpr Word pattern578[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa90357f6U, 0xffffffffU},
@@ -52928,8 +52994,8 @@ constexpr Word pattern577[] = {
     {0x17ffffccU, 0xffffffffU},
     {0x952094e0U, 0xfc000000U},
 };
-constexpr Rule rule685{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern577, 73, 0}, .second = {},
+constexpr Rule rule687{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern578, 73, 0}, .second = {},
     .owner = "11BlockSource", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -52940,32 +53006,12 @@ constexpr Rule rule685{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern578[] = {
+constexpr Word pattern579[] = {
     {0x79411420U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule686{
-    .kind = Kind::Direct, .first = {pattern578, 2, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern579[] = {
-    {0x7943a409U, 0xffffffffU},
-    {0x52801fe8U, 0xffffffffU},
-    {0x4b090108U, 0xffffffffU},
-    {0x7103fd3fU, 0xffffffffU},
-    {0x1a898100U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
-constexpr Rule rule687{
-    .kind = Kind::Direct, .first = {pattern579, 6, 0}, .body = {}, .second = {},
+constexpr Rule rule688{
+    .kind = Kind::Direct, .first = {pattern579, 2, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -52977,6 +53023,26 @@ constexpr Rule rule687{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern580[] = {
+    {0x7943a409U, 0xffffffffU},
+    {0x52801fe8U, 0xffffffffU},
+    {0x4b090108U, 0xffffffffU},
+    {0x7103fd3fU, 0xffffffffU},
+    {0x1a898100U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule689{
+    .kind = Kind::Direct, .first = {pattern580, 6, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern581[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xfd001beaU, 0xffffffffU},
     {0x6d0423e9U, 0xffffffffU},
@@ -53120,8 +53186,8 @@ constexpr Word pattern580[] = {
     {0x952c9d2fU, 0xfc000000U},
     {0x952c9d34U, 0xfc000000U},
 };
-constexpr Rule rule688{
-    .kind = Kind::Direct, .first = {pattern580, 142, 0}, .body = {}, .second = {},
+constexpr Rule rule690{
+    .kind = Kind::Direct, .first = {pattern581, 142, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -53132,12 +53198,12 @@ constexpr Rule rule688{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern581[] = {
+constexpr Word pattern582[] = {
     {0x91028000U, 0xffffffffU},
     {0x1400025aU, 0xfc000000U},
 };
-constexpr Rule rule690{
-    .kind = Kind::Branch, .first = {pattern176, 122, 0}, .body = {pattern581, 2, 0}, .second = {pattern176, 122, 0},
+constexpr Rule rule692{
+    .kind = Kind::Branch, .first = {pattern177, 122, 0}, .body = {pattern582, 2, 0}, .second = {pattern177, 122, 0},
     .owner = "", .slot = 0, .branchWord = 13,
     .secondBranchWord = 87,
     .dependency = nullptr, .offset = 0,
@@ -53148,13 +53214,13 @@ constexpr Rule rule690{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern582[] = {
+constexpr Word pattern583[] = {
     {0x91028000U, 0xffffffffU},
     {0x141972f2U, 0xfc000000U},
 };
-constexpr const Rule* alternatives689[] = {&rule690};
-constexpr Rule rule689{
-    .kind = Kind::Branch, .first = {pattern177, 122, 0}, .body = {pattern582, 2, 0}, .second = {pattern177, 122, 0},
+constexpr const Rule* alternatives691[] = {&rule692};
+constexpr Rule rule691{
+    .kind = Kind::Branch, .first = {pattern178, 122, 0}, .body = {pattern583, 2, 0}, .second = {pattern178, 122, 0},
     .owner = "", .slot = 0, .branchWord = 13,
     .secondBranchWord = 87,
     .dependency = nullptr, .offset = 0,
@@ -53162,10 +53228,10 @@ constexpr Rule rule689{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives689, .alternativeCount = 1,
+    .alternatives = alternatives691, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern583[] = {
+constexpr Word pattern584[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xf90013f5U, 0xffffffffU},
@@ -53245,8 +53311,8 @@ constexpr Word pattern583[] = {
     {0x141c062eU, 0xfc000000U},
     {0x9520684fU, 0xfc000000U},
 };
-constexpr Rule rule691{
-    .kind = Kind::Direct, .first = {pattern583, 78, 0}, .body = {}, .second = {},
+constexpr Rule rule693{
+    .kind = Kind::Direct, .first = {pattern584, 78, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -53257,7 +53323,7 @@ constexpr Rule rule691{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern584[] = {
+constexpr Word pattern585[] = {
     {0xd10183ffU, 0xffffffffU},
     {0x6d0123e9U, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
@@ -53489,8 +53555,8 @@ constexpr Word pattern584[] = {
     {0x950336f5U, 0xfc000000U},
     {0x950346ffU, 0xfc000000U},
 };
-constexpr Rule rule692{
-    .kind = Kind::Direct, .first = {pattern584, 230, 0}, .body = {}, .second = {},
+constexpr Rule rule694{
+    .kind = Kind::Direct, .first = {pattern585, 230, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -53501,7 +53567,7 @@ constexpr Rule rule692{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern585[] = {
+constexpr Word pattern586[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
@@ -53544,8 +53610,8 @@ constexpr Word pattern585[] = {
     {0x54fffee0U, 0xffffffffU},
     {0x95208d84U, 0xfc000000U},
 };
-constexpr Rule rule693{
-    .kind = Kind::Direct, .first = {pattern585, 41, 0}, .body = {}, .second = {},
+constexpr Rule rule695{
+    .kind = Kind::Direct, .first = {pattern586, 41, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -53556,7 +53622,7 @@ constexpr Rule rule693{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern586[] = {
+constexpr Word pattern587[] = {
     {0x395ba008U, 0xffffffffU},
     {0x34000068U, 0xffffffffU},
     {0xb946ec00U, 0xffffffffU},
@@ -53566,8 +53632,8 @@ constexpr Word pattern586[] = {
     {0xf9422901U, 0xffffffffU},
     {0xd61f0020U, 0xffffffffU},
 };
-constexpr Rule rule694{
-    .kind = Kind::Direct, .first = {pattern586, 8, 0}, .body = {}, .second = {},
+constexpr Rule rule696{
+    .kind = Kind::Direct, .first = {pattern587, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -53578,7 +53644,7 @@ constexpr Rule rule694{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule696{
+constexpr Rule rule698{
     .kind = Kind::VtableSlot, .first = {}, .body = {pattern70, 2, 0}, .second = {},
     .owner = "9Dimension", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
@@ -53590,8 +53656,8 @@ constexpr Rule rule696{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr const Rule* alternatives695[] = {&rule696};
-constexpr Rule rule695{
+constexpr const Rule* alternatives697[] = {&rule698};
+constexpr Rule rule697{
     .kind = Kind::VtableSlot, .first = {}, .body = {pattern70, 2, 0}, .second = {},
     .owner = "18OverworldDimension", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
@@ -53600,15 +53666,15 @@ constexpr Rule rule695{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives695, .alternativeCount = 1,
+    .alternatives = alternatives697, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern587[] = {
+constexpr Word pattern588[] = {
     {0xf9405000U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule697{
-    .kind = Kind::Branch, .first = {pattern584, 230, 0}, .body = {pattern587, 2, 0}, .second = {},
+constexpr Rule rule699{
+    .kind = Kind::Branch, .first = {pattern585, 230, 0}, .body = {pattern588, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 22,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -53619,7 +53685,7 @@ constexpr Rule rule697{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern588[] = {
+constexpr Word pattern589[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9400008U, 0xffffffffU},
@@ -53628,61 +53694,8 @@ constexpr Word pattern588[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0x1442779dU, 0xfc000000U},
 };
-constexpr Rule rule698{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern588, 7, 0}, .second = {},
-    .owner = "5Level", .slot = 138, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern589[] = {
-    {0xf941a000U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
-constexpr Rule rule699{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern589, 2, 0}, .second = {},
-    .owner = "5Level", .slot = 179, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule701{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern589, 2, 0}, .second = {},
-    .owner = "5Level", .slot = 180, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr const Rule* alternatives700[] = {&rule701};
 constexpr Rule rule700{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern589, 2, 0}, .second = {},
-    .owner = "5Level", .slot = 180, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = alternatives700, .alternativeCount = 1,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule703{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern588, 7, 0}, .second = {},
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern589, 7, 0}, .second = {},
     .owner = "5Level", .slot = 138, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -53694,14 +53707,51 @@ constexpr Rule rule703{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern590[] = {
-    {0xb9434000U, 0xffffffffU},
+    {0xf941a000U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule702{
-    .kind = Kind::OwnedBranch, .first = {pattern588, 7, 0}, .body = {pattern590, 2, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 6,
+constexpr Rule rule701{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern590, 2, 0}, .second = {},
+    .owner = "5Level", .slot = 179, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule703, .offset = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule703{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern590, 2, 0}, .second = {},
+    .owner = "5Level", .slot = 180, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr const Rule* alternatives702[] = {&rule703};
+constexpr Rule rule702{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern590, 2, 0}, .second = {},
+    .owner = "5Level", .slot = 180, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = alternatives702, .alternativeCount = 1,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule705{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern589, 7, 0}, .second = {},
+    .owner = "5Level", .slot = 138, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -53710,6 +53760,22 @@ constexpr Rule rule702{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern591[] = {
+    {0xb9434000U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule704{
+    .kind = Kind::OwnedBranch, .first = {pattern589, 7, 0}, .body = {pattern591, 2, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 6,
+    .secondBranchWord = 0,
+    .dependency = &rule705, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern592[] = {
     {0xd10203ffU, 0xffffffffU},
     {0x6d0323e9U, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
@@ -53837,12 +53903,12 @@ constexpr Word pattern591[] = {
     {0x952c5610U, 0xfc000000U},
     {0x952c5615U, 0xfc000000U},
 };
-constexpr Word pattern592[] = {
+constexpr Word pattern593[] = {
     {0xbd403c00U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule705{
-    .kind = Kind::CallIdentity, .first = {pattern591, 126, 0}, .body = {pattern592, 2, 0}, .second = {},
+constexpr Rule rule707{
+    .kind = Kind::CallIdentity, .first = {pattern592, 126, 0}, .body = {pattern593, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 44,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -53853,37 +53919,13 @@ constexpr Rule rule705{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern593[] = {
+constexpr Word pattern594[] = {
     {0xf940cc00U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule704{
-    .kind = Kind::OwnedBranch, .first = {pattern591, 126, 0}, .body = {pattern593, 2, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 39,
-    .secondBranchWord = 0,
-    .dependency = &rule705, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule707{
-    .kind = Kind::CallIdentity, .first = {pattern591, 126, 0}, .body = {pattern592, 2, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 44,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule706{
-    .kind = Kind::OwnedBranch, .first = {pattern591, 126, 0}, .body = {pattern592, 2, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 44,
+    .kind = Kind::OwnedBranch, .first = {pattern592, 126, 0}, .body = {pattern594, 2, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 39,
     .secondBranchWord = 0,
     .dependency = &rule707, .offset = 0,
     .adrp = {0, 0},
@@ -53893,7 +53935,31 @@ constexpr Rule rule706{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern594[] = {
+constexpr Rule rule709{
+    .kind = Kind::CallIdentity, .first = {pattern592, 126, 0}, .body = {pattern593, 2, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 44,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule708{
+    .kind = Kind::OwnedBranch, .first = {pattern592, 126, 0}, .body = {pattern593, 2, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 44,
+    .secondBranchWord = 0,
+    .dependency = &rule709, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern595[] = {
     {0xd10203ffU, 0xffffffffU},
     {0x6d0323e9U, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
@@ -54021,12 +54087,12 @@ constexpr Word pattern594[] = {
     {0x952c5592U, 0xfc000000U},
     {0x952c5597U, 0xfc000000U},
 };
-constexpr Word pattern595[] = {
+constexpr Word pattern596[] = {
     {0xbd404800U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule709{
-    .kind = Kind::CallIdentity, .first = {pattern594, 126, 0}, .body = {pattern595, 2, 0}, .second = {},
+constexpr Rule rule711{
+    .kind = Kind::CallIdentity, .first = {pattern595, 126, 0}, .body = {pattern596, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 44,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -54037,11 +54103,11 @@ constexpr Rule rule709{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule708{
-    .kind = Kind::OwnedBranch, .first = {pattern594, 126, 0}, .body = {pattern595, 2, 0}, .second = {},
+constexpr Rule rule710{
+    .kind = Kind::OwnedBranch, .first = {pattern595, 126, 0}, .body = {pattern596, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 44,
     .secondBranchWord = 0,
-    .dependency = &rule709, .offset = 0,
+    .dependency = &rule711, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -54049,8 +54115,8 @@ constexpr Rule rule708{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule710{
-    .kind = Kind::Direct, .first = {pattern294, 3, 0}, .body = {}, .second = {},
+constexpr Rule rule712{
+    .kind = Kind::Direct, .first = {pattern295, 3, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -54061,7 +54127,7 @@ constexpr Rule rule710{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern596[] = {
+constexpr Word pattern597[] = {
     {0xf9400409U, 0xffffffffU},
     {0x529dbbeaU, 0xffffffffU},
     {0x72b11a6aU, 0xffffffffU},
@@ -54083,29 +54149,8 @@ constexpr Word pattern596[] = {
     {0xb100059fU, 0xffffffffU},
     {0x54ffff41U, 0xffffffffU},
 };
-constexpr Rule rule711{
-    .kind = Kind::Direct, .first = {pattern596, 20, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern597[] = {
-    {0x7100141fU, 0xffffffffU},
-    {0x52800028U, 0xffffffffU},
-    {0x7a460820U, 0xffffffffU},
-    {0x1a9f17e9U, 0xffffffffU},
-    {0x7100181fU, 0xffffffffU},
-    {0x1a890100U, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-};
-constexpr Rule rule712{
-    .kind = Kind::Direct, .first = {pattern597, 7, 0}, .body = {}, .second = {},
+constexpr Rule rule713{
+    .kind = Kind::Direct, .first = {pattern597, 20, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -54117,6 +54162,27 @@ constexpr Rule rule712{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern598[] = {
+    {0x7100141fU, 0xffffffffU},
+    {0x52800028U, 0xffffffffU},
+    {0x7a460820U, 0xffffffffU},
+    {0x1a9f17e9U, 0xffffffffU},
+    {0x7100181fU, 0xffffffffU},
+    {0x1a890100U, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+};
+constexpr Rule rule714{
+    .kind = Kind::Direct, .first = {pattern598, 7, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern599[] = {
     {0xb40015a0U, 0xffffffffU},
     {0xaa0003f6U, 0xffffffffU},
     {0x95d9244eU, 0xfc000000U},
@@ -54134,12 +54200,12 @@ constexpr Word pattern598[] = {
     {0x95d963daU, 0xfc000000U},
     {0x2a0003f7U, 0xffffffffU},
 };
-constexpr Word pattern599[] = {
+constexpr Word pattern600[] = {
     {0x91002000U, 0xffffffffU},
     {0x14dd7a63U, 0xfc000000U},
 };
-constexpr Rule rule713{
-    .kind = Kind::Branch, .first = {pattern598, 16, 0}, .body = {pattern599, 2, 0}, .second = {},
+constexpr Rule rule715{
+    .kind = Kind::Branch, .first = {pattern599, 16, 0}, .body = {pattern600, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -54150,7 +54216,7 @@ constexpr Rule rule713{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern600[] = {
+constexpr Word pattern601[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9400409U, 0xffffffffU},
@@ -54218,8 +54284,8 @@ constexpr Word pattern600[] = {
     {0x91293c00U, 0xffc003ffU},
     {0x975a0a2cU, 0xfc000000U},
 };
-constexpr Rule rule715{
-    .kind = Kind::Direct, .first = {pattern600, 66, 0}, .body = {}, .second = {},
+constexpr Rule rule717{
+    .kind = Kind::Direct, .first = {pattern601, 66, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -54230,9 +54296,9 @@ constexpr Rule rule715{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr const Rule* alternatives714[] = {&rule715};
-constexpr Rule rule714{
-    .kind = Kind::Direct, .first = {pattern600, 66, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives716[] = {&rule717};
+constexpr Rule rule716{
+    .kind = Kind::Direct, .first = {pattern601, 66, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -54240,10 +54306,10 @@ constexpr Rule rule714{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives714, .alternativeCount = 1,
+    .alternatives = alternatives716, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern601[] = {
+constexpr Word pattern602[] = {
     {0xf9401c20U, 0xffffffffU},
     {0xb4000140U, 0xffffffffU},
     {0xa9bf7bfdU, 0xffffffffU},
@@ -54253,49 +54319,8 @@ constexpr Word pattern601[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0x36000080U, 0xffffffffU},
 };
-constexpr Rule rule716{
-    .kind = Kind::Direct, .first = {pattern601, 8, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern602[] = {
-    {0x91002000U, 0xffffffffU},
-    {0x52800721U, 0xffffffffU},
-    {0x14ec0728U, 0xfc000000U},
-};
-constexpr Rule rule717{
-    .kind = Kind::Direct, .first = {pattern602, 3, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule718{
-    .kind = Kind::Branch, .first = {pattern230, 17, 0}, .body = {pattern231, 6, 0}, .second = {pattern232, 17, 0},
-    .owner = "", .slot = 0, .branchWord = 8,
-    .secondBranchWord = 8,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule720{
-    .kind = Kind::Direct, .first = {pattern82, 24, 0}, .body = {}, .second = {},
+    .kind = Kind::Direct, .first = {pattern602, 8, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -54307,6 +54332,47 @@ constexpr Rule rule720{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern603[] = {
+    {0x91002000U, 0xffffffffU},
+    {0x52800721U, 0xffffffffU},
+    {0x14ec0728U, 0xfc000000U},
+};
+constexpr Rule rule719{
+    .kind = Kind::Direct, .first = {pattern603, 3, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule720{
+    .kind = Kind::Branch, .first = {pattern231, 17, 0}, .body = {pattern232, 6, 0}, .second = {pattern233, 17, 0},
+    .owner = "", .slot = 0, .branchWord = 8,
+    .secondBranchWord = 8,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule722{
+    .kind = Kind::Direct, .first = {pattern82, 24, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern604[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9400809U, 0xffffffffU},
@@ -54362,11 +54428,11 @@ constexpr Word pattern603[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule719{
-    .kind = Kind::OwnedBranch, .first = {pattern82, 24, 0}, .body = {pattern603, 54, 0}, .second = {},
+constexpr Rule rule721{
+    .kind = Kind::OwnedBranch, .first = {pattern82, 24, 0}, .body = {pattern604, 54, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 4,
     .secondBranchWord = 0,
-    .dependency = &rule720, .offset = 0,
+    .dependency = &rule722, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -54374,8 +54440,8 @@ constexpr Rule rule719{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule722{
-    .kind = Kind::Branch, .first = {pattern230, 17, 0}, .body = {pattern231, 6, 0}, .second = {pattern232, 17, 0},
+constexpr Rule rule724{
+    .kind = Kind::Branch, .first = {pattern231, 17, 0}, .body = {pattern232, 6, 0}, .second = {pattern233, 17, 0},
     .owner = "", .slot = 0, .branchWord = 8,
     .secondBranchWord = 8,
     .dependency = nullptr, .offset = 0,
@@ -54386,7 +54452,7 @@ constexpr Rule rule722{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern604[] = {
+constexpr Word pattern605[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9400809U, 0xffffffffU},
@@ -54441,11 +54507,11 @@ constexpr Word pattern604[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule721{
-    .kind = Kind::OwnedBranch, .first = {pattern231, 6, 0}, .body = {pattern604, 53, 0}, .second = {},
+constexpr Rule rule723{
+    .kind = Kind::OwnedBranch, .first = {pattern232, 6, 0}, .body = {pattern605, 53, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 2,
     .secondBranchWord = 0,
-    .dependency = &rule722, .offset = 0,
+    .dependency = &rule724, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -54453,7 +54519,7 @@ constexpr Rule rule721{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern605[] = {
+constexpr Word pattern606[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -54523,11 +54589,11 @@ constexpr Word pattern605[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Word pattern606[] = {
+constexpr Word pattern607[] = {
     {0x91002000U, 0xffffffffU},
     {0x140c84beU, 0xfc000000U},
 };
-constexpr Word pattern607[] = {
+constexpr Word pattern608[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xfd002be8U, 0xffffffffU},
     {0xa905fbfdU, 0xffffffffU},
@@ -54611,8 +54677,8 @@ constexpr Word pattern607[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x954c042bU, 0xfc000000U},
 };
-constexpr Rule rule723{
-    .kind = Kind::Branch, .first = {pattern605, 68, 0}, .body = {pattern606, 2, 0}, .second = {pattern607, 82, 0},
+constexpr Rule rule725{
+    .kind = Kind::Branch, .first = {pattern606, 68, 0}, .body = {pattern607, 2, 0}, .second = {pattern608, 82, 0},
     .owner = "", .slot = 0, .branchWord = 23,
     .secondBranchWord = 46,
     .dependency = nullptr, .offset = 0,
@@ -54623,11 +54689,11 @@ constexpr Rule rule723{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern608[] = {
+constexpr Word pattern609[] = {
     {0x91002000U, 0xffffffffU},
     {0x140c21eaU, 0xfc000000U},
 };
-constexpr Word pattern609[] = {
+constexpr Word pattern610[] = {
     {0xfc1c0fe8U, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
@@ -54716,8 +54782,8 @@ constexpr Word pattern609[] = {
     {0xfc4407e8U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule724{
-    .kind = Kind::Branch, .first = {pattern605, 68, 0}, .body = {pattern608, 2, 0}, .second = {pattern609, 87, 0},
+constexpr Rule rule726{
+    .kind = Kind::Branch, .first = {pattern606, 68, 0}, .body = {pattern609, 2, 0}, .second = {pattern610, 87, 0},
     .owner = "", .slot = 0, .branchWord = 19,
     .secondBranchWord = 18,
     .dependency = nullptr, .offset = 0,
@@ -54728,8 +54794,8 @@ constexpr Rule rule724{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule726{
-    .kind = Kind::Branch, .first = {pattern605, 68, 0}, .body = {pattern606, 2, 0}, .second = {pattern607, 82, 0},
+constexpr Rule rule728{
+    .kind = Kind::Branch, .first = {pattern606, 68, 0}, .body = {pattern607, 2, 0}, .second = {pattern608, 82, 0},
     .owner = "", .slot = 0, .branchWord = 23,
     .secondBranchWord = 46,
     .dependency = nullptr, .offset = 0,
@@ -54740,7 +54806,7 @@ constexpr Rule rule726{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern610[] = {
+constexpr Word pattern611[] = {
     {0xd100c3ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xf90013f3U, 0xffffffffU},
@@ -54821,11 +54887,11 @@ constexpr Word pattern610[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x9525b55aU, 0xfc000000U},
 };
-constexpr Rule rule725{
-    .kind = Kind::OwnedBranch, .first = {pattern606, 2, 0}, .body = {pattern610, 79, 0}, .second = {},
+constexpr Rule rule727{
+    .kind = Kind::OwnedBranch, .first = {pattern607, 2, 0}, .body = {pattern611, 79, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 1,
     .secondBranchWord = 0,
-    .dependency = &rule726, .offset = 0,
+    .dependency = &rule728, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -54833,8 +54899,8 @@ constexpr Rule rule725{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule728{
-    .kind = Kind::Branch, .first = {pattern605, 68, 0}, .body = {pattern608, 2, 0}, .second = {pattern609, 87, 0},
+constexpr Rule rule730{
+    .kind = Kind::Branch, .first = {pattern606, 68, 0}, .body = {pattern609, 2, 0}, .second = {pattern610, 87, 0},
     .owner = "", .slot = 0, .branchWord = 19,
     .secondBranchWord = 18,
     .dependency = nullptr, .offset = 0,
@@ -54845,7 +54911,7 @@ constexpr Rule rule728{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern611[] = {
+constexpr Word pattern612[] = {
     {0xd100c3ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xf90013f3U, 0xffffffffU},
@@ -54926,11 +54992,11 @@ constexpr Word pattern611[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x9525b50bU, 0xfc000000U},
 };
-constexpr Rule rule727{
-    .kind = Kind::OwnedBranch, .first = {pattern608, 2, 0}, .body = {pattern611, 79, 0}, .second = {},
+constexpr Rule rule729{
+    .kind = Kind::OwnedBranch, .first = {pattern609, 2, 0}, .body = {pattern612, 79, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 1,
     .secondBranchWord = 0,
-    .dependency = &rule728, .offset = 0,
+    .dependency = &rule730, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -54938,7 +55004,7 @@ constexpr Rule rule727{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern612[] = {
+constexpr Word pattern613[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xf90013f5U, 0xffffffffU},
@@ -55004,8 +55070,8 @@ constexpr Word pattern612[] = {
     {0x910003e8U, 0xffffffffU},
     {0x8b090000U, 0xffffffffU},
 };
-constexpr Rule rule730{
-    .kind = Kind::Direct, .first = {pattern612, 64, 0}, .body = {}, .second = {},
+constexpr Rule rule732{
+    .kind = Kind::Direct, .first = {pattern613, 64, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -55016,7 +55082,7 @@ constexpr Rule rule730{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern613[] = {
+constexpr Word pattern614[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xf90013f5U, 0xffffffffU},
@@ -55120,11 +55186,11 @@ constexpr Word pattern613[] = {
     {0x9529e5efU, 0xfc000000U},
     {0x9529e5f4U, 0xfc000000U},
 };
-constexpr Rule rule729{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern613, 102, 0}, .second = {},
+constexpr Rule rule731{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern614, 102, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule730, .offset = 0,
+    .dependency = &rule732, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -55132,7 +55198,7 @@ constexpr Rule rule729{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern614[] = {
+constexpr Word pattern615[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -55143,8 +55209,8 @@ constexpr Word pattern614[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0x140b4fb9U, 0xfc000000U},
 };
-constexpr Rule rule731{
-    .kind = Kind::Branch, .first = {pattern613, 102, 0}, .body = {pattern614, 9, 0}, .second = {},
+constexpr Rule rule733{
+    .kind = Kind::Branch, .first = {pattern614, 102, 0}, .body = {pattern615, 9, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 24,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -55155,7 +55221,7 @@ constexpr Rule rule731{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern615[] = {
+constexpr Word pattern616[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf9400809U, 0xffffffffU},
@@ -55211,8 +55277,8 @@ constexpr Word pattern615[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule733{
-    .kind = Kind::Direct, .first = {pattern615, 54, 0}, .body = {}, .second = {},
+constexpr Rule rule735{
+    .kind = Kind::Direct, .first = {pattern616, 54, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -55223,11 +55289,11 @@ constexpr Rule rule733{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule732{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern615, 54, 0}, .second = {},
+constexpr Rule rule734{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern616, 54, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule733, .offset = 0,
+    .dependency = &rule735, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -55235,7 +55301,7 @@ constexpr Rule rule732{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern616[] = {
+constexpr Word pattern617[] = {
     {0xa9402009U, 0xffffffffU},
     {0xeb09010aU, 0xffffffffU},
     {0x540002c0U, 0xffffffffU},
@@ -55307,101 +55373,23 @@ constexpr Word pattern616[] = {
     {0x9a890100U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule735{
-    .kind = Kind::Direct, .first = {pattern616, 70, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Rule rule734{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern616, 70, 0}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = &rule735, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
-constexpr Word pattern617[] = {
-    {0xd10143ffU, 0xffffffffU},
-    {0xa9027bfdU, 0xffffffffU},
-    {0xa90357f6U, 0xffffffffU},
-    {0xa9044ff4U, 0xffffffffU},
-    {0x910083fdU, 0xffffffffU},
-    {0xd53bd056U, 0xffffffffU},
-    {0xaa0003f3U, 0xffffffffU},
-    {0xaa0103f4U, 0xffffffffU},
-    {0xf94016c8U, 0xffffffffU},
-    {0xf81f83a8U, 0xffffffffU},
-    {0x39000004U, 0xffffffffU},
-    {0x39000402U, 0xffffffffU},
-    {0x39000803U, 0xffffffffU},
-    {0x91002000U, 0xffffffffU},
-    {0x9517b744U, 0xfc000000U},
-    {0x9002c788U, 0x9f00001fU},
-    {0x911e2108U, 0xffc003ffU},
-    {0x08dffd08U, 0xffffffffU},
-    {0x36000328U, 0xffffffffU},
-    {0xf9000bf4U, 0xffffffffU},
-    {0x9002c780U, 0x9f00001fU},
-    {0x9121c000U, 0xffc003ffU},
-    {0x90fadca2U, 0x9f00001fU},
-    {0x913a1842U, 0xffc003ffU},
-    {0x910043e3U, 0xffffffffU},
-    {0x91003fe4U, 0xffffffffU},
-    {0xaa1403e1U, 0xffffffffU},
-    {0x94005b85U, 0xfc000000U},
-    {0x9002c788U, 0x9f00001fU},
-    {0xf9001c13U, 0xffffffffU},
-    {0xb9489909U, 0xffc003ffU},
-    {0x11000529U, 0xffffffffU},
-    {0xb9089909U, 0xffc003ffU},
-    {0xb9000669U, 0xffffffffU},
-    {0xf94016c8U, 0xffffffffU},
-    {0xf85f83a9U, 0xffffffffU},
-    {0xeb09011fU, 0xffffffffU},
-    {0x540003e1U, 0xffffffffU},
-    {0xa9444ff4U, 0xffffffffU},
-    {0xa94357f6U, 0xffffffffU},
-    {0xa9427bfdU, 0xffffffffU},
-    {0x910143ffU, 0xffffffffU},
-    {0xd65f03c0U, 0xffffffffU},
-    {0x9002c795U, 0x9f00001fU},
-    {0x911e22b5U, 0xffc003ffU},
-    {0xaa1503e0U, 0xffffffffU},
-    {0x9526a1beU, 0xfc000000U},
-    {0x34fffc80U, 0xffffffffU},
-    {0x6f00e400U, 0xffffffffU},
-    {0x52a7f008U, 0xffffffffU},
-    {0xaa1503e0U, 0xffffffffU},
-    {0xb9010aa8U, 0xffffffffU},
-    {0xb90112bfU, 0xffffffffU},
-    {0x3c8f82a0U, 0xffffffffU},
-    {0x3c8e82a0U, 0xffffffffU},
-    {0x9526a1b9U, 0xfc000000U},
-    {0x17ffffdbU, 0xffffffffU},
-    {0x39404268U, 0xffffffffU},
-    {0xaa0003f4U, 0xffffffffU},
-    {0x36000068U, 0xffffffffU},
-    {0xf9401260U, 0xffffffffU},
-    {0x9526a1c3U, 0xfc000000U},
-    {0xf94016c8U, 0xffffffffU},
-    {0xf85f83a9U, 0xffffffffU},
-};
 constexpr Rule rule737{
-    .kind = Kind::Direct, .first = {pattern617, 64, 0}, .body = {}, .second = {},
+    .kind = Kind::Direct, .first = {pattern617, 70, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Rule rule736{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern617, 70, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = &rule737, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -55474,17 +55462,12 @@ constexpr Word pattern618[] = {
     {0x9526a1c3U, 0xfc000000U},
     {0xf94016c8U, 0xffffffffU},
     {0xf85f83a9U, 0xffffffffU},
-    {0xeb09011fU, 0xffffffffU},
-    {0x54000061U, 0xffffffffU},
-    {0xaa1403e0U, 0xffffffffU},
-    {0x952691aeU, 0xfc000000U},
-    {0x9526a1b8U, 0xfc000000U},
 };
-constexpr Rule rule736{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern618, 69, 0}, .second = {},
+constexpr Rule rule739{
+    .kind = Kind::Direct, .first = {pattern618, 64, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule737, .offset = 0,
+    .dependency = nullptr, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -55493,6 +55476,89 @@ constexpr Rule rule736{
     .targetBytes = nullptr, .targetBytesCount = 0
 };
 constexpr Word pattern619[] = {
+    {0xd10143ffU, 0xffffffffU},
+    {0xa9027bfdU, 0xffffffffU},
+    {0xa90357f6U, 0xffffffffU},
+    {0xa9044ff4U, 0xffffffffU},
+    {0x910083fdU, 0xffffffffU},
+    {0xd53bd056U, 0xffffffffU},
+    {0xaa0003f3U, 0xffffffffU},
+    {0xaa0103f4U, 0xffffffffU},
+    {0xf94016c8U, 0xffffffffU},
+    {0xf81f83a8U, 0xffffffffU},
+    {0x39000004U, 0xffffffffU},
+    {0x39000402U, 0xffffffffU},
+    {0x39000803U, 0xffffffffU},
+    {0x91002000U, 0xffffffffU},
+    {0x9517b744U, 0xfc000000U},
+    {0x9002c788U, 0x9f00001fU},
+    {0x911e2108U, 0xffc003ffU},
+    {0x08dffd08U, 0xffffffffU},
+    {0x36000328U, 0xffffffffU},
+    {0xf9000bf4U, 0xffffffffU},
+    {0x9002c780U, 0x9f00001fU},
+    {0x9121c000U, 0xffc003ffU},
+    {0x90fadca2U, 0x9f00001fU},
+    {0x913a1842U, 0xffc003ffU},
+    {0x910043e3U, 0xffffffffU},
+    {0x91003fe4U, 0xffffffffU},
+    {0xaa1403e1U, 0xffffffffU},
+    {0x94005b85U, 0xfc000000U},
+    {0x9002c788U, 0x9f00001fU},
+    {0xf9001c13U, 0xffffffffU},
+    {0xb9489909U, 0xffc003ffU},
+    {0x11000529U, 0xffffffffU},
+    {0xb9089909U, 0xffc003ffU},
+    {0xb9000669U, 0xffffffffU},
+    {0xf94016c8U, 0xffffffffU},
+    {0xf85f83a9U, 0xffffffffU},
+    {0xeb09011fU, 0xffffffffU},
+    {0x540003e1U, 0xffffffffU},
+    {0xa9444ff4U, 0xffffffffU},
+    {0xa94357f6U, 0xffffffffU},
+    {0xa9427bfdU, 0xffffffffU},
+    {0x910143ffU, 0xffffffffU},
+    {0xd65f03c0U, 0xffffffffU},
+    {0x9002c795U, 0x9f00001fU},
+    {0x911e22b5U, 0xffc003ffU},
+    {0xaa1503e0U, 0xffffffffU},
+    {0x9526a1beU, 0xfc000000U},
+    {0x34fffc80U, 0xffffffffU},
+    {0x6f00e400U, 0xffffffffU},
+    {0x52a7f008U, 0xffffffffU},
+    {0xaa1503e0U, 0xffffffffU},
+    {0xb9010aa8U, 0xffffffffU},
+    {0xb90112bfU, 0xffffffffU},
+    {0x3c8f82a0U, 0xffffffffU},
+    {0x3c8e82a0U, 0xffffffffU},
+    {0x9526a1b9U, 0xfc000000U},
+    {0x17ffffdbU, 0xffffffffU},
+    {0x39404268U, 0xffffffffU},
+    {0xaa0003f4U, 0xffffffffU},
+    {0x36000068U, 0xffffffffU},
+    {0xf9401260U, 0xffffffffU},
+    {0x9526a1c3U, 0xfc000000U},
+    {0xf94016c8U, 0xffffffffU},
+    {0xf85f83a9U, 0xffffffffU},
+    {0xeb09011fU, 0xffffffffU},
+    {0x54000061U, 0xffffffffU},
+    {0xaa1403e0U, 0xffffffffU},
+    {0x952691aeU, 0xfc000000U},
+    {0x9526a1b8U, 0xfc000000U},
+};
+constexpr Rule rule738{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern619, 69, 0}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = &rule739, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern620[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -55532,8 +55598,8 @@ constexpr Word pattern619[] = {
     {0xaa1403e0U, 0xffffffffU},
     {0x940eda7aU, 0xfc000000U},
 };
-constexpr Rule rule739{
-    .kind = Kind::Direct, .first = {pattern619, 38, 0}, .body = {}, .second = {},
+constexpr Rule rule741{
+    .kind = Kind::Direct, .first = {pattern620, 38, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -55544,11 +55610,11 @@ constexpr Rule rule739{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule738{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern619, 38, 0}, .second = {},
+constexpr Rule rule740{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern620, 38, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule739, .offset = 0,
+    .dependency = &rule741, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -55556,12 +55622,12 @@ constexpr Rule rule738{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern620[] = {
+constexpr Word pattern621[] = {
     {0xbd408400U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule740{
-    .kind = Kind::Branch, .first = {pattern613, 102, 0}, .body = {pattern620, 2, 0}, .second = {},
+constexpr Rule rule742{
+    .kind = Kind::Branch, .first = {pattern614, 102, 0}, .body = {pattern621, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 30,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -55572,10 +55638,10 @@ constexpr Rule rule740{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern621[] = {
+constexpr Word pattern622[] = {
 };
-constexpr Rule rule741{
-    .kind = Kind::Data, .first = {pattern613, 102, 0}, .body = {}, .second = {pattern621, 0, 0},
+constexpr Rule rule743{
+    .kind = Kind::Data, .first = {pattern614, 102, 0}, .body = {}, .second = {pattern622, 0, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -55586,7 +55652,7 @@ constexpr Rule rule741{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern622[] = {
+constexpr Word pattern623[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xf90013f5U, 0xffffffffU},
@@ -55656,8 +55722,8 @@ constexpr Word pattern622[] = {
     {0x95ebefd0U, 0xfc000000U},
     {0x95ebefd5U, 0xfc000000U},
 };
-constexpr Rule rule742{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern622, 68, 0}, .second = {},
+constexpr Rule rule744{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern623, 68, 0}, .second = {},
     .owner = "13MinecraftGame", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -55668,7 +55734,7 @@ constexpr Rule rule742{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern623[] = {
+constexpr Word pattern624[] = {
     {0xfc190fe8U, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9026ffcU, 0xffffffffU},
@@ -55734,8 +55800,8 @@ constexpr Word pattern623[] = {
     {0x912a2260U, 0xffffffffU},
     {0x9434793cU, 0xfc000000U},
 };
-constexpr Rule rule745{
-    .kind = Kind::Direct, .first = {pattern623, 64, 0}, .body = {}, .second = {},
+constexpr Rule rule747{
+    .kind = Kind::Direct, .first = {pattern624, 64, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -55746,7 +55812,7 @@ constexpr Rule rule745{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern624[] = {
+constexpr Word pattern625[] = {
     {0xfc190fe8U, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9026ffcU, 0xffffffffU},
@@ -58048,11 +58114,11 @@ constexpr Word pattern624[] = {
     {0x95ebe62eU, 0xfc000000U},
     {0x95ebe633U, 0xfc000000U},
 };
-constexpr Rule rule744{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern624, 2300, 0}, .second = {},
+constexpr Rule rule746{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern625, 2300, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule745, .offset = 0,
+    .dependency = &rule747, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -58060,7 +58126,7 @@ constexpr Rule rule744{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern625[] = {
+constexpr Word pattern626[] = {
     {0xfc190fe8U, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9026ffcU, 0xffffffffU},
@@ -58126,8 +58192,8 @@ constexpr Word pattern625[] = {
     {0x912a2260U, 0xffffffffU},
     {0x94347875U, 0xfc000000U},
 };
-constexpr Rule rule746{
-    .kind = Kind::Direct, .first = {pattern625, 64, 0}, .body = {}, .second = {},
+constexpr Rule rule748{
+    .kind = Kind::Direct, .first = {pattern626, 64, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -58138,7 +58204,7 @@ constexpr Rule rule746{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern626[] = {
+constexpr Word pattern627[] = {
     {0xfc190fe8U, 0xffffffffU},
     {0xa9017bfdU, 0xffffffffU},
     {0xa9026ffcU, 0xffffffffU},
@@ -60440,25 +60506,25 @@ constexpr Word pattern626[] = {
     {0x95ebe6d4U, 0xfc000000U},
     {0x95ebe6d9U, 0xfc000000U},
 };
-constexpr const Rule* alternatives743[] = {&rule744};
-constexpr Rule rule743{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern626, 2300, 0}, .second = {},
+constexpr const Rule* alternatives745[] = {&rule746};
+constexpr Rule rule745{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern627, 2300, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule746, .offset = 0,
+    .dependency = &rule748, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives743, .alternativeCount = 1,
+    .alternatives = alternatives745, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern627[] = {
+constexpr Word pattern628[] = {
     {0x3956c400U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule747{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern627, 2, 0}, .second = {},
+constexpr Rule rule749{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern628, 2, 0}, .second = {},
     .owner = "13MinecraftGame", .slot = 264, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -60469,7 +60535,7 @@ constexpr Rule rule747{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule748{
+constexpr Rule rule750{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "13MinecraftGame", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -60481,12 +60547,12 @@ constexpr Rule rule748{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern628[] = {
+constexpr Word pattern629[] = {
     {0xf9448000U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule749{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern628, 2, 0}, .second = {},
+constexpr Rule rule751{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern629, 2, 0}, .second = {},
     .owner = "13MinecraftGame", .slot = 93, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -60497,12 +60563,12 @@ constexpr Rule rule749{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern629[] = {
+constexpr Word pattern630[] = {
     {0xf9416800U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule750{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern629, 2, 0}, .second = {},
+constexpr Rule rule752{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern630, 2, 0}, .second = {},
     .owner = "13MinecraftGame", .slot = 95, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -60513,7 +60579,7 @@ constexpr Rule rule750{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern630[] = {
+constexpr Word pattern631[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xf9000bfcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -60579,8 +60645,8 @@ constexpr Word pattern630[] = {
     {0xaa1503e0U, 0xffffffffU},
     {0xf9400908U, 0xffffffffU},
 };
-constexpr Rule rule752{
-    .kind = Kind::Direct, .first = {pattern630, 64, 0}, .body = {}, .second = {},
+constexpr Rule rule754{
+    .kind = Kind::Direct, .first = {pattern631, 64, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -60591,7 +60657,7 @@ constexpr Rule rule752{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern631[] = {
+constexpr Word pattern632[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xf9000bfcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -61336,11 +61402,11 @@ constexpr Word pattern631[] = {
     {0x95eb965cU, 0xfc000000U},
     {0x95eb9661U, 0xfc000000U},
 };
-constexpr Rule rule751{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern631, 743, 0}, .second = {},
+constexpr Rule rule753{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern632, 743, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule752, .offset = 0,
+    .dependency = &rule754, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -61348,7 +61414,7 @@ constexpr Rule rule751{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern632[] = {
+constexpr Word pattern633[] = {
     {0xd102c3ffU, 0xffffffffU},
     {0xa9077bfdU, 0xffffffffU},
     {0xa9085ff8U, 0xffffffffU},
@@ -61644,8 +61710,8 @@ constexpr Word pattern632[] = {
     {0x95eb8c01U, 0xfc000000U},
     {0x95eb8c06U, 0xfc000000U},
 };
-constexpr Rule rule754{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern632, 294, 0}, .second = {},
+constexpr Rule rule756{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern633, 294, 0}, .second = {},
     .owner = "13MinecraftGame", .slot = 39, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -61656,7 +61722,7 @@ constexpr Rule rule754{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern633[] = {
+constexpr Word pattern634[] = {
     {0xd102c3ffU, 0xffffffffU},
     {0xa9077bfdU, 0xffffffffU},
     {0xa9085ff8U, 0xffffffffU},
@@ -61952,9 +62018,9 @@ constexpr Word pattern633[] = {
     {0x95eb8ca7U, 0xfc000000U},
     {0x95eb8cacU, 0xfc000000U},
 };
-constexpr const Rule* alternatives753[] = {&rule754};
-constexpr Rule rule753{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern633, 294, 0}, .second = {},
+constexpr const Rule* alternatives755[] = {&rule756};
+constexpr Rule rule755{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern634, 294, 0}, .second = {},
     .owner = "13MinecraftGame", .slot = 39, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -61962,17 +62028,17 @@ constexpr Rule rule753{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives753, .alternativeCount = 1,
+    .alternatives = alternatives755, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern634[] = {
+constexpr Word pattern635[] = {
     {0x91162008U, 0xffffffffU},
     {0x08dffd08U, 0xffffffffU},
     {0x12000100U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule755{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern634, 4, 0}, .second = {},
+constexpr Rule rule757{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern635, 4, 0}, .second = {},
     .owner = "13MinecraftGame", .slot = 28, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -61983,7 +62049,7 @@ constexpr Rule rule755{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern635[] = {
+constexpr Word pattern636[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa90357f6U, 0xffffffffU},
@@ -62098,8 +62164,8 @@ constexpr Word pattern635[] = {
     {0xaa1303e0U, 0xffffffffU},
     {0x95eb53c9U, 0xfc000000U},
 };
-constexpr Rule rule756{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern635, 113, 0}, .second = {},
+constexpr Rule rule758{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern636, 113, 0}, .second = {},
     .owner = "13MinecraftGame", .slot = 26, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -62110,7 +62176,7 @@ constexpr Rule rule756{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern636[] = {
+constexpr Word pattern637[] = {
     {0xd10403ffU, 0xffffffffU},
     {0xa90b7bfdU, 0xffffffffU},
     {0xf90063f9U, 0xffffffffU},
@@ -62176,8 +62242,8 @@ constexpr Word pattern636[] = {
     {0x95055af1U, 0xfc000000U},
     {0xf9401be0U, 0xffffffffU},
 };
-constexpr Rule rule758{
-    .kind = Kind::Direct, .first = {pattern636, 64, 0}, .body = {}, .second = {},
+constexpr Rule rule760{
+    .kind = Kind::Direct, .first = {pattern637, 64, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -62188,7 +62254,7 @@ constexpr Rule rule758{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern637[] = {
+constexpr Word pattern638[] = {
     {0xd10403ffU, 0xffffffffU},
     {0xa90b7bfdU, 0xffffffffU},
     {0xf90063f9U, 0xffffffffU},
@@ -62499,11 +62565,11 @@ constexpr Word pattern637[] = {
     {0x54fffc60U, 0xffffffffU},
     {0x95ecec1bU, 0xfc000000U},
 };
-constexpr Rule rule757{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern637, 309, 0}, .second = {},
+constexpr Rule rule759{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern638, 309, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule758, .offset = 0,
+    .dependency = &rule760, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -62511,7 +62577,7 @@ constexpr Rule rule757{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern638[] = {
+constexpr Word pattern639[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf7U, 0xffffffffU},
@@ -62605,8 +62671,8 @@ constexpr Word pattern638[] = {
     {0x95eaf58cU, 0xfc000000U},
     {0x95eaf591U, 0xfc000000U},
 };
-constexpr Rule rule759{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern638, 92, 0}, .second = {},
+constexpr Rule rule761{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern639, 92, 0}, .second = {},
     .owner = "13MinecraftGame", .slot = 294, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -62617,7 +62683,7 @@ constexpr Rule rule759{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern639[] = {
+constexpr Word pattern640[] = {
     {0xd10743ffU, 0xffffffffU},
     {0xa9187bfdU, 0xffffffffU},
     {0xa91967fcU, 0xffffffffU},
@@ -62683,8 +62749,8 @@ constexpr Word pattern639[] = {
     {0x97f31679U, 0xfc000000U},
     {0x36000580U, 0xffffffffU},
 };
-constexpr Rule rule761{
-    .kind = Kind::Direct, .first = {pattern639, 64, 0}, .body = {}, .second = {},
+constexpr Rule rule763{
+    .kind = Kind::Direct, .first = {pattern640, 64, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -62695,7 +62761,7 @@ constexpr Rule rule761{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern640[] = {
+constexpr Word pattern641[] = {
     {0xd10743ffU, 0xffffffffU},
     {0xa9187bfdU, 0xffffffffU},
     {0xa91967fcU, 0xffffffffU},
@@ -63122,11 +63188,11 @@ constexpr Word pattern640[] = {
     {0x95eb174cU, 0xfc000000U},
     {0x95eb1751U, 0xfc000000U},
 };
-constexpr Rule rule760{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern640, 425, 0}, .second = {},
+constexpr Rule rule762{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern641, 425, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule761, .offset = 0,
+    .dependency = &rule763, .offset = 0,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -63134,7 +63200,7 @@ constexpr Rule rule760{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern641[] = {
+constexpr Word pattern642[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xa9016ffcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -63793,8 +63859,8 @@ constexpr Word pattern641[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule762{
-    .kind = Kind::Direct, .first = {pattern641, 657, 0}, .body = {}, .second = {},
+constexpr Rule rule764{
+    .kind = Kind::Direct, .first = {pattern642, 657, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -63805,7 +63871,7 @@ constexpr Rule rule762{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern642[] = {
+constexpr Word pattern643[] = {
     {0xd106c3ffU, 0xffffffffU},
     {0xa9157bfdU, 0xffffffffU},
     {0xa9166ffcU, 0xffffffffU},
@@ -64546,8 +64612,8 @@ constexpr Word pattern642[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule764{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern642, 739, 0}, .second = {},
+constexpr Rule rule766{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern643, 739, 0}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN13MinecraftGame25_finishReloadingResourcesER19ResourcePackManagerbE4$_11NS_9allocatorIS5_EEFvvEEE", .slot = 6, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -64558,7 +64624,7 @@ constexpr Rule rule764{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern643[] = {
+constexpr Word pattern644[] = {
     {0xd106c3ffU, 0xffffffffU},
     {0xa9157bfdU, 0xffffffffU},
     {0xa9166ffcU, 0xffffffffU},
@@ -65299,9 +65365,9 @@ constexpr Word pattern643[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr const Rule* alternatives763[] = {&rule764};
-constexpr Rule rule763{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern643, 739, 0}, .second = {},
+constexpr const Rule* alternatives765[] = {&rule766};
+constexpr Rule rule765{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern644, 739, 0}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN13MinecraftGame25_finishReloadingResourcesER19ResourcePackManagerbE4$_11NS_9allocatorIS5_EEFvvEEE", .slot = 6, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -65309,10 +65375,10 @@ constexpr Rule rule763{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives763, .alternativeCount = 1,
+    .alternatives = alternatives765, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule765{
+constexpr Rule rule767{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN13MinecraftGame25_finishReloadingResourcesER19ResourcePackManagerbE4$_11NS_9allocatorIS5_EEFvvEEE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -65324,7 +65390,7 @@ constexpr Rule rule765{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern644[] = {
+constexpr Word pattern645[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xa90557f6U, 0xffffffffU},
@@ -65457,7 +65523,7 @@ constexpr Word pattern644[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Word pattern645[] = {
+constexpr Word pattern646[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -65470,8 +65536,8 @@ constexpr Word pattern645[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule766{
-    .kind = Kind::Branch, .first = {pattern644, 131, 0}, .body = {pattern645, 11, 0}, .second = {},
+constexpr Rule rule768{
+    .kind = Kind::Branch, .first = {pattern645, 131, 0}, .body = {pattern646, 11, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 83,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -65482,12 +65548,12 @@ constexpr Rule rule766{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern646[] = {
+constexpr Word pattern647[] = {
     {0x3956bc00U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule767{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern646, 2, 0}, .second = {},
+constexpr Rule rule769{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern647, 2, 0}, .second = {},
     .owner = "13MinecraftGame", .slot = 260, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -65498,7 +65564,7 @@ constexpr Rule rule767{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern647[] = {
+constexpr Word pattern648[] = {
     {0xd10343ffU, 0xffffffffU},
     {0xa9097bfdU, 0xffffffffU},
     {0xa90a5ff8U, 0xffffffffU},
@@ -65726,8 +65792,8 @@ constexpr Word pattern647[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule768{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern647, 226, 0}, .second = {},
+constexpr Rule rule770{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern648, 226, 0}, .second = {},
     .owner = "13MinecraftGame", .slot = 338, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -65738,7 +65804,7 @@ constexpr Rule rule768{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern648[] = {
+constexpr Word pattern649[] = {
     {0xa9bc7bfdU, 0xffffffffU},
     {0xf9000bf7U, 0xffffffffU},
     {0xa90257f6U, 0xffffffffU},
@@ -65799,8 +65865,8 @@ constexpr Word pattern648[] = {
     {0xa8c47bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule769{
-    .kind = Kind::Direct, .first = {pattern648, 59, 0}, .body = {}, .second = {},
+constexpr Rule rule771{
+    .kind = Kind::Direct, .first = {pattern649, 59, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -65811,7 +65877,7 @@ constexpr Rule rule769{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern649[] = {
+constexpr Word pattern650[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa9035ff8U, 0xffffffffU},
@@ -65920,20 +65986,8 @@ constexpr Word pattern649[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule770{
-    .kind = Kind::Direct, .first = {pattern649, 107, 0}, .body = {}, .second = {},
-    .owner = "", .slot = 0, .branchWord = 0,
-    .secondBranchWord = 0,
-    .dependency = nullptr, .offset = 0,
-    .adrp = {0, 0},
-    .consumer = {0, 0},
-    .targetSize = 4, .alignment = 4,
-    .writable = false,
-    .alternatives = nullptr, .alternativeCount = 0,
-    .targetBytes = nullptr, .targetBytesCount = 0
-};
 constexpr Rule rule772{
-    .kind = Kind::Direct, .first = {pattern641, 657, 0}, .body = {}, .second = {},
+    .kind = Kind::Direct, .first = {pattern650, 107, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -65944,7 +65998,19 @@ constexpr Rule rule772{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern650[] = {
+constexpr Rule rule774{
+    .kind = Kind::Direct, .first = {pattern642, 657, 0}, .body = {}, .second = {},
+    .owner = "", .slot = 0, .branchWord = 0,
+    .secondBranchWord = 0,
+    .dependency = nullptr, .offset = 0,
+    .adrp = {0, 0},
+    .consumer = {0, 0},
+    .targetSize = 4, .alignment = 4,
+    .writable = false,
+    .alternatives = nullptr, .alternativeCount = 0,
+    .targetBytes = nullptr, .targetBytesCount = 0
+};
+constexpr Word pattern651[] = {
     {0x3cc08000U, 0xffffffffU},
     {0x3c808020U, 0xffffffffU},
     {0xf9400c08U, 0xffffffffU},
@@ -65952,7 +66018,7 @@ constexpr Word pattern650[] = {
     {0xa9017c1fU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Word pattern651[] = {
+constexpr Word pattern652[] = {
     {0xa9bb7bfdU, 0xffffffffU},
     {0xf9000bfcU, 0xffffffffU},
     {0xa9025ff8U, 0xffffffffU},
@@ -66557,11 +66623,11 @@ constexpr Word pattern651[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule771{
-    .kind = Kind::OwnedCallableEntry, .first = {pattern621, 0, 0}, .body = {pattern650, 6, 0}, .second = {pattern651, 603, 0},
+constexpr Rule rule773{
+    .kind = Kind::OwnedCallableEntry, .first = {pattern622, 0, 0}, .body = {pattern651, 6, 0}, .second = {pattern652, 603, 0},
     .owner = "", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule772, .offset = 0,
+    .dependency = &rule774, .offset = 0,
     .adrp = {49, 0},
     .consumer = {50, 0},
     .targetSize = 24, .alignment = 4,
@@ -66569,8 +66635,8 @@ constexpr Rule rule771{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule774{
-    .kind = Kind::Direct, .first = {pattern641, 657, 0}, .body = {}, .second = {},
+constexpr Rule rule776{
+    .kind = Kind::Direct, .first = {pattern642, 657, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -66581,7 +66647,7 @@ constexpr Rule rule774{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern652[] = {
+constexpr Word pattern653[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xa9016ffcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -68103,11 +68169,11 @@ constexpr Word pattern652[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule773{
-    .kind = Kind::OwnedCallableEntry, .first = {pattern621, 0, 0}, .body = {pattern650, 6, 0}, .second = {pattern652, 1520, 0},
+constexpr Rule rule775{
+    .kind = Kind::OwnedCallableEntry, .first = {pattern622, 0, 0}, .body = {pattern651, 6, 0}, .second = {pattern653, 1520, 0},
     .owner = "", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule774, .offset = 0,
+    .dependency = &rule776, .offset = 0,
     .adrp = {82, 0},
     .consumer = {83, 0},
     .targetSize = 24, .alignment = 4,
@@ -68115,7 +68181,7 @@ constexpr Rule rule773{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern653[] = {
+constexpr Word pattern654[] = {
     {0xd10403ffU, 0xffffffffU},
     {0xa90a7bfdU, 0xffffffffU},
     {0xa90b6ffcU, 0xffffffffU},
@@ -68609,8 +68675,8 @@ constexpr Word pattern653[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule775{
-    .kind = Kind::Direct, .first = {pattern653, 492, 0}, .body = {}, .second = {},
+constexpr Rule rule777{
+    .kind = Kind::Direct, .first = {pattern654, 492, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -68621,7 +68687,7 @@ constexpr Rule rule775{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern654[] = {
+constexpr Word pattern655[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -68664,8 +68730,8 @@ constexpr Word pattern654[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule776{
-    .kind = Kind::Direct, .first = {pattern654, 41, 0}, .body = {}, .second = {},
+constexpr Rule rule778{
+    .kind = Kind::Direct, .first = {pattern655, 41, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -68676,7 +68742,7 @@ constexpr Rule rule776{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern655[] = {
+constexpr Word pattern656[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -68768,8 +68834,8 @@ constexpr Word pattern655[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule777{
-    .kind = Kind::Direct, .first = {pattern655, 90, 0}, .body = {}, .second = {},
+constexpr Rule rule779{
+    .kind = Kind::Direct, .first = {pattern656, 90, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -68780,7 +68846,7 @@ constexpr Rule rule777{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule778{
+constexpr Rule rule780{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "N3mce12TextureGroupE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -68792,7 +68858,7 @@ constexpr Rule rule778{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern656[] = {
+constexpr Word pattern657[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf7U, 0xffffffffU},
@@ -69021,8 +69087,8 @@ constexpr Word pattern656[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule780{
-    .kind = Kind::Direct, .first = {pattern656, 227, 0}, .body = {}, .second = {},
+constexpr Rule rule782{
+    .kind = Kind::Direct, .first = {pattern657, 227, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -69033,7 +69099,7 @@ constexpr Rule rule780{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern657[] = {
+constexpr Word pattern658[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xf9001bf7U, 0xffffffffU},
@@ -69262,9 +69328,9 @@ constexpr Word pattern657[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr const Rule* alternatives779[] = {&rule780};
-constexpr Rule rule779{
-    .kind = Kind::Direct, .first = {pattern657, 227, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives781[] = {&rule782};
+constexpr Rule rule781{
+    .kind = Kind::Direct, .first = {pattern658, 227, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -69272,10 +69338,10 @@ constexpr Rule rule779{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives779, .alternativeCount = 1,
+    .alternatives = alternatives781, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern658[] = {
+constexpr Word pattern659[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -69296,8 +69362,8 @@ constexpr Word pattern658[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule781{
-    .kind = Kind::Direct, .first = {pattern658, 19, 0}, .body = {}, .second = {},
+constexpr Rule rule783{
+    .kind = Kind::Direct, .first = {pattern659, 19, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -69308,7 +69374,7 @@ constexpr Rule rule781{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern659[] = {
+constexpr Word pattern660[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -69329,8 +69395,8 @@ constexpr Word pattern659[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule782{
-    .kind = Kind::Direct, .first = {pattern659, 19, 0}, .body = {}, .second = {},
+constexpr Rule rule784{
+    .kind = Kind::Direct, .first = {pattern660, 19, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -69341,7 +69407,7 @@ constexpr Rule rule782{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern660[] = {
+constexpr Word pattern661[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -69406,8 +69472,8 @@ constexpr Word pattern660[] = {
     {0xd61f0020U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule784{
-    .kind = Kind::Direct, .first = {pattern660, 63, 0}, .body = {}, .second = {},
+constexpr Rule rule786{
+    .kind = Kind::Direct, .first = {pattern661, 63, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -69418,7 +69484,7 @@ constexpr Rule rule784{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern661[] = {
+constexpr Word pattern662[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -69437,9 +69503,9 @@ constexpr Word pattern661[] = {
     {0xd61f0020U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr const Rule* alternatives783[] = {&rule784};
-constexpr Rule rule783{
-    .kind = Kind::Direct, .first = {pattern661, 17, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives785[] = {&rule786};
+constexpr Rule rule785{
+    .kind = Kind::Direct, .first = {pattern662, 17, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -69447,10 +69513,10 @@ constexpr Rule rule783{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives783, .alternativeCount = 1,
+    .alternatives = alternatives785, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern662[] = {
+constexpr Word pattern663[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xa9016ffcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -70167,8 +70233,8 @@ constexpr Word pattern662[] = {
     {0x54fffaa0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule786{
-    .kind = Kind::Direct, .first = {pattern662, 715, 0}, .body = {}, .second = {},
+constexpr Rule rule788{
+    .kind = Kind::Direct, .first = {pattern663, 715, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -70179,7 +70245,7 @@ constexpr Rule rule786{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern663[] = {
+constexpr Word pattern664[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xa9016ffcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -70898,9 +70964,9 @@ constexpr Word pattern663[] = {
     {0x54fffaa0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr const Rule* alternatives785[] = {&rule786};
-constexpr Rule rule785{
-    .kind = Kind::Direct, .first = {pattern663, 717, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives787[] = {&rule788};
+constexpr Rule rule787{
+    .kind = Kind::Direct, .first = {pattern664, 717, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -70908,10 +70974,10 @@ constexpr Rule rule785{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives785, .alternativeCount = 1,
+    .alternatives = alternatives787, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern664[] = {
+constexpr Word pattern665[] = {
     {0xd10303ffU, 0xffffffffU},
     {0xa9067bfdU, 0xffffffffU},
     {0xa9076ffcU, 0xffffffffU},
@@ -71188,8 +71254,8 @@ constexpr Word pattern664[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule787{
-    .kind = Kind::Direct, .first = {pattern664, 275, 0}, .body = {}, .second = {},
+constexpr Rule rule789{
+    .kind = Kind::Direct, .first = {pattern665, 275, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -71200,7 +71266,7 @@ constexpr Rule rule787{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern665[] = {
+constexpr Word pattern666[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xa9016ffcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -71746,8 +71812,8 @@ constexpr Word pattern665[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule788{
-    .kind = Kind::Direct, .first = {pattern665, 544, 0}, .body = {}, .second = {},
+constexpr Rule rule790{
+    .kind = Kind::Direct, .first = {pattern666, 544, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -71758,7 +71824,7 @@ constexpr Rule rule788{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern666[] = {
+constexpr Word pattern667[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -71813,8 +71879,8 @@ constexpr Word pattern666[] = {
     {0x3707fe08U, 0xffffffffU},
     {0x17fffff1U, 0xffffffffU},
 };
-constexpr Rule rule789{
-    .kind = Kind::Direct, .first = {pattern666, 53, 0}, .body = {}, .second = {},
+constexpr Rule rule791{
+    .kind = Kind::Direct, .first = {pattern667, 53, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -71825,7 +71891,7 @@ constexpr Rule rule789{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern667[] = {
+constexpr Word pattern668[] = {
     {0xd10143ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa90357f6U, 0xffffffffU},
@@ -71892,8 +71958,8 @@ constexpr Word pattern667[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule790{
-    .kind = Kind::Direct, .first = {pattern667, 65, 0}, .body = {}, .second = {},
+constexpr Rule rule792{
+    .kind = Kind::Direct, .first = {pattern668, 65, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -71904,7 +71970,7 @@ constexpr Rule rule790{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern668[] = {
+constexpr Word pattern669[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9047bfdU, 0xffffffffU},
     {0xa90557f6U, 0xffffffffU},
@@ -71965,8 +72031,8 @@ constexpr Word pattern668[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule791{
-    .kind = Kind::Direct, .first = {pattern668, 59, 0}, .body = {}, .second = {},
+constexpr Rule rule793{
+    .kind = Kind::Direct, .first = {pattern669, 59, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -71977,7 +72043,7 @@ constexpr Rule rule791{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern669[] = {
+constexpr Word pattern670[] = {
     {0xd10643ffU, 0xffffffffU},
     {0xa9157bfdU, 0xffffffffU},
     {0xf900b3fcU, 0xffffffffU},
@@ -72118,8 +72184,8 @@ constexpr Word pattern669[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule792{
-    .kind = Kind::Direct, .first = {pattern669, 139, 0}, .body = {}, .second = {},
+constexpr Rule rule794{
+    .kind = Kind::Direct, .first = {pattern670, 139, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -72130,7 +72196,7 @@ constexpr Rule rule792{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule793{
+constexpr Rule rule795{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "14SkinRepository", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -72142,7 +72208,7 @@ constexpr Rule rule793{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern670[] = {
+constexpr Word pattern671[] = {
     {0xd102c3ffU, 0xffffffffU},
     {0xa9057bfdU, 0xffffffffU},
     {0xa9066ffcU, 0xffffffffU},
@@ -72436,8 +72502,8 @@ constexpr Word pattern670[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule794{
-    .kind = Kind::Direct, .first = {pattern670, 292, 0}, .body = {}, .second = {},
+constexpr Rule rule796{
+    .kind = Kind::Direct, .first = {pattern671, 292, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -72448,7 +72514,7 @@ constexpr Rule rule794{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern671[] = {
+constexpr Word pattern672[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xa90157f6U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -72502,8 +72568,8 @@ constexpr Word pattern671[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule795{
-    .kind = Kind::Direct, .first = {pattern671, 52, 0}, .body = {}, .second = {},
+constexpr Rule rule797{
+    .kind = Kind::Direct, .first = {pattern672, 52, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -72514,7 +72580,7 @@ constexpr Rule rule795{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern672[] = {
+constexpr Word pattern673[] = {
     {0xd103c3ffU, 0xffffffffU},
     {0xa90c7bfdU, 0xffffffffU},
     {0xf9006bf5U, 0xffffffffU},
@@ -72560,8 +72626,8 @@ constexpr Word pattern672[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule796{
-    .kind = Kind::Direct, .first = {pattern672, 44, 0}, .body = {}, .second = {},
+constexpr Rule rule798{
+    .kind = Kind::Direct, .first = {pattern673, 44, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -72572,7 +72638,7 @@ constexpr Rule rule796{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern673[] = {
+constexpr Word pattern674[] = {
     {0xd10103ffU, 0xffffffffU},
     {0xa9027bfdU, 0xffffffffU},
     {0xa9034ff4U, 0xffffffffU},
@@ -72633,8 +72699,8 @@ constexpr Word pattern673[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule797{
-    .kind = Kind::Direct, .first = {pattern673, 59, 0}, .body = {}, .second = {},
+constexpr Rule rule799{
+    .kind = Kind::Direct, .first = {pattern674, 59, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -72645,7 +72711,7 @@ constexpr Rule rule797{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule798{
+constexpr Rule rule800{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZZN13MinecraftGame25_finishReloadingResourcesER19ResourcePackManagerbENK4$_11clEvEUlR15IClientInstanceE_NS_9allocatorIS8_EEFvS7_EEE", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -72657,7 +72723,7 @@ constexpr Rule rule798{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern674[] = {
+constexpr Word pattern675[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -72703,8 +72769,8 @@ constexpr Word pattern674[] = {
     {0x94000000U, 0xfc000000U},
     {0x17fffff6U, 0xffffffffU},
 };
-constexpr Rule rule799{
-    .kind = Kind::Direct, .first = {pattern674, 44, 0}, .body = {}, .second = {},
+constexpr Rule rule801{
+    .kind = Kind::Direct, .first = {pattern675, 44, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -72715,7 +72781,7 @@ constexpr Rule rule799{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern675[] = {
+constexpr Word pattern676[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -72769,8 +72835,8 @@ constexpr Word pattern675[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule800{
-    .kind = Kind::Direct, .first = {pattern675, 52, 0}, .body = {}, .second = {},
+constexpr Rule rule802{
+    .kind = Kind::Direct, .first = {pattern676, 52, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -72781,7 +72847,7 @@ constexpr Rule rule800{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern676[] = {
+constexpr Word pattern677[] = {
     {0xd10503ffU, 0xffffffffU},
     {0xa90e7bfdU, 0xffffffffU},
     {0xa90f6ffcU, 0xffffffffU},
@@ -73240,8 +73306,8 @@ constexpr Word pattern676[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr Rule rule802{
-    .kind = Kind::Direct, .first = {pattern676, 457, 0}, .body = {}, .second = {},
+constexpr Rule rule804{
+    .kind = Kind::Direct, .first = {pattern677, 457, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -73252,7 +73318,7 @@ constexpr Rule rule802{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern677[] = {
+constexpr Word pattern678[] = {
     {0xd10503ffU, 0xffffffffU},
     {0xa90e7bfdU, 0xffffffffU},
     {0xa90f6ffcU, 0xffffffffU},
@@ -73711,9 +73777,9 @@ constexpr Word pattern677[] = {
     {0x94000000U, 0xfc000000U},
     {0x94000000U, 0xfc000000U},
 };
-constexpr const Rule* alternatives801[] = {&rule802};
-constexpr Rule rule801{
-    .kind = Kind::Direct, .first = {pattern677, 457, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives803[] = {&rule804};
+constexpr Rule rule803{
+    .kind = Kind::Direct, .first = {pattern678, 457, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -73721,10 +73787,10 @@ constexpr Rule rule801{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives801, .alternativeCount = 1,
+    .alternatives = alternatives803, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule803{
+constexpr Rule rule805{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "12ItemRenderer", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -73736,7 +73802,7 @@ constexpr Rule rule803{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern678[] = {
+constexpr Word pattern679[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -73777,8 +73843,8 @@ constexpr Word pattern678[] = {
     {0x95bbea90U, 0xfc000000U},
     {0x17fffff5U, 0xffffffffU},
 };
-constexpr Rule rule805{
-    .kind = Kind::Direct, .first = {pattern678, 39, 0}, .body = {}, .second = {},
+constexpr Rule rule807{
+    .kind = Kind::Direct, .first = {pattern679, 39, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -73789,7 +73855,7 @@ constexpr Rule rule805{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern679[] = {
+constexpr Word pattern680[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xf9000bf5U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -73830,9 +73896,9 @@ constexpr Word pattern679[] = {
     {0x95bbebfdU, 0xfc000000U},
     {0x17fffff5U, 0xffffffffU},
 };
-constexpr const Rule* alternatives804[] = {&rule805};
-constexpr Rule rule804{
-    .kind = Kind::Direct, .first = {pattern679, 39, 0}, .body = {}, .second = {},
+constexpr const Rule* alternatives806[] = {&rule807};
+constexpr Rule rule806{
+    .kind = Kind::Direct, .first = {pattern680, 39, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -73840,10 +73906,10 @@ constexpr Rule rule804{
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
     .writable = false,
-    .alternatives = alternatives804, .alternativeCount = 1,
+    .alternatives = alternatives806, .alternativeCount = 1,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern680[] = {
+constexpr Word pattern681[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xf90023f7U, 0xffffffffU},
@@ -73922,8 +73988,8 @@ constexpr Word pattern680[] = {
     {0x95bbec1dU, 0xfc000000U},
     {0x95bbec22U, 0xfc000000U},
 };
-constexpr Rule rule806{
-    .kind = Kind::Direct, .first = {pattern680, 77, 0}, .body = {}, .second = {},
+constexpr Rule rule808{
+    .kind = Kind::Direct, .first = {pattern681, 77, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -73934,7 +74000,7 @@ constexpr Rule rule806{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern681[] = {
+constexpr Word pattern682[] = {
     {0xd63f0100U, 0xffffffffU},
     {0xaa1403e0U, 0xffffffffU},
     {0x95e821daU, 0xfc000000U},
@@ -73955,7 +74021,7 @@ constexpr Word pattern681[] = {
     {0xf940c268U, 0xffffffffU},
     {0xb40013c8U, 0xffffffffU},
 };
-constexpr Word pattern682[] = {
+constexpr Word pattern683[] = {
     {0xaa0103f3U, 0xffffffffU},
     {0xaa0003f4U, 0xffffffffU},
     {0xf94016c8U, 0xffffffffU},
@@ -73975,8 +74041,8 @@ constexpr Word pattern682[] = {
     {0xf005c208U, 0x9f00001fU},
     {0xf9446d00U, 0xffc003ffU},
 };
-constexpr Rule rule807{
-    .kind = Kind::Data, .first = {pattern681, 19, 0}, .body = {}, .second = {pattern682, 18, 0},
+constexpr Rule rule809{
+    .kind = Kind::Data, .first = {pattern682, 19, 0}, .body = {}, .second = {pattern683, 18, 0},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -73987,7 +74053,7 @@ constexpr Rule rule807{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern683[] = {
+constexpr Word pattern684[] = {
     {0xd103c3ffU, 0xffffffffU},
     {0xa90c7bfdU, 0xffffffffU},
     {0xa90d57f6U, 0xffffffffU},
@@ -74316,8 +74382,8 @@ constexpr Word pattern683[] = {
     {0x95e820e1U, 0xfc000000U},
     {0x95e820e6U, 0xfc000000U},
 };
-constexpr Rule rule808{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern683, 327, 0}, .second = {},
+constexpr Rule rule810{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern684, 327, 0}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN13MinecraftGame37_onResumeQueueFullCreateTexturesAtlasEvE3$_1NS_9allocatorIS3_EEFvvEEE", .slot = 6, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -74328,7 +74394,7 @@ constexpr Rule rule808{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern684[] = {
+constexpr Word pattern685[] = {
     {0xd10243ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa9046ffcU, 0xffffffffU},
@@ -74573,8 +74639,8 @@ constexpr Word pattern684[] = {
     {0x95b31576U, 0xfc000000U},
     {0x95b3157bU, 0xfc000000U},
 };
-constexpr Rule rule809{
-    .kind = Kind::Direct, .first = {pattern684, 243, 0}, .body = {}, .second = {},
+constexpr Rule rule811{
+    .kind = Kind::Direct, .first = {pattern685, 243, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -74585,7 +74651,7 @@ constexpr Rule rule809{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern685[] = {
+constexpr Word pattern686[] = {
     {0xd10783ffU, 0xffffffffU},
     {0xa91a7bfdU, 0xffffffffU},
     {0xa91b5ffcU, 0xffffffffU},
@@ -75337,8 +75403,8 @@ constexpr Word pattern685[] = {
     {0x95ebc731U, 0xfc000000U},
     {0x95ebc736U, 0xfc000000U},
 };
-constexpr Rule rule810{
-    .kind = Kind::Direct, .first = {pattern685, 750, 0}, .body = {}, .second = {},
+constexpr Rule rule812{
+    .kind = Kind::Direct, .first = {pattern686, 750, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -75349,7 +75415,7 @@ constexpr Rule rule810{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern686[] = {
+constexpr Word pattern687[] = {
     {0xa9bb7bfdU, 0xffffffffU},
     {0xf9000bfcU, 0xffffffffU},
     {0xa9025ff8U, 0xffffffffU},
@@ -76199,8 +76265,8 @@ constexpr Word pattern686[] = {
     {0x95ebb9ceU, 0xfc000000U},
     {0x95ebb9d3U, 0xfc000000U},
 };
-constexpr Rule rule811{
-    .kind = Kind::Direct, .first = {pattern686, 848, 0}, .body = {}, .second = {},
+constexpr Rule rule813{
+    .kind = Kind::Direct, .first = {pattern687, 848, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -76211,7 +76277,7 @@ constexpr Rule rule811{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule812{
+constexpr Rule rule814{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "13LevelRenderer", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -76223,12 +76289,12 @@ constexpr Rule rule812{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern687[] = {
+constexpr Word pattern688[] = {
     {0xf940d000U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule813{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern687, 2, 0}, .second = {},
+constexpr Rule rule815{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern688, 2, 0}, .second = {},
     .owner = "14ClientInstance", .slot = 198, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -76239,7 +76305,7 @@ constexpr Rule rule813{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern688[] = {
+constexpr Word pattern689[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa90457f6U, 0xffffffffU},
@@ -76351,8 +76417,8 @@ constexpr Word pattern688[] = {
     {0x95e6ae3eU, 0xfc000000U},
     {0x95e6ae43U, 0xfc000000U},
 };
-constexpr Rule rule814{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern688, 110, 0}, .second = {},
+constexpr Rule rule816{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern689, 110, 0}, .second = {},
     .owner = "14ClientInstance", .slot = 223, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -76363,7 +76429,7 @@ constexpr Rule rule814{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern689[] = {
+constexpr Word pattern690[] = {
     {0xd10203ffU, 0xffffffffU},
     {0xa9057bfdU, 0xffffffffU},
     {0xf90033f5U, 0xffffffffU},
@@ -76480,8 +76546,8 @@ constexpr Word pattern689[] = {
     {0x17fffff3U, 0xffffffffU},
     {0x958d0ab7U, 0xfc000000U},
 };
-constexpr Rule rule815{
-    .kind = Kind::Branch, .first = {pattern688, 110, 0}, .body = {pattern689, 115, 0}, .second = {},
+constexpr Rule rule817{
+    .kind = Kind::Branch, .first = {pattern689, 110, 0}, .body = {pattern690, 115, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 21,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -76492,7 +76558,7 @@ constexpr Rule rule815{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern690[] = {
+constexpr Word pattern691[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -76513,8 +76579,8 @@ constexpr Word pattern690[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd61f0020U, 0xffffffffU},
 };
-constexpr Rule rule816{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern690, 19, 0}, .second = {},
+constexpr Rule rule818{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern691, 19, 0}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZZN13MinecraftGame30_initPerMachineOptionObserversEvENK4$_17clERK6OptionEUlR15IClientInstanceE_NS_9allocatorIS9_EEFvS8_EEE", .slot = 6, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -76525,7 +76591,7 @@ constexpr Rule rule816{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern691[] = {
+constexpr Word pattern692[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -76539,8 +76605,8 @@ constexpr Word pattern691[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule817{
-    .kind = Kind::Branch, .first = {pattern690, 19, 0}, .body = {pattern691, 12, 0}, .second = {},
+constexpr Rule rule819{
+    .kind = Kind::Branch, .first = {pattern691, 19, 0}, .body = {pattern692, 12, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 12,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -76551,7 +76617,7 @@ constexpr Rule rule817{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern692[] = {
+constexpr Word pattern693[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa9045ff8U, 0xffffffffU},
@@ -76645,8 +76711,8 @@ constexpr Word pattern692[] = {
     {0x958a3223U, 0xfc000000U},
     {0x958a3228U, 0xfc000000U},
 };
-constexpr Rule rule818{
-    .kind = Kind::Direct, .first = {pattern692, 92, 0}, .body = {}, .second = {},
+constexpr Rule rule820{
+    .kind = Kind::Direct, .first = {pattern693, 92, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -76657,7 +76723,7 @@ constexpr Rule rule818{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule819{
+constexpr Rule rule821{
     .kind = Kind::Vtable, .first = {}, .body = {}, .second = {},
     .owner = "19LevelRendererPlayer", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
@@ -76669,7 +76735,7 @@ constexpr Rule rule819{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern693[] = {
+constexpr Word pattern694[] = {
     {0xa9bf7bfdU, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
     {0xf940d000U, 0xffffffffU},
@@ -76677,8 +76743,8 @@ constexpr Word pattern693[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0x145a45d4U, 0xfc000000U},
 };
-constexpr Rule rule820{
-    .kind = Kind::Branch, .first = {pattern693, 6, 0}, .body = {pattern239, 2, 0}, .second = {},
+constexpr Rule rule822{
+    .kind = Kind::Branch, .first = {pattern694, 6, 0}, .body = {pattern240, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 3,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -76689,7 +76755,7 @@ constexpr Rule rule820{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern694[] = {
+constexpr Word pattern695[] = {
     {0xd10183ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa90457f6U, 0xffffffffU},
@@ -76749,7 +76815,7 @@ constexpr Word pattern694[] = {
     {0xd65f03c0U, 0xffffffffU},
     {0x958c3ffeU, 0xfc000000U},
 };
-constexpr Word pattern695[] = {
+constexpr Word pattern696[] = {
     {0xd101c3ffU, 0xffffffffU},
     {0xa9037bfdU, 0xffffffffU},
     {0xa9045ff8U, 0xffffffffU},
@@ -76925,8 +76991,8 @@ constexpr Word pattern695[] = {
     {0x958c3f4bU, 0xfc000000U},
     {0x958c3f50U, 0xfc000000U},
 };
-constexpr Rule rule821{
-    .kind = Kind::Branch, .first = {pattern694, 58, 0}, .body = {pattern695, 174, 0}, .second = {},
+constexpr Rule rule823{
+    .kind = Kind::Branch, .first = {pattern695, 58, 0}, .body = {pattern696, 174, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 9,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -76937,7 +77003,7 @@ constexpr Rule rule821{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern696[] = {
+constexpr Word pattern697[] = {
     {0xd10583ffU, 0xffffffffU},
     {0xa9107bfdU, 0xffffffffU},
     {0xa9116ffcU, 0xffffffffU},
@@ -77251,8 +77317,8 @@ constexpr Word pattern696[] = {
     {0x958c6e4aU, 0xfc000000U},
     {0x958c6e4fU, 0xfc000000U},
 };
-constexpr Rule rule822{
-    .kind = Kind::Branch, .first = {pattern695, 174, 0}, .body = {pattern696, 312, 0}, .second = {},
+constexpr Rule rule824{
+    .kind = Kind::Branch, .first = {pattern696, 174, 0}, .body = {pattern697, 312, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 41,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -77263,7 +77329,7 @@ constexpr Rule rule822{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern697[] = {
+constexpr Word pattern698[] = {
     {0xa9bd7bfdU, 0xffffffffU},
     {0xa90157f6U, 0xffffffffU},
     {0xa9024ff4U, 0xffffffffU},
@@ -77330,8 +77396,8 @@ constexpr Word pattern697[] = {
     {0xa8c37bfdU, 0xffffffffU},
     {0x17d8f43dU, 0xfc000000U},
 };
-constexpr Rule rule823{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern697, 65, 0}, .second = {},
+constexpr Rule rule825{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern698, 65, 0}, .second = {},
     .owner = "11LocalPlayer", .slot = 123, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -77342,7 +77408,7 @@ constexpr Rule rule823{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern698[] = {
+constexpr Word pattern699[] = {
     {0xf9400268U, 0xffffffffU},
     {0xaa1303e0U, 0xffffffffU},
     {0xf9464d08U, 0xffffffffU},
@@ -77405,7 +77471,7 @@ constexpr Word pattern698[] = {
     {0x95e82b33U, 0xfc000000U},
     {0x95e82b38U, 0xfc000000U},
 };
-constexpr Word pattern699[] = {
+constexpr Word pattern700[] = {
     {0xd10703ffU, 0xffffffffU},
     {0xa9167bfdU, 0xffffffffU},
     {0xa9176ffcU, 0xffffffffU},
@@ -77503,8 +77569,8 @@ constexpr Word pattern699[] = {
     {0xb81a03a8U, 0xffffffffU},
     {0xf9400008U, 0xffffffffU},
 };
-constexpr Rule rule824{
-    .kind = Kind::Branch, .first = {pattern698, 61, 0}, .body = {pattern699, 96, 0}, .second = {},
+constexpr Rule rule826{
+    .kind = Kind::Branch, .first = {pattern699, 61, 0}, .body = {pattern700, 96, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 32,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -77515,7 +77581,7 @@ constexpr Rule rule824{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern700[] = {
+constexpr Word pattern701[] = {
     {0x91002101U, 0xffffffffU},
     {0x52800020U, 0xffffffffU},
     {0x95e53823U, 0xfc000000U},
@@ -77582,7 +77648,7 @@ constexpr Word pattern700[] = {
     {0x95e537d2U, 0xfc000000U},
     {0xb50000e0U, 0xffffffffU},
 };
-constexpr Word pattern701[] = {
+constexpr Word pattern702[] = {
     {0xa9ba7bfdU, 0xffffffffU},
     {0xa9016ffcU, 0xffffffffU},
     {0xa90267faU, 0xffffffffU},
@@ -77680,8 +77746,8 @@ constexpr Word pattern701[] = {
     {0x9446be97U, 0xfc000000U},
     {0x911003e0U, 0xffffffffU},
 };
-constexpr Rule rule825{
-    .kind = Kind::Branch, .first = {pattern700, 65, 0}, .body = {pattern701, 96, 0}, .second = {},
+constexpr Rule rule827{
+    .kind = Kind::Branch, .first = {pattern701, 65, 0}, .body = {pattern702, 96, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 32,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -77692,7 +77758,7 @@ constexpr Rule rule825{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern702[] = {
+constexpr Word pattern703[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -77717,8 +77783,8 @@ constexpr Word pattern702[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule826{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern702, 23, 0}, .second = {},
+constexpr Rule rule828{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern703, 23, 0}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN13MinecraftGame25_finishReloadingResourcesER19ResourcePackManagerbE4$_11NS_9allocatorIS5_EEFvvEEE", .slot = 2, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -77729,7 +77795,7 @@ constexpr Rule rule826{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern703[] = {
+constexpr Word pattern704[] = {
     {0x9005af68U, 0x9f00001fU},
     {0x912ee108U, 0xffc003ffU},
     {0xf9000028U, 0xffffffffU},
@@ -77748,8 +77814,8 @@ constexpr Word pattern703[] = {
     {0xa8c17bfdU, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule827{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern703, 17, 0}, .second = {},
+constexpr Rule rule829{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern704, 17, 0}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN13MinecraftGame25_finishReloadingResourcesER19ResourcePackManagerbE4$_11NS_9allocatorIS5_EEFvvEEE", .slot = 3, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -77760,7 +77826,7 @@ constexpr Rule rule827{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern704[] = {
+constexpr Word pattern705[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xf9000bf3U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -77782,8 +77848,8 @@ constexpr Word pattern704[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0x15e7ae41U, 0xfc000000U},
 };
-constexpr Rule rule828{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern704, 20, 0}, .second = {},
+constexpr Rule rule830{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern705, 20, 0}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN13MinecraftGame25_finishReloadingResourcesER19ResourcePackManagerbE4$_11NS_9allocatorIS5_EEFvvEEE", .slot = 4, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -77794,7 +77860,7 @@ constexpr Rule rule828{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern705[] = {
+constexpr Word pattern706[] = {
     {0xa9be7bfdU, 0xffffffffU},
     {0xa9014ff4U, 0xffffffffU},
     {0x910003fdU, 0xffffffffU},
@@ -77820,8 +77886,8 @@ constexpr Word pattern705[] = {
     {0xa8c27bfdU, 0xffffffffU},
     {0x15e7ae25U, 0xfc000000U},
 };
-constexpr Rule rule829{
-    .kind = Kind::VtableSlot, .first = {}, .body = {pattern705, 24, 0}, .second = {},
+constexpr Rule rule831{
+    .kind = Kind::VtableSlot, .first = {}, .body = {pattern706, 24, 0}, .second = {},
     .owner = "NSt6__ndk110__function6__funcIZN13MinecraftGame25_finishReloadingResourcesER19ResourcePackManagerbE4$_11NS_9allocatorIS5_EEFvvEEE", .slot = 5, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -77832,8 +77898,8 @@ constexpr Rule rule829{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Rule rule831{
-    .kind = Kind::Direct, .first = {pattern641, 657, 0}, .body = {}, .second = {},
+constexpr Rule rule833{
+    .kind = Kind::Direct, .first = {pattern642, 657, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -77844,7 +77910,7 @@ constexpr Rule rule831{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern706[] = {
+constexpr Word pattern707[] = {
     {0x52800500U, 0xffffffffU},
     {0x95eb08faU, 0xfc000000U},
     {0xf005b608U, 0x9f00001fU},
@@ -77862,11 +77928,11 @@ constexpr Word pattern706[] = {
     {0x52800804U, 0xffffffffU},
     {0x9104c3f3U, 0xffffffffU},
 };
-constexpr Rule rule830{
-    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern706, 16, 0}, .second = {},
+constexpr Rule rule832{
+    .kind = Kind::DerivedWindow, .first = {}, .body = {pattern707, 16, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
-    .dependency = &rule831, .offset = 1568,
+    .dependency = &rule833, .offset = 1568,
     .adrp = {0, 0},
     .consumer = {0, 0},
     .targetSize = 4, .alignment = 4,
@@ -77874,7 +77940,7 @@ constexpr Rule rule830{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern707[] = {
+constexpr Word pattern708[] = {
     {0xd10303ffU, 0xffffffffU},
     {0xa9067bfdU, 0xffffffffU},
     {0xa9076ffcU, 0xffffffffU},
@@ -78090,8 +78156,8 @@ constexpr Word pattern707[] = {
     {0x959f464dU, 0xfc000000U},
     {0x959f4652U, 0xfc000000U},
 };
-constexpr Rule rule832{
-    .kind = Kind::Direct, .first = {pattern707, 214, 0}, .body = {}, .second = {},
+constexpr Rule rule834{
+    .kind = Kind::Direct, .first = {pattern708, 214, 0}, .body = {}, .second = {},
     .owner = "", .slot = 0, .branchWord = 0,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -78102,7 +78168,7 @@ constexpr Rule rule832{
     .alternatives = nullptr, .alternativeCount = 0,
     .targetBytes = nullptr, .targetBytesCount = 0
 };
-constexpr Word pattern708[] = {
+constexpr Word pattern709[] = {
     {0xf9401708U, 0xffffffffU},
     {0xf81f83a8U, 0xffffffffU},
     {0x97f07057U, 0xfc000000U},
@@ -78120,12 +78186,12 @@ constexpr Word pattern708[] = {
     {0xf9404a96U, 0xffffffffU},
     {0xaa0003f5U, 0xffffffffU},
 };
-constexpr Word pattern709[] = {
+constexpr Word pattern710[] = {
     {0xf9420c00U, 0xffffffffU},
     {0xd65f03c0U, 0xffffffffU},
 };
-constexpr Rule rule833{
-    .kind = Kind::Branch, .first = {pattern708, 16, 0}, .body = {pattern709, 2, 0}, .second = {},
+constexpr Rule rule835{
+    .kind = Kind::Branch, .first = {pattern709, 16, 0}, .body = {pattern710, 2, 0}, .second = {},
     .owner = "", .slot = 0, .branchWord = 6,
     .secondBranchWord = 0,
     .dependency = nullptr, .offset = 0,
@@ -78215,613 +78281,615 @@ constexpr NamedRule catalog[] = {
     {"BuildingRpc_writer", &rule87},
     {"BuildingRpc_id", &rule88},
     {"BuildingRpc_mode", &rule89},
-    {"StartupLauncher_loginChange", &rule90},
-    {"StartupLauncher_machine", &rule91},
-    {"StartupLauncher_notifyDict", &rule92},
-    {"StartupLauncher_notifyString", &rule93},
-    {"StartupLauncher_notifyManager", &rule94},
-    {"StartupLauncher_notifyNoArg", &rule95},
-    {"StartupLauncher_patchStateList", &rule96},
-    {"StartupLauncher_patchStateListFail", &rule97},
-    {"StartupLauncher_patchStateCheck", &rule98},
-    {"StartupLauncher_patchStateUnzip", &rule99},
-    {"StartupLauncher_patchStateDownloadErr", &rule100},
-    {"StartupLauncher_patchStateFinish", &rule101},
-    {"StartupLauncher_cocosTick", &rule102},
-    {"StartupLauncher_cocosTextTable", &rule103},
-    {"StartupLauncher_cocosLabelTable", &rule104},
-    {"StartupLauncher_cocosTouchCallbackTable", &rule105},
-    {"StartupLauncher_cocosTouchCallbackInvoke", &rule106},
-    {"ClientInstance_getFreeCameraState", &rule107},
-    {"NavigationLook_current", &rule108},
-    {"NavigationLook_rotation", &rule109},
-    {"NavigationLook_head", &rule111},
-    {"NavigationLook_body", &rule112},
-    {"NavigationLook_levelTable", &rule113},
-    {"NavigationLook_minecraftTable", &rule114},
-    {"NavigationLook_levelHandle", &rule115},
-    {"NavigationLook_registryCopy", &rule116},
-    {"NavigationLook_registryGetter", &rule117},
-    {"NavigationLook_dispatcherCopy", &rule118},
-    {"NavigationLook_sharedDestroy", &rule119},
-    {"NavigationLook_applyDelta", &rule120},
-    {"NavigationLook_rotationTail", &rule121},
-    {"NavigationLook_bodyComponent", &rule122},
-    {"NavigationLook_queueDeltaWitness", &rule124},
-    {"MoveInput_hasAction", &rule125},
-    {"MoveInput_setAction", &rule127},
-    {"JumpInputSystem_update", &rule128},
-    {"MoveInput_mapActionsToInputFlags", &rule130},
-    {"NavigationMining_start", &rule132},
-    {"AutoFarmer_survivalStart", &rule133},
-    {"NavigationMining_advance", &rule134},
-    {"NavigationMining_stop", &rule135},
-    {"NavigationMining_markStarted", &rule136},
-    {"NavigationMining_markStopped", &rule138},
-    {"ScriptPlayerPlace_survivalStart", &rule140},
-    {"GameMode_attackDispatch", &rule142},
-    {"AutoBreed_survivalAttack", &rule143},
-    {"AutoBreed_interact", &rule145},
-    {"AutoBreed_survivalInteract", &rule147},
-    {"ClientInstance_canUseItem", &rule148},
-    {"ClientInstance_getSimulatedInput", &rule149},
-    {"ClientInstance_setSimulatedInput", &rule150},
-    {"ClientInstance_clearSimulatedInput", &rule151},
-    {"Level_getFishingLiquidHitResult", &rule152},
-    {"Level_getFishingLiquidHitResultLeafWitness", &rule153},
-    {"NavigationFood_release", &rule155},
-    {"DataDrivenRenderer_render", &rule157},
-    {"DataDrivenRenderer_renderBody", &rule158},
-    {"MobRenderer_render", &rule159},
-    {"ActorRenderData_getActor", &rule160},
-    {"RenderContext_getWorldMatrixStack", &rule162},
-    {"MatrixStack_top", &rule164},
-    {"ActorModelMesh_submit", &rule165},
-    {"ActorModelMesh_setPose", &rule166},
-    {"ActorModelPose_reset", &rule167},
-    {"ActorModelBone_updatePose", &rule168},
-    {"ActorModelBone_cubeQuads", &rule169},
-    {"ActorModelBone_indexedQuads", &rule170},
-    {"ActorModelCube_smoothQuads", &rule171},
-    {"ActorModelQuad_smoothVertices", &rule172},
-    {"ActorModelQuad_smoothVertex", &rule173},
-    {"ActorModelTessellator_cubeVertex", &rule174},
-    {"ActorModelTessellator_indexedVertex", &rule175},
-    {"ActorModelTextureParams_hasPrimary", &rule176},
-    {"MceRenderContext_bindTexture", &rule177},
-    {"MceTexture_bindTexture", &rule178},
-    {"MceTextureOGL_bind", &rule179},
-    {"MceTextureOGL_upload", &rule180},
-    {"ItemRenderer_renderItemModel", &rule181},
-    {"AutoTool_destroyProgressForStack", &rule182},
-    {"ItemStack_getEnchantmentLevel", &rule184},
-    {"NativeItemUse_setItem", &rule185},
-    {"NativeItemUse_setBlock", &rule186},
-    {"NativeItemUse_table", &rule187},
-    {"NativeItemUse_destructor", &rule188},
-    {"NativeItemUse_deletingDestructor", &rule189},
-    {"NativeItemUse_writer", &rule190},
-    {"NativeItemUse_type", &rule191},
-    {"NativeItemUse_packetId", &rule192},
-    {"NativeItemUse_packetWriter", &rule193},
-    {"NativeItemUse_packetMode", &rule194},
-    {"NativeItemUse_stackDescriptor", &rule195},
-    {"NativeItemUse_descriptorAssign", &rule197},
-    {"NativeItemUse_blockRuntime", &rule199},
-    {"NativeItemUse_descriptorWriter", &rule201},
-    {"InventoryTransaction_factory", &rule203},
-    {"InventoryTransactionPacket_constructor", &rule204},
-    {"InventoryTransactionPacket_completeDestructor", &rule205},
-    {"InventoryTransactionPacket_deletingDestructor", &rule206},
-    {"InventoryTransactionPacket_vtableAddressPoint", &rule207},
-    {"HudScreenController_tick", &rule208},
-    {"HudScreenController_constructor", &rule209},
-    {"HudScreenController_destructor", &rule210},
-    {"HudScreenController_selectSlot", &rule211},
-    {"ClientInstanceScreenModel_selectHotbarSlot", &rule212},
-    {"HudScreenController_vtableAddressPoint", &rule213},
-    {"ClientInstanceScreenModel_vtableAddressPoint", &rule214},
-    {"InventoryRequest_packetBaseWitness", &rule215},
-    {"InventoryRequest_ownedDataDeleteWitness", &rule217},
-    {"InventoryRequest_placeCtor", &rule220},
-    {"InventoryRequest_swapCtor", &rule221},
-    {"InventoryRequest_actionDtor", &rule222},
-    {"InventoryRequest_placeDelete", &rule223},
-    {"InventoryRequest_swapDelete", &rule224},
-    {"InventoryRequest_dataCtor", &rule225},
-    {"InventoryRequest_dataDtor", &rule226},
-    {"InventoryRequest_batchDtor", &rule227},
-    {"InventoryRequest_packetCtor", &rule229},
-    {"InventoryRequest_packetDtor", &rule230},
-    {"InventoryRequest_packetDelete", &rule231},
-    {"InventoryRequest_packetId", &rule232},
-    {"InventoryRequest_allocate", &rule233},
-    {"InventoryRequest_deallocate", &rule234},
-    {"InventoryRequest_send", &rule235},
-    {"InventoryRequest_idAdvance", &rule236},
-    {"InventoryRequest_idAssign", &rule237},
-    {"InventoryRequest_managerWitness", &rule238},
-    {"InventoryNetVariant_copyWitness", &rule239},
-    {"InventoryRequest_idAddressPoint", &rule240},
-    {"InventoryRequest_placeAddressPoint", &rule241},
-    {"InventoryRequest_swapAddressPoint", &rule242},
-    {"InventoryRequest_packetAddressPoint", &rule243},
-    {"InventoryRequest_counter", &rule244},
-    {"InventoryNetVariant_copyTable", &rule245},
-    {"InventoryNetVariant_destroyTable", &rule246},
-    {"InventoryRequest_containerNamesWitness", &rule247},
-    {"InventoryPresentation_openOwnerWitness", &rule248},
-    {"InventoryPresentation_openInventory", &rule249},
-    {"InventoryPresentation_openBranch", &rule250},
-    {"InventoryPresentation_openCall", &rule252},
-    {"InventoryInteract_defaultCtor", &rule254},
-    {"InventoryInteract_addressPoint", &rule255},
-    {"InventoryInteract_runtimeId", &rule256},
-    {"InventoryClose_defaultCtor", &rule257},
-    {"InventoryClose_addressPoint", &rule258},
-    {"NativeCamera_setup", &rule259},
-    {"NativeCamera_setupWorldCallsite", &rule260},
-    {"CameraSnapshot_worldArguments", &rule261},
-    {"CameraSnapshot_completeCopy", &rule263},
-    {"CameraSnapshot_levelEye", &rule265},
-    {"CameraSnapshot_stateGetter", &rule267},
-    {"NativeCamera_componentReadCallsite", &rule270},
-    {"NativeCamera_secondaryCallsite", &rule272},
-    {"NativeCamera_secondaryReadCallsite", &rule274},
-    {"NativeCamera_buildDerived", &rule276},
-    {"NativeCamera_overrideGlobalPointer", &rule277},
-    {"NativeCamera_perspectiveReadCallsite", &rule278},
-    {"NativeCamera_avoidanceReadCallsite", &rule280},
-    {"NativeCamera_boomCopyCallsite", &rule282},
-    {"ClientInstance_freeCameraHasRotation", &rule284},
-    {"Options_setFreeCameraPerspective", &rule285},
-    {"Actor_restoreFreeCameraRotation", &rule286},
-    {"NativeFreeCamera_clearMode", &rule288},
-    {"NativeFreeCamera_departWitness", &rule289},
-    {"NativeFreeCamera_undepartWitness", &rule290},
-    {"NativeFreeCamera_disablePositionOverride", &rule291},
-    {"NativeFreeCamera_enablePositionOverride", &rule293},
-    {"NativeFreeCamera_setPositionCurrent", &rule295},
-    {"NativeFreeCamera_setPositionOverride", &rule297},
-    {"NativeFreeCamera_setPositionPrevious", &rule299},
-    {"LoopbackPacketSender_sendToServer", &rule301},
-    {"BuildingPacket_AuthInputTable", &rule302},
-    {"BlockPalette_registerRuntimeStateWitness", &rule303},
-    {"ShulkerIcon_screenDraw", &rule304},
-    {"ShulkerIcon_drawItem", &rule305},
-    {"ShulkerIcon_constructItem", &rule306},
-    {"ShulkerIcon_loadItem", &rule307},
-    {"ShulkerIcon_destroyItem", &rule308},
-    {"ShulkerIcon_getList", &rule309},
-    {"ShulkerIcon_fillRect", &rule310},
-    {"NavigationFood_stackClone", &rule311},
-    {"SoundEngine_play3D", &rule313},
-    {"SoundEngine_play2D", &rule314},
-    {"DroppedItemRenderer_render", &rule315},
-    {"FirstPersonProgress_handCallerWitness", &rule316},
-    {"ItemInHandRenderer_render", &rule317},
-    {"ItemInHandRenderer_armRender", &rule318},
-    {"MatrixStack_beginScope", &rule319},
-    {"MatrixStack_scopeTop", &rule320},
-    {"MatrixStack_endScope", &rule321},
-    {"ItemStack_blockReference", &rule322},
-    {"ItemStack_isCharged", &rule324},
-    {"Actor_isOnGroundComponent", &rule326},
-    {"Actor_getCurrentRotation", &rule327},
-    {"Actor_getPreviousRotation", &rule328},
-    {"BlockLegacy_getRenderLayer", &rule329},
-    {"NeEvent_OnClientEvent", &rule330},
-    {"ShulkerUi_inventorySlotFactory", &rule331},
-    {"ShulkerUi_hotbarSlotFactory", &rule332},
-    {"ShulkerUi_inventoryFactoryAddressPoint", &rule333},
-    {"ShulkerUi_hotbarFactoryAddressPoint", &rule334},
-    {"BlockState_ExtinguishedDescriptor", &rule335},
-    {"BlockState_LitDescriptor", &rule336},
-    {"BlockState_CandlesDescriptor", &rule337},
-    {"BlockState_AnchorChargeDescriptor", &rule338},
-    {"BlockState_HoneyLevelDescriptor", &rule340},
-    {"BlockState_ComposterDescriptor", &rule341},
-    {"BlockState_HangingDescriptor", &rule343},
-    {"BlockState_DripstoneThicknessDescriptor", &rule344},
-    {"BlockState_LiquidDepthDescriptor", &rule345},
-    {"BlockState_EndPortalEyeDescriptor", &rule347},
-    {"BlockState_TrialSpawnerStateDescriptor", &rule348},
-    {"BlockState_VaultStateDescriptor", &rule350},
-    {"BlockState_PoweredDescriptor", &rule352},
-    {"BlockState_TorchFacingDescriptor", &rule353},
-    {"BlockState_TorchFacingDescriptorGot", &rule354},
-    {"BlockState_treeLayoutWitness", &rule355},
-    {"BlockState_extractBitsWitness", &rule357},
-    {"Torch_facingDirectionStateWitness", &rule359},
-    {"NativeTag_EndTagTable", &rule361},
-    {"NativeTag_ByteTagTable", &rule362},
-    {"NativeTag_ShortTagTable", &rule363},
-    {"NativeTag_IntTagTable", &rule364},
-    {"NativeTag_Int64TagTable", &rule365},
-    {"NativeTag_FloatTagTable", &rule366},
-    {"NativeTag_DoubleTagTable", &rule367},
-    {"NativeTag_ByteArrayTagTable", &rule368},
-    {"NativeTag_StringTagTable", &rule369},
-    {"NativeTag_ListTagTable", &rule370},
-    {"NativeTag_CompoundTagTable", &rule371},
-    {"NativeTag_IntArrayTagTable", &rule372},
-    {"BlockEntity_SignSave", &rule373},
-    {"BlockEntity_HangingSignSave", &rule374},
-    {"BlockEntity_MobSpawnerSave", &rule375},
-    {"BlockEntity_FurnaceSave", &rule376},
-    {"BlockEntity_BlastFurnaceSave", &rule377},
-    {"BlockEntity_SmokerSave", &rule378},
-    {"BlockEntity_BannerSave", &rule379},
-    {"BlockEntity_CampfireSave", &rule380},
-    {"BlockEntity_LecternSave", &rule381},
-    {"BlockEntity_JukeboxSave", &rule382},
-    {"BlockEntity_NoteSave", &rule383},
-    {"BlockEntity_ComparatorSave", &rule384},
-    {"BlockEntity_SkullSave", &rule385},
-    {"BlockEntity_FlowerPotSave", &rule386},
-    {"BlockEntity_ItemFrameSave", &rule387},
-    {"BlockEntity_GlowItemFrameSave", &rule388},
-    {"BlockEntity_DecoratedPotSave", &rule389},
-    {"BlockEntity_BedSave", &rule390},
-    {"BlockEntity_BellSave", &rule391},
-    {"BlockEntity_BeehiveSave", &rule392},
-    {"BlockEntity_ConduitSave", &rule393},
-    {"BlockEntity_CauldronSave", &rule394},
-    {"BlockEntity_LodestoneSave", &rule395},
-    {"BlockEntity_ChiseledBookshelfSave", &rule396},
-    {"BlockEntity_PistonSave", &rule397},
-    {"BlockEntity_MovingBlockSave", &rule398},
-    {"BlockEntity_CreakingHeartSave", &rule399},
-    {"BlockEntity_EndGatewaySave", &rule400},
-    {"BlockEntity_BrushableSave", &rule401},
-    {"BlockEntity_EnchantingTableSave", &rule402},
-    {"BlockEntity_CommandBlockSave", &rule403},
-    {"NativeTag_EndTagTableWriter", &rule404},
-    {"NativeTag_EndTagTableType", &rule405},
-    {"NativeTag_ByteTagTableWriter", &rule406},
-    {"NativeTag_ByteTagTableType", &rule407},
-    {"NativeTag_ShortTagTableWriter", &rule408},
-    {"NativeTag_ShortTagTableType", &rule409},
-    {"NativeTag_IntTagTableWriter", &rule410},
-    {"NativeTag_IntTagTableType", &rule411},
-    {"NativeTag_Int64TagTableWriter", &rule412},
-    {"NativeTag_Int64TagTableType", &rule413},
-    {"NativeTag_FloatTagTableWriter", &rule414},
-    {"NativeTag_FloatTagTableType", &rule415},
-    {"NativeTag_DoubleTagTableWriter", &rule416},
-    {"NativeTag_DoubleTagTableType", &rule417},
-    {"NativeTag_ByteArrayTagTableWriter", &rule418},
-    {"NativeTag_ByteArrayTagTableType", &rule419},
-    {"NativeTag_StringTagTableWriter", &rule420},
-    {"NativeTag_StringTagTableType", &rule421},
-    {"NativeTag_ListTagTableWriter", &rule422},
-    {"NativeTag_ListTagTableType", &rule423},
-    {"NativeTag_CompoundTagTableWriter", &rule424},
-    {"NativeTag_CompoundTagTableType", &rule425},
-    {"NativeTag_IntArrayTagTableWriter", &rule426},
-    {"NativeTag_IntArrayTagTableType", &rule427},
-    {"NativeTag_CompoundLayout", &rule428},
-    {"NativeTag_ListLayout", &rule430},
-    {"BlockEntity_SignBlockActorTable", &rule432},
-    {"BlockEntity_HangingSignBlockActorTable", &rule433},
-    {"BlockEntity_MobSpawnerBlockActorTable", &rule434},
-    {"BlockEntity_FurnaceBlockActorTable", &rule435},
-    {"BlockEntity_BlastFurnaceBlockActorTable", &rule436},
-    {"BlockEntity_SmokerBlockActorTable", &rule437},
-    {"BlockEntity_BannerBlockActorTable", &rule438},
-    {"BlockEntity_CampfireBlockActorTable", &rule439},
-    {"BlockEntity_LecternBlockActorTable", &rule440},
-    {"BlockEntity_JukeboxBlockActorTable", &rule441},
-    {"BlockEntity_NoteBlockActorTable", &rule442},
-    {"BlockEntity_ComparatorBlockActorTable", &rule443},
-    {"BlockEntity_SkullBlockActorTable", &rule444},
-    {"BlockEntity_FlowerPotBlockActorTable", &rule445},
-    {"BlockEntity_ItemFrameBlockActorTable", &rule446},
-    {"BlockEntity_GlowItemFrameBlockActorTable", &rule447},
-    {"BlockEntity_DecoratedPotBlockActorTable", &rule448},
-    {"BlockEntity_BedBlockActorTable", &rule449},
-    {"BlockEntity_BellBlockActorTable", &rule450},
-    {"BlockEntity_BeehiveBlockActorTable", &rule451},
-    {"BlockEntity_ConduitBlockActorTable", &rule452},
-    {"BlockEntity_CauldronBlockActorTable", &rule453},
-    {"BlockEntity_LodestoneBlockActorTable", &rule454},
-    {"BlockEntity_ChiseledBookshelfBlockActorTable", &rule455},
-    {"BlockEntity_PistonBlockActorTable", &rule456},
-    {"BlockEntity_CreakingHeartBlockActorTable", &rule457},
-    {"BlockEntity_EndGatewayBlockActorTable", &rule458},
-    {"BlockEntity_BrushableBlockActorTable", &rule459},
-    {"BlockEntity_EnchantingTableBlockActorTable", &rule460},
-    {"BlockEntity_CommandBlockActorTable", &rule461},
-    {"BlockEntity_ChestBlockActorTable", &rule462},
-    {"BlockEntity_MovingBlockActorTable", &rule463},
-    {"BlockEntity_tagCtor", &rule464},
-    {"BlockEntity_tagDestructor", &rule465},
-    {"BlockEntity_packetOwner", &rule466},
-    {"BlockEntity_saveContext", &rule467},
-    {"BlockSource_getBlockActor", &rule469},
-    {"BrewingStandBlockActor_vtable", &rule470},
-    {"BeaconBlockActor_vtable", &rule471},
-    {"BrewingStandBlockActor_cookTimeWitness", &rule472},
-    {"BeaconBlockActor_activityWitness", &rule474},
-    {"BlockActor_positionLayoutWitness", &rule476},
-    {"NativeCamera_apiRayQuery", &rule478},
-    {"Trajectory_blockClip", &rule479},
-    {"Trajectory_sourceTable", &rule481},
-    {"Trajectory_filterGot", &rule482},
-    {"Trajectory_deleteOwner", &rule483},
-    {"Trajectory_spawnPosition", &rule485},
-    {"Level_getFishingHitResult", &rule487},
-    {"Level_getFishingHitResultLeafWitness", &rule488},
-    {"AutoFishing_useItemDispatch", &rule490},
-    {"HitResult_getEntity", &rule491},
-    {"Actor_getNameTag", &rule492},
-    {"Actor_getDefinitionIdentifierComponent", &rule493},
-    {"ActorDefinitionIdentifierComponent_getCanonicalName", &rule494},
-    {"Actor_breedableLayoutWitness", &rule495},
-    {"BreedableComponent_decrementCooldown", &rule496},
-    {"Molang_isInLoveEvaluator", &rule497},
-    {"AutoBreed_tamedWitness", &rule498},
-    {"Actor_isBaby", &rule499},
-    {"AgeableComponent_getAge", &rule500},
-    {"BreedableComponent_getCooldown", &rule501},
-    {"LocalPlayer_getSelectedItem", &rule502},
-    {"Item_getId", &rule504},
-    {"ItemStack_CanHarvestForMining", &rule505},
-    {"ItemStack_GetDestroySpeedForBlock", &rule506},
-    {"LevelChunk_nonAirUpperBoundWitness", &rule508},
-    {"SubChunk_uniformAirWitness", &rule509},
-    {"BlockPalette_zeroBitUniformWitness", &rule510},
-    {"BlockPalette_zeroBitAddressPoint", &rule511},
-    {"MobEffectInstance", &rule512},
-    {"Actor_addEffect", &rule513},
-    {"NightVision_ctorFlagsWitness", &rule514},
-    {"NightVision_componentWitness", &rule515},
-    {"NightVision_canApplyWitness", &rule516},
-    {"Actor_getAllEffects", &rule517},
-    {"Actor_effectsComponentLookup", &rule518},
-    {"Actor_activeEffectsSaveWitness", &rule519},
-    {"MobEffectInstance_saveWitness", &rule521},
-    {"MobEffectInstance_showParticlesSaveWitness", &rule523},
-    {"ClientInstance_getFreeCameraOptions", &rule524},
-    {"Options_getFreeCameraPerspective", &rule525},
-    {"NavigationMoveInput_componentWitness", &rule526},
-    {"NavigationMoveInput_setAxes", &rule527},
-    {"NavigationMoveInput_setLock", &rule528},
-    {"NavigationMoveInput_setMode", &rule530},
-    {"NavigationMoveInput_setSneaking", &rule531},
-    {"NavigationMoveInput_isSneaking", &rule532},
-    {"NavigationMoveInput_bitset16SetterWitness", &rule534},
-    {"NavigationMoveInput_bitset32SetterWitness", &rule535},
-    {"NavigationMoveInput_bitset32GetterWitness", &rule536},
-    {"Actor_motionIsRidingWitness", &rule537},
-    {"Actor_motionPassengerWitness", &rule538},
-    {"Passenger_motionEmptyReferenceWitness", &rule539},
-    {"Dimension_motionFetchActorWitness", &rule540},
-    {"EntityContext_motionWeakLockWitness", &rule541},
-    {"Actor_motionFromContextWitness", &rule542},
-    {"ActorOwner_motionGetWitness", &rule544},
-    {"FishingHook_fishingAddressPoint", &rule547},
-    {"FishingHook_handleEntityEventWitness", &rule548},
-    {"Player_fishingUidWitness", &rule549},
-    {"Actor_getPositionRef", &rule550},
-    {"Actor_getDefinitionIdentifierComponent", &rule551},
-    {"ActorDefinitionIdentifierComponent_getCanonicalName", &rule552},
-    {"ChestPager_managerWeakGet", &rule553},
-    {"ChestPager_managerWeakLock", &rule554},
-    {"ChestPager_managerWeakRelease", &rule555},
-    {"ChestPager_managerTable", &rule556},
-    {"ChestPager_managerWindow", &rule557},
-    {"ChestPager_managerType", &rule558},
-    {"ChestPager_managerMembers", &rule559},
-    {"ChestPager_memberLookup", &rule560},
-    {"ChestPager_levelModelTable", &rule564},
-    {"ChestPager_cursorModelTable", &rule565},
-    {"ChestPager_memberCapacity", &rule566},
-    {"ChestPager_memberSlot", &rule567},
-    {"ChestPager_openDispatch", &rule568},
-    {"ChestPager_afterOpenDispatch", &rule570},
-    {"ChestPager_pushSite", &rule572},
-    {"ChestPager_scenePush", &rule573},
-    {"ChestPager_closeHelper", &rule574},
-    {"ChestPager_closeCaller", &rule575},
-    {"ChestPager_sceneControlTable", &rule577},
-    {"ChestPager_controllerTable", &rule578},
-    {"ChestPager_controllerControlTable", &rule579},
-    {"ChestPager_sceneConstructor", &rule580},
-    {"ChestPager_sceneControlConstructor", &rule581},
-    {"ChestPager_controllerConstructor", &rule582},
-    {"ChestPager_controllerControlConstructor", &rule583},
-    {"ChestPager_visibleStackPop", &rule584},
-    {"ChestPager_visibleStackPopImpl", &rule585},
-    {"ChestPager_visiblePopOneWitness", &rule586},
-    {"ChestPager_visibleOriginWitness", &rule587},
-    {"ChestPager_visibleStackGet", &rule588},
-    {"ChestPager_visibleStackTop", &rule589},
-    {"ChestPager_releaseScene", &rule590},
-    {"ChestPager_sceneTable", &rule591},
-    {"Anvil_screenTable", &rule592},
-    {"Anvil_managerTable", &rule593},
-    {"Anvil_nameHandler", &rule594},
-    {"Anvil_resultHandler", &rule596},
-    {"Anvil_inputGetter", &rule598},
-    {"Anvil_screenTargetWitness", &rule600},
-    {"HudScreenController_vtableAddressPoint", &rule602},
-    {"ClientInstanceScreenModel_vtableAddressPoint", &rule603},
-    {"AtlasHud_boolOptionAddressPoint", &rule604},
-    {"AtlasHud_neteaseState", &rule605},
-    {"ChestPager_visibleClientTable", &rule606},
-    {"ChestPager_visibleStackTable", &rule607},
-    {"Options_freeCameraAddressPoint", &rule608},
-    {"AtlasHud_hideOption", &rule609},
-    {"AtlasHud_boolOptionRead", &rule610},
-    {"AtlasHud_visibilityBinding", &rule612},
-    {"AtlasHud_optionLookupBody", &rule613},
-    {"Player_getGameMode", &rule615},
-    {"GameMode_getDestroyProgress", &rule621},
-    {"NavigationFood_isUsing", &rule622},
-    {"LocalPlayer_getRemainingUseTicks", &rule625},
-    {"ItemStack_getIdentifierRef", &rule626},
-    {"Trajectory_maximumUse", &rule627},
-    {"NavigationFood_releaseSdkWitness", &rule628},
-    {"NavigationFood_useStackEmpty", &rule630},
-    {"ChestPager_pickRange", &rule632},
-    {"ChestPager_pickModeAdapter", &rule633},
-    {"ChestPager_gameModeRange", &rule634},
-    {"NavigationFood_gameModeTable", &rule635},
-    {"AutoBreed_survivalTable", &rule636},
-    {"ItemStack_rendererItem", &rule637},
-    {"ItemStack_getMaximumDurability", &rule638},
-    {"ItemStack_getDamageValue", &rule639},
-    {"NativeEquipmentComponent", &rule640},
-    {"NativeEquipmentSimpleContainerSlot", &rule641},
-    {"NativeInventoryFillingContainerSlot", &rule642},
-    {"NativeEquipmentPlayerContainerSlot", &rule643},
-    {"ScriptPlayerPlace_inventorySlotCtor", &rule644},
-    {"InventoryWire_slotTable", &rule645},
-    {"InventoryWire_streamTable", &rule646},
-    {"ItemStack_hasEnchantmentData", &rule647},
-    {"ItemStack_getUseAnimation", &rule648},
-    {"ItemStack_hasGlint", &rule649},
-    {"Item_hasGlint", &rule650},
-    {"ComponentItem_hasGlint", &rule651},
-    {"Item_getBaseRarity", &rule652},
-    {"Item_getEffectiveRarity", &rule653},
-    {"ChestPager_stackLimit", &rule654},
-    {"ChestPager_canStack", &rule655},
-    {"ItemStack_isCharged", &rule656},
-    {"ScriptPlayerPlace_itemDescriptorCtor", &rule658},
-    {"InventoryInspection_blockGetter", &rule660},
-    {"InventoryInspection_runtimeIdGetter", &rule663},
-    {"InventoryRead_getInventory", &rule666},
-    {"InventoryRead_getSelectedState", &rule667},
-    {"InventoryRead_slotWrite", &rule668},
-    {"InventoryRead_slotDestroy", &rule669},
-    {"InventoryRead_streamCtor", &rule670},
-    {"InventoryRead_streamDestroy", &rule671},
-    {"Actor_aabbShapeComponentWitness", &rule672},
-    {"Actor_aabbShapeDenseTailWitness", &rule673},
-    {"Actor_aabbShapeBoundsLayoutWitness", &rule675},
-    {"Actor_aabbShapeBoundsOwnerWitness", &rule677},
-    {"Actor_aabbShapeBoundsDispatchWitness", &rule678},
-    {"Actor_isOnGroundComponent", &rule679},
-    {"Actor_isHeadInWaterComponent", &rule680},
-    {"Actor_getCurrentAirSupply", &rule681},
-    {"BreathableComponent_getCurrentAirSupply", &rule682},
-    {"ClientInstance_getRegion", &rule684},
-    {"BlockSource_getBlock", &rule685},
-    {"Block_getData", &rule686},
-    {"BlockLegacy_getId", &rule687},
-    {"BlockLegacy_canonicalNameWitness", &rule688},
-    {"Block_getDestroySpeed", &rule689},
-    {"BlockSource_getBiome", &rule691},
-    {"Biome_getTemperature", &rule692},
-    {"BlockSource_getPackedBrightness", &rule693},
-    {"Dimension_skyLocalTimeGetter", &rule694},
-    {"Dimension_skyIdGetter", &rule695},
-    {"Dimension_levelPointerWitness", &rule697},
-    {"Level_skyTimeGetter", &rule698},
-    {"Level_climateLevelDataGetter", &rule699},
-    {"Level_skyMutableDataGetter", &rule700},
-    {"LevelData_skyTimeGetter", &rule702},
-    {"Dimension_skyWeatherGetter", &rule704},
-    {"Weather_skyRainGetter", &rule706},
-    {"Weather_skyLightningGetter", &rule708},
-    {"Actor_getPreviousRotation", &rule710},
-    {"Actor_gameTypeComponentWitness", &rule711},
-    {"Actor_spectatorCompareWitness", &rule712},
-    {"Actor_getStatusFlag", &rule713},
-    {"ActorData_getFlag", &rule714},
-    {"Molang_isSleepingEvaluator", &rule716},
-    {"NavigationWater_swim", &rule717},
-    {"InventoryInteract_runtimeId", &rule718},
-    {"PlayerFacts_uidComponent", &rule719},
-    {"PlayerFacts_runtimeComponent", &rule721},
-    {"Actor_getHealth", &rule723},
-    {"Actor_getMaxHealth", &rule724},
-    {"PlayerFacts_healthLeaf", &rule725},
-    {"PlayerFacts_maxHealthLeaf", &rule727},
-    {"NavigationFood_hungerClientWitness", &rule729},
-    {"NavigationFood_attributeReader", &rule731},
-    {"NavigationFood_attributeComponent", &rule732},
-    {"NavigationFood_attributeMap", &rule734},
-    {"NavigationFood_attributeCtor", &rule736},
-    {"NavigationFood_hashedNameCopy", &rule738},
-    {"NavigationFood_hungerValue", &rule740},
-    {"NavigationFood_hungerDefinitionGot", &rule741},
-    {"MinecraftGame_update", &rule742},
-    {"MinecraftGame_updateImpl", &rule743},
-    {"MinecraftGame_isResourcePackReloading", &rule747},
-    {"MinecraftGame_vtableAddressPoint", &rule748},
-    {"MinecraftGame_getResourcePackRepository", &rule749},
-    {"MinecraftGame_getResourcePackManager", &rule750},
-    {"MinecraftGame_scheduleResourcePackRefresh", &rule751},
-    {"MinecraftGame_setResourceSchedulerBusy", &rule753},
-    {"MinecraftGame_resourceReloadBusyGate", &rule755},
-    {"MinecraftGame_resourceReloadReadinessGate", &rule756},
-    {"MinecraftGame_buildType2ResourcePackStack", &rule757},
-    {"MinecraftGame_type2StackPrivateEmptyPredicate", &rule759},
-    {"MinecraftGame_onActiveResourcePacksChanged", &rule760},
-    {"HotReload_Finish", &rule762},
-    {"HotReload_FinishInvoke", &rule763},
-    {"HotReload_FinishTable", &rule765},
-    {"HotReload_TasksReady", &rule766},
-    {"HotReload_PreparationActive", &rule767},
-    {"HotReload_ChangeEntry", &rule768},
-    {"HotReload_CacheQuery", &rule769},
-    {"HotReload_AtlasReuse", &rule770},
-    {"HotReload_TerrainTask", &rule771},
-    {"HotReload_ItemTask", &rule773},
-    {"HotReload_TextureReload", &rule775},
-    {"HotReload_InvalidateTexture", &rule776},
-    {"HotReload_UnloadTexture", &rule777},
-    {"HotReload_TextureTable", &rule778},
-    {"HotReload_InitialRenderPhase", &rule779},
-    {"HotReload_PackReload", &rule781},
-    {"HotReload_PackLoad", &rule782},
-    {"HotReload_AccessRefresh", &rule783},
-    {"HotReload_AccessLoad", &rule785},
-    {"HotReload_TexturePrepare", &rule787},
-    {"HotReload_TextureReloadAlternative", &rule788},
-    {"HotReload_EraseTextureImage", &rule789},
-    {"HotReload_InvalidateTextureBackend", &rule790},
-    {"HotReload_SkinLookup", &rule791},
-    {"HotReload_SkinUpload", &rule792},
-    {"HotReload_SkinTable", &rule793},
-    {"HotReload_SkinConstructor", &rule794},
-    {"HotReload_TextureUnloadAll", &rule795},
-    {"HotReload_MemoryTextureUpload", &rule796},
-    {"HotReload_FinalClientInvoke", &rule797},
-    {"HotReload_FinalClientTable", &rule798},
-    {"HotReload_ItemCacheClear", &rule799},
-    {"HotReload_BlockMeshClear", &rule800},
-    {"HotReload_ClientRefreshWitness", &rule801},
-    {"HotReload_ItemRendererTable", &rule803},
-    {"HotReload_BlockUvCacheClear", &rule804},
-    {"HotReload_BlockUvRefresh", &rule806},
-    {"HotReload_BlockGraphicsRegistry", &rule807},
-    {"HotReload_BlockUvResumeWitness", &rule808},
-    {"HotReload_MaterialGroupLoad", &rule809},
-    {"HotReload_MaterialPhase", &rule810},
-    {"HotReload_DeviceMaterialWitness", &rule811},
-    {"HotReload_LevelRendererTable", &rule812},
-    {"HotReload_ClientLevelGetter", &rule813},
-    {"HotReload_ClientClearMeshes", &rule814},
-    {"HotReload_HandCacheClear", &rule815},
-    {"HotReload_RenderOptionsWitness", &rule816},
-    {"HotReload_MarkVisibleChunks", &rule817},
-    {"HotReload_ResidentDirtyWitness", &rule818},
-    {"HotReload_SkyCameraTable", &rule819},
-    {"HotReload_SkyCameraGetter", &rule820},
-    {"HotReload_SkyDimensionWitness", &rule821},
-    {"HotReload_RebindSkyTextures", &rule822},
-    {"HotReload_PlayerAnimationReload", &rule823},
-    {"HotReload_ClientSkinTick", &rule824},
-    {"HotReload_InitializeClientSkin", &rule825},
-    {"HotReload_FinishClone", &rule826},
-    {"HotReload_FinishCloneInto", &rule827},
-    {"HotReload_FinishDestroy", &rule828},
-    {"HotReload_FinishDestroyHeap", &rule829},
-    {"HotReload_FinishConstruct", &rule830},
-    {"DynamicLight_applyClientBlock", &rule832},
-    {"DynamicLight_levelBlockPalette", &rule833},
+    {"BuildingPacket_CommandTable", &rule90},
+    {"BuildingPacket_CommandCtor", &rule91},
+    {"StartupLauncher_loginChange", &rule92},
+    {"StartupLauncher_machine", &rule93},
+    {"StartupLauncher_notifyDict", &rule94},
+    {"StartupLauncher_notifyString", &rule95},
+    {"StartupLauncher_notifyManager", &rule96},
+    {"StartupLauncher_notifyNoArg", &rule97},
+    {"StartupLauncher_patchStateList", &rule98},
+    {"StartupLauncher_patchStateListFail", &rule99},
+    {"StartupLauncher_patchStateCheck", &rule100},
+    {"StartupLauncher_patchStateUnzip", &rule101},
+    {"StartupLauncher_patchStateDownloadErr", &rule102},
+    {"StartupLauncher_patchStateFinish", &rule103},
+    {"StartupLauncher_cocosTick", &rule104},
+    {"StartupLauncher_cocosTextTable", &rule105},
+    {"StartupLauncher_cocosLabelTable", &rule106},
+    {"StartupLauncher_cocosTouchCallbackTable", &rule107},
+    {"StartupLauncher_cocosTouchCallbackInvoke", &rule108},
+    {"ClientInstance_getFreeCameraState", &rule109},
+    {"NavigationLook_current", &rule110},
+    {"NavigationLook_rotation", &rule111},
+    {"NavigationLook_head", &rule113},
+    {"NavigationLook_body", &rule114},
+    {"NavigationLook_levelTable", &rule115},
+    {"NavigationLook_minecraftTable", &rule116},
+    {"NavigationLook_levelHandle", &rule117},
+    {"NavigationLook_registryCopy", &rule118},
+    {"NavigationLook_registryGetter", &rule119},
+    {"NavigationLook_dispatcherCopy", &rule120},
+    {"NavigationLook_sharedDestroy", &rule121},
+    {"NavigationLook_applyDelta", &rule122},
+    {"NavigationLook_rotationTail", &rule123},
+    {"NavigationLook_bodyComponent", &rule124},
+    {"NavigationLook_queueDeltaWitness", &rule126},
+    {"MoveInput_hasAction", &rule127},
+    {"MoveInput_setAction", &rule129},
+    {"JumpInputSystem_update", &rule130},
+    {"MoveInput_mapActionsToInputFlags", &rule132},
+    {"NavigationMining_start", &rule134},
+    {"AutoFarmer_survivalStart", &rule135},
+    {"NavigationMining_advance", &rule136},
+    {"NavigationMining_stop", &rule137},
+    {"NavigationMining_markStarted", &rule138},
+    {"NavigationMining_markStopped", &rule140},
+    {"ScriptPlayerPlace_survivalStart", &rule142},
+    {"GameMode_attackDispatch", &rule144},
+    {"AutoBreed_survivalAttack", &rule145},
+    {"AutoBreed_interact", &rule147},
+    {"AutoBreed_survivalInteract", &rule149},
+    {"ClientInstance_canUseItem", &rule150},
+    {"ClientInstance_getSimulatedInput", &rule151},
+    {"ClientInstance_setSimulatedInput", &rule152},
+    {"ClientInstance_clearSimulatedInput", &rule153},
+    {"Level_getFishingLiquidHitResult", &rule154},
+    {"Level_getFishingLiquidHitResultLeafWitness", &rule155},
+    {"NavigationFood_release", &rule157},
+    {"DataDrivenRenderer_render", &rule159},
+    {"DataDrivenRenderer_renderBody", &rule160},
+    {"MobRenderer_render", &rule161},
+    {"ActorRenderData_getActor", &rule162},
+    {"RenderContext_getWorldMatrixStack", &rule164},
+    {"MatrixStack_top", &rule166},
+    {"ActorModelMesh_submit", &rule167},
+    {"ActorModelMesh_setPose", &rule168},
+    {"ActorModelPose_reset", &rule169},
+    {"ActorModelBone_updatePose", &rule170},
+    {"ActorModelBone_cubeQuads", &rule171},
+    {"ActorModelBone_indexedQuads", &rule172},
+    {"ActorModelCube_smoothQuads", &rule173},
+    {"ActorModelQuad_smoothVertices", &rule174},
+    {"ActorModelQuad_smoothVertex", &rule175},
+    {"ActorModelTessellator_cubeVertex", &rule176},
+    {"ActorModelTessellator_indexedVertex", &rule177},
+    {"ActorModelTextureParams_hasPrimary", &rule178},
+    {"MceRenderContext_bindTexture", &rule179},
+    {"MceTexture_bindTexture", &rule180},
+    {"MceTextureOGL_bind", &rule181},
+    {"MceTextureOGL_upload", &rule182},
+    {"ItemRenderer_renderItemModel", &rule183},
+    {"AutoTool_destroyProgressForStack", &rule184},
+    {"ItemStack_getEnchantmentLevel", &rule186},
+    {"NativeItemUse_setItem", &rule187},
+    {"NativeItemUse_setBlock", &rule188},
+    {"NativeItemUse_table", &rule189},
+    {"NativeItemUse_destructor", &rule190},
+    {"NativeItemUse_deletingDestructor", &rule191},
+    {"NativeItemUse_writer", &rule192},
+    {"NativeItemUse_type", &rule193},
+    {"NativeItemUse_packetId", &rule194},
+    {"NativeItemUse_packetWriter", &rule195},
+    {"NativeItemUse_packetMode", &rule196},
+    {"NativeItemUse_stackDescriptor", &rule197},
+    {"NativeItemUse_descriptorAssign", &rule199},
+    {"NativeItemUse_blockRuntime", &rule201},
+    {"NativeItemUse_descriptorWriter", &rule203},
+    {"InventoryTransaction_factory", &rule205},
+    {"InventoryTransactionPacket_constructor", &rule206},
+    {"InventoryTransactionPacket_completeDestructor", &rule207},
+    {"InventoryTransactionPacket_deletingDestructor", &rule208},
+    {"InventoryTransactionPacket_vtableAddressPoint", &rule209},
+    {"HudScreenController_tick", &rule210},
+    {"HudScreenController_constructor", &rule211},
+    {"HudScreenController_destructor", &rule212},
+    {"HudScreenController_selectSlot", &rule213},
+    {"ClientInstanceScreenModel_selectHotbarSlot", &rule214},
+    {"HudScreenController_vtableAddressPoint", &rule215},
+    {"ClientInstanceScreenModel_vtableAddressPoint", &rule216},
+    {"InventoryRequest_packetBaseWitness", &rule217},
+    {"InventoryRequest_ownedDataDeleteWitness", &rule219},
+    {"InventoryRequest_placeCtor", &rule222},
+    {"InventoryRequest_swapCtor", &rule223},
+    {"InventoryRequest_actionDtor", &rule224},
+    {"InventoryRequest_placeDelete", &rule225},
+    {"InventoryRequest_swapDelete", &rule226},
+    {"InventoryRequest_dataCtor", &rule227},
+    {"InventoryRequest_dataDtor", &rule228},
+    {"InventoryRequest_batchDtor", &rule229},
+    {"InventoryRequest_packetCtor", &rule231},
+    {"InventoryRequest_packetDtor", &rule232},
+    {"InventoryRequest_packetDelete", &rule233},
+    {"InventoryRequest_packetId", &rule234},
+    {"InventoryRequest_allocate", &rule235},
+    {"InventoryRequest_deallocate", &rule236},
+    {"InventoryRequest_send", &rule237},
+    {"InventoryRequest_idAdvance", &rule238},
+    {"InventoryRequest_idAssign", &rule239},
+    {"InventoryRequest_managerWitness", &rule240},
+    {"InventoryNetVariant_copyWitness", &rule241},
+    {"InventoryRequest_idAddressPoint", &rule242},
+    {"InventoryRequest_placeAddressPoint", &rule243},
+    {"InventoryRequest_swapAddressPoint", &rule244},
+    {"InventoryRequest_packetAddressPoint", &rule245},
+    {"InventoryRequest_counter", &rule246},
+    {"InventoryNetVariant_copyTable", &rule247},
+    {"InventoryNetVariant_destroyTable", &rule248},
+    {"InventoryRequest_containerNamesWitness", &rule249},
+    {"InventoryPresentation_openOwnerWitness", &rule250},
+    {"InventoryPresentation_openInventory", &rule251},
+    {"InventoryPresentation_openBranch", &rule252},
+    {"InventoryPresentation_openCall", &rule254},
+    {"InventoryInteract_defaultCtor", &rule256},
+    {"InventoryInteract_addressPoint", &rule257},
+    {"InventoryInteract_runtimeId", &rule258},
+    {"InventoryClose_defaultCtor", &rule259},
+    {"InventoryClose_addressPoint", &rule260},
+    {"NativeCamera_setup", &rule261},
+    {"NativeCamera_setupWorldCallsite", &rule262},
+    {"CameraSnapshot_worldArguments", &rule263},
+    {"CameraSnapshot_completeCopy", &rule265},
+    {"CameraSnapshot_levelEye", &rule267},
+    {"CameraSnapshot_stateGetter", &rule269},
+    {"NativeCamera_componentReadCallsite", &rule272},
+    {"NativeCamera_secondaryCallsite", &rule274},
+    {"NativeCamera_secondaryReadCallsite", &rule276},
+    {"NativeCamera_buildDerived", &rule278},
+    {"NativeCamera_overrideGlobalPointer", &rule279},
+    {"NativeCamera_perspectiveReadCallsite", &rule280},
+    {"NativeCamera_avoidanceReadCallsite", &rule282},
+    {"NativeCamera_boomCopyCallsite", &rule284},
+    {"ClientInstance_freeCameraHasRotation", &rule286},
+    {"Options_setFreeCameraPerspective", &rule287},
+    {"Actor_restoreFreeCameraRotation", &rule288},
+    {"NativeFreeCamera_clearMode", &rule290},
+    {"NativeFreeCamera_departWitness", &rule291},
+    {"NativeFreeCamera_undepartWitness", &rule292},
+    {"NativeFreeCamera_disablePositionOverride", &rule293},
+    {"NativeFreeCamera_enablePositionOverride", &rule295},
+    {"NativeFreeCamera_setPositionCurrent", &rule297},
+    {"NativeFreeCamera_setPositionOverride", &rule299},
+    {"NativeFreeCamera_setPositionPrevious", &rule301},
+    {"LoopbackPacketSender_sendToServer", &rule303},
+    {"BuildingPacket_AuthInputTable", &rule304},
+    {"BlockPalette_registerRuntimeStateWitness", &rule305},
+    {"ShulkerIcon_screenDraw", &rule306},
+    {"ShulkerIcon_drawItem", &rule307},
+    {"ShulkerIcon_constructItem", &rule308},
+    {"ShulkerIcon_loadItem", &rule309},
+    {"ShulkerIcon_destroyItem", &rule310},
+    {"ShulkerIcon_getList", &rule311},
+    {"ShulkerIcon_fillRect", &rule312},
+    {"NavigationFood_stackClone", &rule313},
+    {"SoundEngine_play3D", &rule315},
+    {"SoundEngine_play2D", &rule316},
+    {"DroppedItemRenderer_render", &rule317},
+    {"FirstPersonProgress_handCallerWitness", &rule318},
+    {"ItemInHandRenderer_render", &rule319},
+    {"ItemInHandRenderer_armRender", &rule320},
+    {"MatrixStack_beginScope", &rule321},
+    {"MatrixStack_scopeTop", &rule322},
+    {"MatrixStack_endScope", &rule323},
+    {"ItemStack_blockReference", &rule324},
+    {"ItemStack_isCharged", &rule326},
+    {"Actor_isOnGroundComponent", &rule328},
+    {"Actor_getCurrentRotation", &rule329},
+    {"Actor_getPreviousRotation", &rule330},
+    {"BlockLegacy_getRenderLayer", &rule331},
+    {"NeEvent_OnClientEvent", &rule332},
+    {"ShulkerUi_inventorySlotFactory", &rule333},
+    {"ShulkerUi_hotbarSlotFactory", &rule334},
+    {"ShulkerUi_inventoryFactoryAddressPoint", &rule335},
+    {"ShulkerUi_hotbarFactoryAddressPoint", &rule336},
+    {"BlockState_ExtinguishedDescriptor", &rule337},
+    {"BlockState_LitDescriptor", &rule338},
+    {"BlockState_CandlesDescriptor", &rule339},
+    {"BlockState_AnchorChargeDescriptor", &rule340},
+    {"BlockState_HoneyLevelDescriptor", &rule342},
+    {"BlockState_ComposterDescriptor", &rule343},
+    {"BlockState_HangingDescriptor", &rule345},
+    {"BlockState_DripstoneThicknessDescriptor", &rule346},
+    {"BlockState_LiquidDepthDescriptor", &rule347},
+    {"BlockState_EndPortalEyeDescriptor", &rule349},
+    {"BlockState_TrialSpawnerStateDescriptor", &rule350},
+    {"BlockState_VaultStateDescriptor", &rule352},
+    {"BlockState_PoweredDescriptor", &rule354},
+    {"BlockState_TorchFacingDescriptor", &rule355},
+    {"BlockState_TorchFacingDescriptorGot", &rule356},
+    {"BlockState_treeLayoutWitness", &rule357},
+    {"BlockState_extractBitsWitness", &rule359},
+    {"Torch_facingDirectionStateWitness", &rule361},
+    {"NativeTag_EndTagTable", &rule363},
+    {"NativeTag_ByteTagTable", &rule364},
+    {"NativeTag_ShortTagTable", &rule365},
+    {"NativeTag_IntTagTable", &rule366},
+    {"NativeTag_Int64TagTable", &rule367},
+    {"NativeTag_FloatTagTable", &rule368},
+    {"NativeTag_DoubleTagTable", &rule369},
+    {"NativeTag_ByteArrayTagTable", &rule370},
+    {"NativeTag_StringTagTable", &rule371},
+    {"NativeTag_ListTagTable", &rule372},
+    {"NativeTag_CompoundTagTable", &rule373},
+    {"NativeTag_IntArrayTagTable", &rule374},
+    {"BlockEntity_SignSave", &rule375},
+    {"BlockEntity_HangingSignSave", &rule376},
+    {"BlockEntity_MobSpawnerSave", &rule377},
+    {"BlockEntity_FurnaceSave", &rule378},
+    {"BlockEntity_BlastFurnaceSave", &rule379},
+    {"BlockEntity_SmokerSave", &rule380},
+    {"BlockEntity_BannerSave", &rule381},
+    {"BlockEntity_CampfireSave", &rule382},
+    {"BlockEntity_LecternSave", &rule383},
+    {"BlockEntity_JukeboxSave", &rule384},
+    {"BlockEntity_NoteSave", &rule385},
+    {"BlockEntity_ComparatorSave", &rule386},
+    {"BlockEntity_SkullSave", &rule387},
+    {"BlockEntity_FlowerPotSave", &rule388},
+    {"BlockEntity_ItemFrameSave", &rule389},
+    {"BlockEntity_GlowItemFrameSave", &rule390},
+    {"BlockEntity_DecoratedPotSave", &rule391},
+    {"BlockEntity_BedSave", &rule392},
+    {"BlockEntity_BellSave", &rule393},
+    {"BlockEntity_BeehiveSave", &rule394},
+    {"BlockEntity_ConduitSave", &rule395},
+    {"BlockEntity_CauldronSave", &rule396},
+    {"BlockEntity_LodestoneSave", &rule397},
+    {"BlockEntity_ChiseledBookshelfSave", &rule398},
+    {"BlockEntity_PistonSave", &rule399},
+    {"BlockEntity_MovingBlockSave", &rule400},
+    {"BlockEntity_CreakingHeartSave", &rule401},
+    {"BlockEntity_EndGatewaySave", &rule402},
+    {"BlockEntity_BrushableSave", &rule403},
+    {"BlockEntity_EnchantingTableSave", &rule404},
+    {"BlockEntity_CommandBlockSave", &rule405},
+    {"NativeTag_EndTagTableWriter", &rule406},
+    {"NativeTag_EndTagTableType", &rule407},
+    {"NativeTag_ByteTagTableWriter", &rule408},
+    {"NativeTag_ByteTagTableType", &rule409},
+    {"NativeTag_ShortTagTableWriter", &rule410},
+    {"NativeTag_ShortTagTableType", &rule411},
+    {"NativeTag_IntTagTableWriter", &rule412},
+    {"NativeTag_IntTagTableType", &rule413},
+    {"NativeTag_Int64TagTableWriter", &rule414},
+    {"NativeTag_Int64TagTableType", &rule415},
+    {"NativeTag_FloatTagTableWriter", &rule416},
+    {"NativeTag_FloatTagTableType", &rule417},
+    {"NativeTag_DoubleTagTableWriter", &rule418},
+    {"NativeTag_DoubleTagTableType", &rule419},
+    {"NativeTag_ByteArrayTagTableWriter", &rule420},
+    {"NativeTag_ByteArrayTagTableType", &rule421},
+    {"NativeTag_StringTagTableWriter", &rule422},
+    {"NativeTag_StringTagTableType", &rule423},
+    {"NativeTag_ListTagTableWriter", &rule424},
+    {"NativeTag_ListTagTableType", &rule425},
+    {"NativeTag_CompoundTagTableWriter", &rule426},
+    {"NativeTag_CompoundTagTableType", &rule427},
+    {"NativeTag_IntArrayTagTableWriter", &rule428},
+    {"NativeTag_IntArrayTagTableType", &rule429},
+    {"NativeTag_CompoundLayout", &rule430},
+    {"NativeTag_ListLayout", &rule432},
+    {"BlockEntity_SignBlockActorTable", &rule434},
+    {"BlockEntity_HangingSignBlockActorTable", &rule435},
+    {"BlockEntity_MobSpawnerBlockActorTable", &rule436},
+    {"BlockEntity_FurnaceBlockActorTable", &rule437},
+    {"BlockEntity_BlastFurnaceBlockActorTable", &rule438},
+    {"BlockEntity_SmokerBlockActorTable", &rule439},
+    {"BlockEntity_BannerBlockActorTable", &rule440},
+    {"BlockEntity_CampfireBlockActorTable", &rule441},
+    {"BlockEntity_LecternBlockActorTable", &rule442},
+    {"BlockEntity_JukeboxBlockActorTable", &rule443},
+    {"BlockEntity_NoteBlockActorTable", &rule444},
+    {"BlockEntity_ComparatorBlockActorTable", &rule445},
+    {"BlockEntity_SkullBlockActorTable", &rule446},
+    {"BlockEntity_FlowerPotBlockActorTable", &rule447},
+    {"BlockEntity_ItemFrameBlockActorTable", &rule448},
+    {"BlockEntity_GlowItemFrameBlockActorTable", &rule449},
+    {"BlockEntity_DecoratedPotBlockActorTable", &rule450},
+    {"BlockEntity_BedBlockActorTable", &rule451},
+    {"BlockEntity_BellBlockActorTable", &rule452},
+    {"BlockEntity_BeehiveBlockActorTable", &rule453},
+    {"BlockEntity_ConduitBlockActorTable", &rule454},
+    {"BlockEntity_CauldronBlockActorTable", &rule455},
+    {"BlockEntity_LodestoneBlockActorTable", &rule456},
+    {"BlockEntity_ChiseledBookshelfBlockActorTable", &rule457},
+    {"BlockEntity_PistonBlockActorTable", &rule458},
+    {"BlockEntity_CreakingHeartBlockActorTable", &rule459},
+    {"BlockEntity_EndGatewayBlockActorTable", &rule460},
+    {"BlockEntity_BrushableBlockActorTable", &rule461},
+    {"BlockEntity_EnchantingTableBlockActorTable", &rule462},
+    {"BlockEntity_CommandBlockActorTable", &rule463},
+    {"BlockEntity_ChestBlockActorTable", &rule464},
+    {"BlockEntity_MovingBlockActorTable", &rule465},
+    {"BlockEntity_tagCtor", &rule466},
+    {"BlockEntity_tagDestructor", &rule467},
+    {"BlockEntity_packetOwner", &rule468},
+    {"BlockEntity_saveContext", &rule469},
+    {"BlockSource_getBlockActor", &rule471},
+    {"BrewingStandBlockActor_vtable", &rule472},
+    {"BeaconBlockActor_vtable", &rule473},
+    {"BrewingStandBlockActor_cookTimeWitness", &rule474},
+    {"BeaconBlockActor_activityWitness", &rule476},
+    {"BlockActor_positionLayoutWitness", &rule478},
+    {"NativeCamera_apiRayQuery", &rule480},
+    {"Trajectory_blockClip", &rule481},
+    {"Trajectory_sourceTable", &rule483},
+    {"Trajectory_filterGot", &rule484},
+    {"Trajectory_deleteOwner", &rule485},
+    {"Trajectory_spawnPosition", &rule487},
+    {"Level_getFishingHitResult", &rule489},
+    {"Level_getFishingHitResultLeafWitness", &rule490},
+    {"AutoFishing_useItemDispatch", &rule492},
+    {"HitResult_getEntity", &rule493},
+    {"Actor_getNameTag", &rule494},
+    {"Actor_getDefinitionIdentifierComponent", &rule495},
+    {"ActorDefinitionIdentifierComponent_getCanonicalName", &rule496},
+    {"Actor_breedableLayoutWitness", &rule497},
+    {"BreedableComponent_decrementCooldown", &rule498},
+    {"Molang_isInLoveEvaluator", &rule499},
+    {"AutoBreed_tamedWitness", &rule500},
+    {"Actor_isBaby", &rule501},
+    {"AgeableComponent_getAge", &rule502},
+    {"BreedableComponent_getCooldown", &rule503},
+    {"LocalPlayer_getSelectedItem", &rule504},
+    {"Item_getId", &rule506},
+    {"ItemStack_CanHarvestForMining", &rule507},
+    {"ItemStack_GetDestroySpeedForBlock", &rule508},
+    {"LevelChunk_nonAirUpperBoundWitness", &rule510},
+    {"SubChunk_uniformAirWitness", &rule511},
+    {"BlockPalette_zeroBitUniformWitness", &rule512},
+    {"BlockPalette_zeroBitAddressPoint", &rule513},
+    {"MobEffectInstance", &rule514},
+    {"Actor_addEffect", &rule515},
+    {"NightVision_ctorFlagsWitness", &rule516},
+    {"NightVision_componentWitness", &rule517},
+    {"NightVision_canApplyWitness", &rule518},
+    {"Actor_getAllEffects", &rule519},
+    {"Actor_effectsComponentLookup", &rule520},
+    {"Actor_activeEffectsSaveWitness", &rule521},
+    {"MobEffectInstance_saveWitness", &rule523},
+    {"MobEffectInstance_showParticlesSaveWitness", &rule525},
+    {"ClientInstance_getFreeCameraOptions", &rule526},
+    {"Options_getFreeCameraPerspective", &rule527},
+    {"NavigationMoveInput_componentWitness", &rule528},
+    {"NavigationMoveInput_setAxes", &rule529},
+    {"NavigationMoveInput_setLock", &rule530},
+    {"NavigationMoveInput_setMode", &rule532},
+    {"NavigationMoveInput_setSneaking", &rule533},
+    {"NavigationMoveInput_isSneaking", &rule534},
+    {"NavigationMoveInput_bitset16SetterWitness", &rule536},
+    {"NavigationMoveInput_bitset32SetterWitness", &rule537},
+    {"NavigationMoveInput_bitset32GetterWitness", &rule538},
+    {"Actor_motionIsRidingWitness", &rule539},
+    {"Actor_motionPassengerWitness", &rule540},
+    {"Passenger_motionEmptyReferenceWitness", &rule541},
+    {"Dimension_motionFetchActorWitness", &rule542},
+    {"EntityContext_motionWeakLockWitness", &rule543},
+    {"Actor_motionFromContextWitness", &rule544},
+    {"ActorOwner_motionGetWitness", &rule546},
+    {"FishingHook_fishingAddressPoint", &rule549},
+    {"FishingHook_handleEntityEventWitness", &rule550},
+    {"Player_fishingUidWitness", &rule551},
+    {"Actor_getPositionRef", &rule552},
+    {"Actor_getDefinitionIdentifierComponent", &rule553},
+    {"ActorDefinitionIdentifierComponent_getCanonicalName", &rule554},
+    {"ChestPager_managerWeakGet", &rule555},
+    {"ChestPager_managerWeakLock", &rule556},
+    {"ChestPager_managerWeakRelease", &rule557},
+    {"ChestPager_managerTable", &rule558},
+    {"ChestPager_managerWindow", &rule559},
+    {"ChestPager_managerType", &rule560},
+    {"ChestPager_managerMembers", &rule561},
+    {"ChestPager_memberLookup", &rule562},
+    {"ChestPager_levelModelTable", &rule566},
+    {"ChestPager_cursorModelTable", &rule567},
+    {"ChestPager_memberCapacity", &rule568},
+    {"ChestPager_memberSlot", &rule569},
+    {"ChestPager_openDispatch", &rule570},
+    {"ChestPager_afterOpenDispatch", &rule572},
+    {"ChestPager_pushSite", &rule574},
+    {"ChestPager_scenePush", &rule575},
+    {"ChestPager_closeHelper", &rule576},
+    {"ChestPager_closeCaller", &rule577},
+    {"ChestPager_sceneControlTable", &rule579},
+    {"ChestPager_controllerTable", &rule580},
+    {"ChestPager_controllerControlTable", &rule581},
+    {"ChestPager_sceneConstructor", &rule582},
+    {"ChestPager_sceneControlConstructor", &rule583},
+    {"ChestPager_controllerConstructor", &rule584},
+    {"ChestPager_controllerControlConstructor", &rule585},
+    {"ChestPager_visibleStackPop", &rule586},
+    {"ChestPager_visibleStackPopImpl", &rule587},
+    {"ChestPager_visiblePopOneWitness", &rule588},
+    {"ChestPager_visibleOriginWitness", &rule589},
+    {"ChestPager_visibleStackGet", &rule590},
+    {"ChestPager_visibleStackTop", &rule591},
+    {"ChestPager_releaseScene", &rule592},
+    {"ChestPager_sceneTable", &rule593},
+    {"Anvil_screenTable", &rule594},
+    {"Anvil_managerTable", &rule595},
+    {"Anvil_nameHandler", &rule596},
+    {"Anvil_resultHandler", &rule598},
+    {"Anvil_inputGetter", &rule600},
+    {"Anvil_screenTargetWitness", &rule602},
+    {"HudScreenController_vtableAddressPoint", &rule604},
+    {"ClientInstanceScreenModel_vtableAddressPoint", &rule605},
+    {"AtlasHud_boolOptionAddressPoint", &rule606},
+    {"AtlasHud_neteaseState", &rule607},
+    {"ChestPager_visibleClientTable", &rule608},
+    {"ChestPager_visibleStackTable", &rule609},
+    {"Options_freeCameraAddressPoint", &rule610},
+    {"AtlasHud_hideOption", &rule611},
+    {"AtlasHud_boolOptionRead", &rule612},
+    {"AtlasHud_visibilityBinding", &rule614},
+    {"AtlasHud_optionLookupBody", &rule615},
+    {"Player_getGameMode", &rule617},
+    {"GameMode_getDestroyProgress", &rule623},
+    {"NavigationFood_isUsing", &rule624},
+    {"LocalPlayer_getRemainingUseTicks", &rule627},
+    {"ItemStack_getIdentifierRef", &rule628},
+    {"Trajectory_maximumUse", &rule629},
+    {"NavigationFood_releaseSdkWitness", &rule630},
+    {"NavigationFood_useStackEmpty", &rule632},
+    {"ChestPager_pickRange", &rule634},
+    {"ChestPager_pickModeAdapter", &rule635},
+    {"ChestPager_gameModeRange", &rule636},
+    {"NavigationFood_gameModeTable", &rule637},
+    {"AutoBreed_survivalTable", &rule638},
+    {"ItemStack_rendererItem", &rule639},
+    {"ItemStack_getMaximumDurability", &rule640},
+    {"ItemStack_getDamageValue", &rule641},
+    {"NativeEquipmentComponent", &rule642},
+    {"NativeEquipmentSimpleContainerSlot", &rule643},
+    {"NativeInventoryFillingContainerSlot", &rule644},
+    {"NativeEquipmentPlayerContainerSlot", &rule645},
+    {"ScriptPlayerPlace_inventorySlotCtor", &rule646},
+    {"InventoryWire_slotTable", &rule647},
+    {"InventoryWire_streamTable", &rule648},
+    {"ItemStack_hasEnchantmentData", &rule649},
+    {"ItemStack_getUseAnimation", &rule650},
+    {"ItemStack_hasGlint", &rule651},
+    {"Item_hasGlint", &rule652},
+    {"ComponentItem_hasGlint", &rule653},
+    {"Item_getBaseRarity", &rule654},
+    {"Item_getEffectiveRarity", &rule655},
+    {"ChestPager_stackLimit", &rule656},
+    {"ChestPager_canStack", &rule657},
+    {"ItemStack_isCharged", &rule658},
+    {"ScriptPlayerPlace_itemDescriptorCtor", &rule660},
+    {"InventoryInspection_blockGetter", &rule662},
+    {"InventoryInspection_runtimeIdGetter", &rule665},
+    {"InventoryRead_getInventory", &rule668},
+    {"InventoryRead_getSelectedState", &rule669},
+    {"InventoryRead_slotWrite", &rule670},
+    {"InventoryRead_slotDestroy", &rule671},
+    {"InventoryRead_streamCtor", &rule672},
+    {"InventoryRead_streamDestroy", &rule673},
+    {"Actor_aabbShapeComponentWitness", &rule674},
+    {"Actor_aabbShapeDenseTailWitness", &rule675},
+    {"Actor_aabbShapeBoundsLayoutWitness", &rule677},
+    {"Actor_aabbShapeBoundsOwnerWitness", &rule679},
+    {"Actor_aabbShapeBoundsDispatchWitness", &rule680},
+    {"Actor_isOnGroundComponent", &rule681},
+    {"Actor_isHeadInWaterComponent", &rule682},
+    {"Actor_getCurrentAirSupply", &rule683},
+    {"BreathableComponent_getCurrentAirSupply", &rule684},
+    {"ClientInstance_getRegion", &rule686},
+    {"BlockSource_getBlock", &rule687},
+    {"Block_getData", &rule688},
+    {"BlockLegacy_getId", &rule689},
+    {"BlockLegacy_canonicalNameWitness", &rule690},
+    {"Block_getDestroySpeed", &rule691},
+    {"BlockSource_getBiome", &rule693},
+    {"Biome_getTemperature", &rule694},
+    {"BlockSource_getPackedBrightness", &rule695},
+    {"Dimension_skyLocalTimeGetter", &rule696},
+    {"Dimension_skyIdGetter", &rule697},
+    {"Dimension_levelPointerWitness", &rule699},
+    {"Level_skyTimeGetter", &rule700},
+    {"Level_climateLevelDataGetter", &rule701},
+    {"Level_skyMutableDataGetter", &rule702},
+    {"LevelData_skyTimeGetter", &rule704},
+    {"Dimension_skyWeatherGetter", &rule706},
+    {"Weather_skyRainGetter", &rule708},
+    {"Weather_skyLightningGetter", &rule710},
+    {"Actor_getPreviousRotation", &rule712},
+    {"Actor_gameTypeComponentWitness", &rule713},
+    {"Actor_spectatorCompareWitness", &rule714},
+    {"Actor_getStatusFlag", &rule715},
+    {"ActorData_getFlag", &rule716},
+    {"Molang_isSleepingEvaluator", &rule718},
+    {"NavigationWater_swim", &rule719},
+    {"InventoryInteract_runtimeId", &rule720},
+    {"PlayerFacts_uidComponent", &rule721},
+    {"PlayerFacts_runtimeComponent", &rule723},
+    {"Actor_getHealth", &rule725},
+    {"Actor_getMaxHealth", &rule726},
+    {"PlayerFacts_healthLeaf", &rule727},
+    {"PlayerFacts_maxHealthLeaf", &rule729},
+    {"NavigationFood_hungerClientWitness", &rule731},
+    {"NavigationFood_attributeReader", &rule733},
+    {"NavigationFood_attributeComponent", &rule734},
+    {"NavigationFood_attributeMap", &rule736},
+    {"NavigationFood_attributeCtor", &rule738},
+    {"NavigationFood_hashedNameCopy", &rule740},
+    {"NavigationFood_hungerValue", &rule742},
+    {"NavigationFood_hungerDefinitionGot", &rule743},
+    {"MinecraftGame_update", &rule744},
+    {"MinecraftGame_updateImpl", &rule745},
+    {"MinecraftGame_isResourcePackReloading", &rule749},
+    {"MinecraftGame_vtableAddressPoint", &rule750},
+    {"MinecraftGame_getResourcePackRepository", &rule751},
+    {"MinecraftGame_getResourcePackManager", &rule752},
+    {"MinecraftGame_scheduleResourcePackRefresh", &rule753},
+    {"MinecraftGame_setResourceSchedulerBusy", &rule755},
+    {"MinecraftGame_resourceReloadBusyGate", &rule757},
+    {"MinecraftGame_resourceReloadReadinessGate", &rule758},
+    {"MinecraftGame_buildType2ResourcePackStack", &rule759},
+    {"MinecraftGame_type2StackPrivateEmptyPredicate", &rule761},
+    {"MinecraftGame_onActiveResourcePacksChanged", &rule762},
+    {"HotReload_Finish", &rule764},
+    {"HotReload_FinishInvoke", &rule765},
+    {"HotReload_FinishTable", &rule767},
+    {"HotReload_TasksReady", &rule768},
+    {"HotReload_PreparationActive", &rule769},
+    {"HotReload_ChangeEntry", &rule770},
+    {"HotReload_CacheQuery", &rule771},
+    {"HotReload_AtlasReuse", &rule772},
+    {"HotReload_TerrainTask", &rule773},
+    {"HotReload_ItemTask", &rule775},
+    {"HotReload_TextureReload", &rule777},
+    {"HotReload_InvalidateTexture", &rule778},
+    {"HotReload_UnloadTexture", &rule779},
+    {"HotReload_TextureTable", &rule780},
+    {"HotReload_InitialRenderPhase", &rule781},
+    {"HotReload_PackReload", &rule783},
+    {"HotReload_PackLoad", &rule784},
+    {"HotReload_AccessRefresh", &rule785},
+    {"HotReload_AccessLoad", &rule787},
+    {"HotReload_TexturePrepare", &rule789},
+    {"HotReload_TextureReloadAlternative", &rule790},
+    {"HotReload_EraseTextureImage", &rule791},
+    {"HotReload_InvalidateTextureBackend", &rule792},
+    {"HotReload_SkinLookup", &rule793},
+    {"HotReload_SkinUpload", &rule794},
+    {"HotReload_SkinTable", &rule795},
+    {"HotReload_SkinConstructor", &rule796},
+    {"HotReload_TextureUnloadAll", &rule797},
+    {"HotReload_MemoryTextureUpload", &rule798},
+    {"HotReload_FinalClientInvoke", &rule799},
+    {"HotReload_FinalClientTable", &rule800},
+    {"HotReload_ItemCacheClear", &rule801},
+    {"HotReload_BlockMeshClear", &rule802},
+    {"HotReload_ClientRefreshWitness", &rule803},
+    {"HotReload_ItemRendererTable", &rule805},
+    {"HotReload_BlockUvCacheClear", &rule806},
+    {"HotReload_BlockUvRefresh", &rule808},
+    {"HotReload_BlockGraphicsRegistry", &rule809},
+    {"HotReload_BlockUvResumeWitness", &rule810},
+    {"HotReload_MaterialGroupLoad", &rule811},
+    {"HotReload_MaterialPhase", &rule812},
+    {"HotReload_DeviceMaterialWitness", &rule813},
+    {"HotReload_LevelRendererTable", &rule814},
+    {"HotReload_ClientLevelGetter", &rule815},
+    {"HotReload_ClientClearMeshes", &rule816},
+    {"HotReload_HandCacheClear", &rule817},
+    {"HotReload_RenderOptionsWitness", &rule818},
+    {"HotReload_MarkVisibleChunks", &rule819},
+    {"HotReload_ResidentDirtyWitness", &rule820},
+    {"HotReload_SkyCameraTable", &rule821},
+    {"HotReload_SkyCameraGetter", &rule822},
+    {"HotReload_SkyDimensionWitness", &rule823},
+    {"HotReload_RebindSkyTextures", &rule824},
+    {"HotReload_PlayerAnimationReload", &rule825},
+    {"HotReload_ClientSkinTick", &rule826},
+    {"HotReload_InitializeClientSkin", &rule827},
+    {"HotReload_FinishClone", &rule828},
+    {"HotReload_FinishCloneInto", &rule829},
+    {"HotReload_FinishDestroy", &rule830},
+    {"HotReload_FinishDestroyHeap", &rule831},
+    {"HotReload_FinishConstruct", &rule832},
+    {"DynamicLight_applyClientBlock", &rule834},
+    {"DynamicLight_levelBlockPalette", &rule835},
 };

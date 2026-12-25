@@ -353,5 +353,61 @@ void BuildingFeature::eraseUndoPlan() {
     undoError.clear();
 }
 
+bool BuildingFeature::sendImportControl(Startup& startup, void* game,
+    const std::optional<BuildingCommands::Scope>& scope, bool admitted, uint64_t worldRev,
+    const std::optional<uint64_t>& connection, std::span<const std::string> batch) {
+    if (!admitted || !startup.inventoryPort.native.hasSender()) return false;
+    const std::optional<WorldSession::Snapshot> identity = startup.worlds.snapshot(game);
+    if (!identity) return false;
+    uint64_t seq = 0;
+    {
+        std::lock_guard lock(mutex);
+        seq = ++controlCommandSequence;
+    }
+    const std::string uuid = std::string(net::buildingUuidPrefix) + "ctrl_" + std::to_string(seq);
+    return startup.buildingRpc.send(identity->player, batch, uuid,
+        [&](size_t, const std::function<void()>& transmit) {
+            bool sent = false;
+            try {
+                startup.authentication.publishResources(scope->authorization, [&] {
+                    if (!startup.visibleWorld || startup.worlds.revision() != worldRev ||
+                        startup.worlds.connectionGeneration(worldRev) != connection) return;
+                    transmit();
+                    sent = true;
+                });
+            } catch (const Error& error) {
+                if (error.code != "auth_required" && error.code != "auth_capability" && error.code != "auth_changed") throw;
+            }
+            return sent;
+        });
+}
+
+Json BuildingFeature::cancelExecution() {
+    std::future<std::vector<std::string>> pendingPrefetch;
+    {
+        std::lock_guard lock(mutex);
+        pendingPrefetch = std::move(streamingBuild.prefetched);
+        clearStreamingBuildLocked();
+        if (importFeedbackMuted) {
+            importFeedbackMuted = false;
+            pendingImportCleanup = true;
+            pendingImportMute = false;
+        }
+        if (undoCapture.state == UndoCapture::State::Capturing) {
+            undoCapture.state = UndoCapture::State::Cancelled;
+            undoCapture.error = "building_cancelled";
+            undoCapture.placements = {};
+            undoCapture.plan = {};
+            undoCapture.originalArguments = {};
+        }
+    }
+    if (pendingPrefetch.valid()) pendingPrefetch.wait();
+    commandWriter.cancel();
+    mapMaker.cancel();
+    commands.cancel();
+    persistResumeCheckpoint();
+    return execution();
+}
+
 }
 

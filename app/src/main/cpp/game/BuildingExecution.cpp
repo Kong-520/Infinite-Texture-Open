@@ -102,11 +102,22 @@ Json BuildingFeature::execution() {
             return makeShort(state, "build", activeName, "正在采集撤销快照", static_cast<double>(undoCapture.offset),
                 static_cast<double>(undoCapture.total), undoCapture.rate, undoCapture.error);
         }
+        const BuildingCommandWriter::Status cmdW = commandWriter.status();
         const BuildingMapMaker::Status mapSt = mapMaker.status();
+        if (cmdW.active || cmdW.failed || (cmdW.finished && !mapSt.active && !mapSt.failed && !mapSt.finished)) {
+            const char* st = cmdW.active ? "running" : cmdW.failed ? "failed" : "completed";
+            const double blockTotal = static_cast<double>(lastImportTotalBlocks);
+            return makeShort(st, "build", activeName, cmdW.stageDetail, blockTotal, blockTotal,
+                settings.blocksPerSecond, cmdW.error);
+        }
         if (mapSt.active || mapSt.failed || mapSt.finished) {
             const char* st = mapSt.active ? "running" : mapSt.failed ? "failed" : "completed";
-            return makeShort(st, "build", activeName, mapSt.stageDetail, static_cast<double>(mapSt.completedTiles),
-                static_cast<double>(mapSt.totalTiles), settings.blocksPerSecond, mapSt.error);
+            const double blockTotal = static_cast<double>(lastImportTotalBlocks);
+            Json result = makeShort(st, "build", activeName, mapSt.stageDetail, blockTotal, blockTotal,
+                settings.blocksPerSecond, mapSt.error);
+            cJSON_AddNumberToObject(result.get(), "mapCompleted", static_cast<double>(mapSt.completedTiles));
+            cJSON_AddNumberToObject(result.get(), "mapTotal", static_cast<double>(mapSt.totalTiles));
+            return result;
         }
     }
     const BuildingCommands::Status status = commands.status();
@@ -132,6 +143,10 @@ Json BuildingFeature::execution() {
             total = streamingBuild.lastTotalBlocks;
             regionIndex = streamingBuild.lastRegionCount;
             regionCount = streamingBuild.lastRegionCount;
+        } else if (lastImportTotalBlocks > 0 && status.total > 0 && executionKind == "build") {
+            confirmed = status.state == BuildingCommands::State::Complete
+                ? lastImportTotalBlocks : (lastImportTotalBlocks * status.confirmed) / status.total;
+            total = lastImportTotalBlocks;
         }
         cJSON_AddBoolToObject(result.get(), "undoReady", undoPlan.ready);
         std::lock_guard checkpointLock(checkpointMutex);
@@ -144,9 +159,11 @@ Json BuildingFeature::execution() {
         ? "running" : BuildingCommands::name(status.state);
     std::string stageDetail = "准备就绪";
     if (std::string_view(stateStr) == "running" || std::string_view(stateStr) == "waiting") {
+        const char* actionText = commands.waitingForChunks()
+            ? "正在等待传送与区块加载" : "正在执行方块指令（/fill）";
         stageDetail = regionCount > 0
-            ? ("区域 " + std::to_string(regionIndex) + "/" + std::to_string(regionCount) + " · 正在执行方块指令（/fill）")
-            : "正在执行方块指令（/fill）";
+            ? ("区域 " + std::to_string(regionIndex) + "/" + std::to_string(regionCount) + " · " + actionText)
+            : actionText;
     } else if (std::string_view(stateStr) == "completed") {
         stageDetail = "任务已完成";
     } else if (std::string_view(stateStr) == "failed") {
@@ -170,32 +187,6 @@ Json BuildingFeature::execution() {
     setString(result.get(), "error", status.error);
     setString(result.get(), "kind", executionKind);
     return result;
-}
-
-Json BuildingFeature::cancelExecution() {
-    std::future<std::vector<std::string>> pendingPrefetch;
-    {
-        std::lock_guard lock(mutex);
-        pendingPrefetch = std::move(streamingBuild.prefetched);
-        clearStreamingBuildLocked();
-        if (importFeedbackMuted) {
-            importFeedbackMuted = false;
-            pendingImportCleanup = true;
-            pendingImportMute = false;
-        }
-        if (undoCapture.state == UndoCapture::State::Capturing) {
-            undoCapture.state = UndoCapture::State::Cancelled;
-            undoCapture.error = "building_cancelled";
-            undoCapture.placements = {};
-            undoCapture.plan = {};
-            undoCapture.originalArguments = {};
-        }
-    }
-    if (pendingPrefetch.valid()) pendingPrefetch.wait();
-    mapMaker.cancel();
-    commands.cancel();
-    persistResumeCheckpoint();
-    return execution();
 }
 
 Json BuildingFeature::build(Startup& startup, const cJSON& arguments) {
@@ -278,6 +269,10 @@ Json BuildingFeature::build(Startup& startup, const cJSON& arguments) {
     const std::optional<BuildingMapMaker::Plan> mapPlan = autoMaps
         ? std::optional<BuildingMapMaker::Plan>(BuildingMapMaker::buildPlan(worldMin, worldMax, worldRev, authorization))
         : std::nullopt;
+    const std::optional<BuildingCommandWriter::Plan> cmdPlan = !source->commandBlocks().empty()
+        ? std::optional<BuildingCommandWriter::Plan>(BuildingCommandWriter::buildPlan(
+            source->commandBlocks(), xform, targetOrigin, worldRev, authorization))
+        : std::nullopt;
 
     auto streamPlan = std::make_shared<building::StreamingImport>(source, targetOrigin, playerOrigin, rotX, rotY);
     if (streamPlan->regionCount() == 0) throw Error("building_empty", "建筑内没有可施工的方块");
@@ -298,7 +293,7 @@ Json BuildingFeature::build(Startup& startup, const cJSON& arguments) {
 
     return startup.update.write([this, &startup, expected, source, worldRev, authorization,
         streamPlan, firstBatch = std::move(firstBatch), placements = std::move(placements),
-        rate, captureUndo, mapPlan = std::move(mapPlan)](void* game) mutable {
+        rate, captureUndo, mapPlan = std::move(mapPlan), cmdPlan = std::move(cmdPlan)](void* game) mutable {
         const std::optional<uint64_t> connection = startup.worlds.connectionGeneration(worldRev);
         const std::optional<WorldSession::Snapshot> identity = startup.worlds.snapshot(game);
         if (!connection || !identity)
@@ -309,12 +304,14 @@ Json BuildingFeature::build(Startup& startup, const cJSON& arguments) {
             std::lock_guard lock(mutex);
             if (blueprint != source || expected != std::to_string(revision))
                 throw Error("building_revision", "建筑文件已变化");
-            if (playback.busy() || commands.busy() || streamingBuild.active || mapMaker.active() ||
+            if (playback.busy() || commands.busy() || streamingBuild.active || commandWriter.active() || mapMaker.active() ||
                 undoCapture.state == UndoCapture::State::Capturing)
                 throw Error("building_busy", "已有建筑操作正在执行");
             eraseResumeCheckpoint();
             undoCapture = UndoCapture{};
             clearStreamingBuildLocked();
+            lastImportTotalBlocks = streamPlan->totalBlocks();
+            if (cmdPlan) commandWriter.arm(std::move(*cmdPlan)); else commandWriter.reset();
             if (mapPlan) mapMaker.arm(std::move(*mapPlan)); else mapMaker.reset();
             executionRevision = revision;
             executionKind = "build";
@@ -412,35 +409,6 @@ void BuildingFeature::receive(BuildingCommands::Scope scope, std::string_view bo
     persistResumeCheckpoint();
 }
 
-bool BuildingFeature::sendImportControl(Startup& startup, void* game,
-    const std::optional<BuildingCommands::Scope>& scope, bool admitted, uint64_t worldRev,
-    const std::optional<uint64_t>& connection, std::span<const std::string> batch) {
-    if (!admitted || !startup.inventoryPort.native.hasSender()) return false;
-    const std::optional<WorldSession::Snapshot> identity = startup.worlds.snapshot(game);
-    if (!identity) return false;
-    uint64_t seq = 0;
-    {
-        std::lock_guard lock(mutex);
-        seq = ++controlCommandSequence;
-    }
-    const std::string uuid = std::string(net::buildingUuidPrefix) + "ctrl_" + std::to_string(seq);
-    return startup.buildingRpc.send(identity->player, batch, uuid,
-        [&](size_t, const std::function<void()>& transmit) {
-            bool sent = false;
-            try {
-                startup.authentication.publishResources(scope->authorization, [&] {
-                    if (!startup.visibleWorld || startup.worlds.revision() != worldRev ||
-                        startup.worlds.connectionGeneration(worldRev) != connection) return;
-                    transmit();
-                    sent = true;
-                });
-            } catch (const Error& error) {
-                if (error.code != "auth_required" && error.code != "auth_capability" && error.code != "auth_changed") throw;
-            }
-            return sent;
-        });
-}
-
 void BuildingFeature::advanceIdleExecution(Startup& startup, void* game,
     const std::optional<BuildingCommands::Scope>& scope, bool admitted, uint64_t worldRev,
     const std::optional<uint64_t>& connection) {
@@ -454,8 +422,11 @@ void BuildingFeature::advanceIdleExecution(Startup& startup, void* game,
         const BuildingCommands::Status cmdSt = commands.status();
         const bool streamRunning = streamingBuild.active && streamingBuild.plan != nullptr;
         if (!streamRunning) {
-            if (cmdSt.state == BuildingCommands::State::Complete && admitted && mapMaker.armed()) mapMaker.begin();
-            if (importFeedbackMuted && !mapMaker.active()) {
+            if (cmdSt.state == BuildingCommands::State::Complete && admitted) {
+                if (commandWriter.armed()) commandWriter.begin();
+                else if (!commandWriter.active() && mapMaker.armed()) mapMaker.begin();
+            }
+            if (importFeedbackMuted && !commandWriter.active() && !mapMaker.active()) {
                 importFeedbackMuted = false;
                 if (cmdSt.state != BuildingCommands::State::Complete) pendingImportCleanup = true;
             }
@@ -463,6 +434,7 @@ void BuildingFeature::advanceIdleExecution(Startup& startup, void* game,
         } else if (cmdSt.state != BuildingCommands::State::Complete || !admitted) {
             prefetched = std::move(streamingBuild.prefetched);
             clearStreamingBuildLocked();
+            commandWriter.cancel();
             mapMaker.cancel(&startup);
             if (importFeedbackMuted) {
                 importFeedbackMuted = false;
@@ -480,8 +452,9 @@ void BuildingFeature::advanceIdleExecution(Startup& startup, void* game,
                 streamingBuild.lastFinished = true;
                 streamingBuild.lastTotalBlocks = doneTotal;
                 streamingBuild.lastRegionCount = doneRegions;
-                if (mapMaker.armed()) mapMaker.begin();
-                importFeedbackMuted = mapMaker.active();
+                if (commandWriter.armed()) commandWriter.begin();
+                else if (mapMaker.armed()) mapMaker.begin();
+                importFeedbackMuted = commandWriter.active() || mapMaker.active();
                 pendingImportCleanup = false;
             } else {
                 plan = streamingBuild.plan;
@@ -529,6 +502,7 @@ void BuildingFeature::advanceExecution(Startup& startup, void* game) {
     const bool admitted = scope && startup.visibleWorld;
 
     if (!commands.busy()) {
+        if (commandWriter.active()) { commandWriter.tick(startup, game, scope, admitted, worldRev, connection); return; }
         if (mapMaker.active()) { mapMaker.tick(startup, game, scope, admitted, worldRev, connection); return; }
         advanceIdleExecution(startup, game, scope, admitted, worldRev, connection);
         return;
@@ -540,7 +514,7 @@ void BuildingFeature::advanceExecution(Startup& startup, void* game) {
         needMute = pendingImportMute;
     }
     if (needMute) {
-        static const std::array<std::string, 1> kMuteCmd{"/gamerule sendcommandfeedback false"};
+        static const std::array<std::string, 2> kMuteCmd{"/gamerule sendcommandfeedback false", "/gamemode c @s"};
         if (sendImportControl(startup, game, scope, admitted, worldRev, connection, kMuteCmd)) {
             std::lock_guard lock(mutex);
             pendingImportMute = false;
@@ -557,6 +531,29 @@ void BuildingFeature::advanceExecution(Startup& startup, void* game) {
     if (!startup.inventoryPort.native.hasSender()) return;
     const std::optional<WorldSession::Snapshot> identity = startup.worlds.snapshot(game);
     if (!identity) return;
+    void* client = startup.clients.primary(game);
+    const auto chunkReady = [&](const BuildingCommands::ChunkBarrier& barrier) {
+        if (barrier.hasTeleport && startup.playerEnvironment.ready(PlayerEnvironment::Kind::Spatial)) {
+            try {
+                const PlayerEnvironment::Position pos = startup.playerEnvironment.playerPosition(identity->player);
+                const float dx = pos.point[0] - (static_cast<float>(barrier.tpX) + 0.5f);
+                const float dz = pos.point[2] - (static_cast<float>(barrier.tpZ) + 0.5f);
+                if (dx * dx + dz * dz > 16.0f) return false;
+            } catch (const Error&) { return false; }
+        }
+        if (!client || !startup.playerEnvironment.ready(PlayerEnvironment::Kind::Blocks)) return true;
+        constexpr int32_t halfSpan = (building::StreamingImport::regionSpanChunks * 16) / 2;
+        int32_t minX = barrier.hasTeleport ? barrier.tpX - halfSpan : barrier.minX;
+        int32_t maxX = barrier.hasTeleport ? barrier.tpX + halfSpan : barrier.maxX;
+        int32_t minZ = barrier.hasTeleport ? barrier.tpZ - halfSpan : barrier.minZ;
+        int32_t maxZ = barrier.hasTeleport ? barrier.tpZ + halfSpan : barrier.maxZ;
+        if (barrier.hasBounds && barrier.hasTeleport) {
+            minX = std::max(barrier.minX, minX); maxX = std::min(barrier.maxX, maxX);
+            minZ = std::max(barrier.minZ, minZ); maxZ = std::min(barrier.maxZ, maxZ);
+        }
+        const int32_t probeY = barrier.hasBounds ? barrier.probeY : barrier.tpY;
+        return startup.playerEnvironment.regionChunksLoaded(identity->player, client, minX, minZ, maxX, maxZ, probeY);
+    };
     const auto transmitAuthorized = [&](size_t count, const std::function<bool(size_t)>& arm,
                                         const std::function<void()>& transmit) {
         bool armed = false;
@@ -580,7 +577,7 @@ void BuildingFeature::advanceExecution(Startup& startup, void* game) {
             [&](size_t count, const std::function<void()>& transmit) {
                 return transmitAuthorized(count, arm, transmit);
             });
-    });
+    }, chunkReady);
     persistResumeCheckpoint();
 }
 

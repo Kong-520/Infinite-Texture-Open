@@ -35,6 +35,12 @@ public:
     };
     std::optional<SelectedStack> selectedStack(void* player, bool (*supports)(std::string_view)) const;
     std::optional<atlas::HeldMap> heldMap(void* player) const;
+    struct MapStackInfo {
+        int64_t mapUuid = -1;
+        std::string displayName;
+    };
+    std::optional<MapStackInfo> stackMapInfo(const void* stack) const;
+    std::optional<int> findRenamedMapSlot(void* player, int64_t expectedMapUuid, std::string_view expectedName) const;
     using ShulkerIconCapture = std::function<uint64_t(const void*, const std::string&,
         const std::vector<std::pair<int, int>>&)>;
     Json inspectHeldItem(void* player) const;

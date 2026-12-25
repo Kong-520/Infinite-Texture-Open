@@ -35,6 +35,9 @@ public:
     struct EntityBounds { std::array<float, 3> minimum, maximum; };
     struct Locomotion { bool onGround, sprinting, gliding; };
     Position playerPosition(void* player) const;
+    std::optional<std::string> readBlockName(void* player, void* client, BlockPos target) const;
+    bool regionChunksLoaded(void* player, void* client, int32_t minX, int32_t minZ,
+        int32_t maxX, int32_t maxZ, int32_t probeY) const;
     Locomotion locomotion(void* player) const;
     std::optional<float> ambientTemperature(void* player, void* client) const;
     void trackPlayer(void* player, uint64_t revision, const Position& position);

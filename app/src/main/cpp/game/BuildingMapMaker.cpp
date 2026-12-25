@@ -1,8 +1,9 @@
 #include "BuildingMapMaker.h"
 #include "Startup.h"
-#include "services/ChestDiscovery.h"
 #include "platform/net/BuildingRpc.h"
+#include "services/ChestDiscovery.h"
 #include <algorithm>
+#include <android/log.h>
 #include <cctype>
 #include <cmath>
 
@@ -14,12 +15,17 @@ constexpr int32_t mapGridOffset = 64;
 constexpr size_t slotsPerChest = 27;
 constexpr int32_t chestExteriorMargin = 2;
 constexpr int32_t chestSpacingZ = 2;
-constexpr int32_t tileHoverOffsetY = 16;
-constexpr std::chrono::milliseconds chestPlaceSettle{650};
-constexpr std::chrono::milliseconds tileLoadSettle{1100};
+constexpr int32_t tileHoverOffsetY = 2;
+constexpr std::chrono::milliseconds buildSiteSettle{400};
+constexpr std::chrono::milliseconds platformSettle{450};
+constexpr std::chrono::milliseconds containerBlockSettle{300};
+constexpr std::chrono::milliseconds tileLoadSettle{900};
 constexpr std::chrono::milliseconds mapRenderHold{3500};
-constexpr std::chrono::milliseconds chestTravelSettle{550};
+constexpr std::chrono::milliseconds anvilArriveSettle{500};
 constexpr std::chrono::seconds stepTimeout{12};
+constexpr std::chrono::seconds teleportTimeout{30};
+constexpr std::chrono::seconds buildSiteTimeout{180};
+constexpr std::chrono::seconds teleportRetry{10};
 
 int32_t floorDiv(int32_t a, int32_t b) {
     int32_t q = a / b;
@@ -63,7 +69,6 @@ InventoryScan scanPlayerInventory(const cJSON* snapshot) {
     std::array<bool, 9> hotbarOccupied{};
     for (const cJSON* entry = items->child; entry; entry = entry->next) {
         const cJSON* slotField = cJSON_GetObjectItemCaseSensitive(entry, "slot");
-        // InventoryReader::item emits the canonical item identifier under "id".
         const cJSON* idField = cJSON_GetObjectItemCaseSensitive(entry, "id");
         const cJSON* countField = cJSON_GetObjectItemCaseSensitive(entry, "count");
         if (!cJSON_IsNumber(slotField) || !cJSON_IsString(idField) || !cJSON_IsNumber(countField)) continue;
@@ -89,61 +94,7 @@ InventoryScan scanPlayerInventory(const cJSON* snapshot) {
     return result;
 }
 
-static bool isWaitingForSender(const PlayerActions::Result& state) {
-    return state.state == PlayerActions::State::Rejected && state.reason != nullptr &&
-        std::string_view(state.reason) == "player_action_sender_unavailable";
-}
-
 } // namespace
-
-bool BuildingMapMaker::submitOpenChest(Startup& startup, void* player, uint64_t worldRev,
-    const std::array<int32_t, 3>& chestPos, PlayerActions::Handle& out) {
-    const uint8_t selected = startup.inventoryReader.selectedHotbar(player);
-    const auto held = startup.inventoryReader.transactionSlot(player,
-        {InventoryTransactions::Position::playerInventory, selected});
-    if (!held) return false;
-    PlayerActions::Request req{worldRev, PlayerActions::Kind::Place};
-    req.targeting = PlayerActions::Targeting::ExplicitBlock;
-    req.block = PlayerActions::Block{chestPos[0], chestPos[1], chestPos[2], 1};
-    req.held = PlayerActions::Request::HeldStack{selected, held->stackId};
-    out = startup.playerActions.submit(std::move(req));
-    return true;
-}
-
-BuildingMapMaker::EquipResult BuildingMapMaker::enqueueEquipToHotbar(Startup& startup, void* player,
-    const InventoryTransactions::Session& invSession, int sourceSlot, int firstEmptyHotbarSlot) {
-    if (sourceSlot < 9) {
-        const uint8_t targetHotbar = static_cast<uint8_t>(sourceSlot);
-        if (startup.inventoryReader.selectedHotbar(player) == targetHotbar) {
-            return {EquipStep::Ready, std::nullopt, sourceSlot};
-        }
-        // Match NativeHotbarSelection's current userSequence so valid selections are not refused as superseded.
-        const auto enq = startup.inventoryTransactions.enqueue(
-            invSession, InventoryTransactions::Owner::Building,
-            InventoryTransactions::Select{targetHotbar, startup.hotbarSelection.userSequence()});
-        if (enq.admission != InventoryTransactions::Admission::Queued || !enq.ticket) return {};
-        return {EquipStep::Queued, *enq.ticket, sourceSlot};
-    }
-    const uint8_t selected = startup.inventoryReader.selectedHotbar(player);
-    uint16_t dstHotbar = firstEmptyHotbarSlot >= 0 ? static_cast<uint16_t>(firstEmptyHotbarSlot) : 0;
-    // WholeMove and Swap reject destination == selectedHotbar; shift to an adjacent hotbar slot.
-    if (dstHotbar == selected) dstHotbar = static_cast<uint16_t>((selected + 1) % 9);
-    const auto src = startup.inventoryReader.transactionSlot(player,
-        {InventoryTransactions::Position::playerInventory, static_cast<uint16_t>(sourceSlot)});
-    const auto dst = startup.inventoryReader.transactionSlot(player,
-        {InventoryTransactions::Position::playerInventory, dstHotbar});
-    if (!src || !dst) return {};
-    const auto kind = dst->count == 0
-        ? InventoryTransactions::Transfer::Kind::WholeMove
-        : InventoryTransactions::Transfer::Kind::Swap;
-    // InventoryTransactions requires quantity == 0 for Swap and source.count for WholeMove.
-    const uint16_t qty = kind == InventoryTransactions::Transfer::Kind::Swap ? 0 : src->count;
-    const auto enq = startup.inventoryTransactions.enqueue(
-        invSession, InventoryTransactions::Owner::Building,
-        InventoryTransactions::Transfer{kind, *src, *dst, qty});
-    if (enq.admission != InventoryTransactions::Admission::Queued || !enq.ticket) return {};
-    return {EquipStep::Queued, *enq.ticket, static_cast<int>(dstHotbar)};
-}
 
 std::array<int32_t, 3> BuildingMapMaker::alignOriginToMapGrid(
     const std::array<int32_t, 3>& origin,
@@ -184,6 +135,10 @@ void BuildingMapMaker::arm(Plan nextPlan) {
     errorText.clear();
     invTicket.reset();
     actionHandle.reset();
+    filledMapSlot = -1;
+    currentMapUuid = -1;
+    arrivedReady = false;
+    containerRetried = false;
     feedbackMutedByMaker = false;
     if (containerArmed) { pendingRetire = true; containerArmed = false; }
 }
@@ -191,9 +146,11 @@ void BuildingMapMaker::arm(Plan nextPlan) {
 bool BuildingMapMaker::begin() {
     std::lock_guard lock(mutex);
     if (phase != Phase::Armed || plan.tiles.empty()) return false;
-    phase = Phase::PrepareChest;
+    phase = Phase::TeleportBuildSite;
     cursor = 0;
     errorText.clear();
+    arrivedReady = false;
+    containerRetried = false;
     return true;
 }
 
@@ -203,7 +160,6 @@ void BuildingMapMaker::cancel(Startup* startup) {
     actionHandle.reset();
     if (startup && invTicket) startup->inventoryTransactions.cancel(*invTicket);
     invTicket.reset();
-    // ContainerScenes::retire asserts GameUpdate::active(); defer retirement to the next tick.
     if (containerArmed) { pendingRetire = true; containerArmed = false; }
     feedbackMutedByMaker = false;
     phase = Phase::Idle;
@@ -245,9 +201,19 @@ std::array<int32_t, 3> BuildingMapMaker::chestPositionFor(size_t tileIndex) cons
     return {x, y, z};
 }
 
-std::array<int32_t, 3> BuildingMapMaker::standPositionFor(size_t tileIndex) const {
-    const auto chest = chestPositionFor(tileIndex);
-    return {chest[0] - 2, chest[1], chest[2]};
+std::array<int32_t, 3> BuildingMapMaker::anvilPosition() const {
+    const std::array<int32_t, 3> chest0 = chestPositionFor(0);
+    return {chest0[0], chest0[1], chest0[2] - 1};
+}
+
+std::array<int32_t, 3> BuildingMapMaker::anvilStandPosition() const {
+    const std::array<int32_t, 3> chest0 = chestPositionFor(0);
+    return {chest0[0] - 1, chest0[1], chest0[2]};
+}
+
+std::array<int32_t, 3> BuildingMapMaker::chestStandPositionFor(size_t tileIndex) const {
+    const std::array<int32_t, 3> chest = chestPositionFor(tileIndex);
+    return {chest[0] - 1, chest[1], chest[2]};
 }
 
 bool BuildingMapMaker::sendCommands(Startup& startup, void* player, uint64_t worldRev,
@@ -273,6 +239,9 @@ bool BuildingMapMaker::sendCommands(Startup& startup, void* player, uint64_t wor
 }
 
 void BuildingMapMaker::failLocked(Startup* startup, std::string reason) {
+    __android_log_print(ANDROID_LOG_WARN, "InfiniteMapMaker",
+        "failed tile=%zu/%zu phase=%u reason=%s",
+        cursor + 1, plan.tiles.size(), static_cast<unsigned>(phase), reason.c_str());
     if (actionHandle) actionHandle->cancel();
     actionHandle.reset();
     if (startup && invTicket) startup->inventoryTransactions.cancel(*invTicket);
@@ -310,33 +279,101 @@ void BuildingMapMaker::tick(Startup& startup, void* game,
     const InventoryTransactions::Session invSession{worldRev, *connection};
 
     switch (phase) {
-    case Phase::PrepareChest: {
-        if (cursor % slotsPerChest != 0) {
-            phase = Phase::TeleportTile;
+    case Phase::TeleportBuildSite: {
+        if (!startup.containerScenes.ready() || !startup.nativeBlockUse.ready() ||
+            !startup.inventoryReader.inspectionReady() || !startup.inventoryPort.native.ready()) {
+            failLocked(&startup, "静默铁砧与存箱原生入口未就绪");
             return;
         }
-        const auto chest = chestPositionFor(cursor);
-        const auto anvil = anvilPositionFor(cursor);
-        const auto stand = standPositionFor(cursor);
+        if (cursor % slotsPerChest != 0) { phase = Phase::TeleportTile; return; }
+        const std::array<int32_t, 3> stand = chestStandPositionFor(cursor);
         std::vector<std::string> cmds;
-        if (!feedbackMutedByMaker) cmds.push_back("/gamerule sendcommandfeedback false");
-        cmds.push_back("/tp @s " + std::to_string(stand[0]) + " " + std::to_string(stand[1]) + " " + std::to_string(stand[2]));
-        cmds.push_back("/fill " + std::to_string(stand[0]) + " " + std::to_string(chest[1] - 1) + " " + std::to_string(anvil[2]) +
-            " " + std::to_string(chest[0]) + " " + std::to_string(chest[1] - 1) + " " + std::to_string(chest[2]) + " stone");
-        cmds.push_back("/setblock " + std::to_string(chest[0]) + " " + std::to_string(chest[1]) + " " + std::to_string(chest[2]) + " chest");
-        cmds.push_back("/setblock " + std::to_string(anvil[0]) + " " + std::to_string(anvil[1]) + " " + std::to_string(anvil[2]) + " anvil");
+        if (!feedbackMutedByMaker) {
+            cmds.push_back("/gamerule sendcommandfeedback false");
+            cmds.push_back("/gamemode c @s");
+        }
+        cmds.push_back(tpCenteredCommand(stand));
         if (!sendCommands(startup, player, worldRev, connection, plan.authorization, cmds)) return;
         feedbackMutedByMaker = true;
-        waitUntil = now + chestPlaceSettle;
-        phase = Phase::WaitChestPlaced;
+        arrivedReady = false;
+        retryAt = now + teleportRetry;
+        deadline = now + buildSiteTimeout;
+        phase = Phase::WaitBuildSite;
         return;
     }
-    case Phase::WaitChestPlaced: if (now >= waitUntil) phase = Phase::TeleportTile; return;
+    case Phase::WaitBuildSite: {
+        const std::array<int32_t, 3> stand = chestStandPositionFor(cursor);
+        const std::array<int32_t, 3> floorCell{stand[0], stand[1] - 1, stand[2]};
+        if (!arrivedReady) {
+            const bool near = playerNear(startup, player, stand, 2.0f);
+            if (near && blockMatches(startup, player, client, floorCell, "")) {
+                arrivedReady = true;
+                waitUntil = now + buildSiteSettle;
+            } else if (!near && now >= retryAt && now < deadline) {
+                const std::array<std::string, 1> tp{tpCenteredCommand(stand)};
+                if (sendCommands(startup, player, worldRev, connection, plan.authorization, tp))
+                    retryAt = now + teleportRetry;
+            } else if (now >= deadline) {
+                failLocked(&startup, "传送至箱子建造平台超时");
+            }
+            return;
+        }
+        if (now >= waitUntil) phase = Phase::PlacePlatform;
+        return;
+    }
+    case Phase::PlacePlatform: {
+        const std::array<int32_t, 3> chest = chestPositionFor(cursor);
+        const std::array<int32_t, 3> stand = chestStandPositionFor(cursor);
+        const int32_t minX = stand[0] - 1;
+        const int32_t minZ = cursor == 0 ? chest[2] - 1 : chest[2];
+        const std::array<std::string, 2> cmds{
+            "/fill " + std::to_string(minX) + " " + std::to_string(chest[1] - 1) + " " + std::to_string(minZ) +
+                " " + std::to_string(chest[0]) + " " + std::to_string(chest[1] - 1) + " " + std::to_string(chest[2]) + " stone",
+            "/fill " + std::to_string(minX) + " " + std::to_string(chest[1]) + " " + std::to_string(minZ) +
+                " " + std::to_string(chest[0]) + " " + std::to_string(chest[1] + 1) + " " + std::to_string(chest[2]) + " air"
+        };
+        if (!sendCommands(startup, player, worldRev, connection, plan.authorization, cmds)) return;
+        waitUntil = now + platformSettle;
+        phase = Phase::WaitPlatform;
+        return;
+    }
+    case Phase::WaitPlatform: if (now >= waitUntil) { containerRetried = false; phase = Phase::PlaceContainers; } return;
+    case Phase::PlaceContainers: {
+        const std::array<int32_t, 3> chest = chestPositionFor(cursor);
+        std::vector<std::string> cmds;
+        cmds.push_back("/setblock " + std::to_string(chest[0]) + " " + std::to_string(chest[1]) + " " + std::to_string(chest[2]) + " chest");
+        if (cursor == 0) {
+            const std::array<int32_t, 3> anvil = anvilPosition();
+            cmds.push_back("/setblock " + std::to_string(anvil[0]) + " " + std::to_string(anvil[1]) + " " + std::to_string(anvil[2]) + " anvil");
+        }
+        if (!sendCommands(startup, player, worldRev, connection, plan.authorization, cmds)) return;
+        arrivedReady = false;
+        retryAt = now + std::chrono::seconds(3);
+        deadline = now + stepTimeout;
+        phase = Phase::WaitContainersPlaced;
+        return;
+    }
+    case Phase::WaitContainersPlaced: {
+        const bool chestReady = blockMatches(startup, player, client, chestPositionFor(cursor), "chest");
+        const bool anvilReady = cursor != 0 || blockMatches(startup, player, client, anvilPosition(), "anvil");
+        if (!arrivedReady) {
+            if (chestReady && anvilReady) {
+                arrivedReady = true;
+                waitUntil = now + containerBlockSettle;
+            } else if (!containerRetried && now >= retryAt) {
+                containerRetried = true;
+                phase = Phase::PlaceContainers;
+            } else if (now >= deadline) {
+                failLocked(&startup, "未能确认存图箱子或铁砧放置成功");
+            }
+            return;
+        }
+        if (now >= waitUntil) phase = Phase::TeleportTile;
+        return;
+    }
     case Phase::TeleportTile: {
         const Tile& tile = plan.tiles[cursor];
-        const int32_t tx = tile.col * mapTileSize;
-        const int32_t ty = plan.maxY + tileHoverOffsetY;
-        const int32_t tz = tile.row * mapTileSize;
+        const std::array<int32_t, 3> target{tile.col * mapTileSize, plan.maxY + tileHoverOffsetY, tile.row * mapTileSize};
         const Json inv = startup.inventoryReader.capture(player);
         const InventoryScan scan = scanPlayerInventory(inv.get());
         if (scan.emptyMapSlot < 0 && scan.occupiedSlots >= 36) {
@@ -344,26 +381,46 @@ void BuildingMapMaker::tick(Startup& startup, void* game,
             return;
         }
         std::vector<std::string> cmds;
-        cmds.push_back("/tp @s " + std::to_string(tx) + " " + std::to_string(ty) + " " + std::to_string(tz));
+        cmds.push_back(tpCenteredCommand(target));
         if (scan.emptyMapSlot < 0) cmds.push_back("/give @s minecraft:empty_map 1");
         if (!sendCommands(startup, player, worldRev, connection, plan.authorization, cmds)) return;
-        waitUntil = now + tileLoadSettle;
-        deadline = waitUntil + stepTimeout;
+        arrivedReady = false;
+        currentMapUuid = -1;
+        retryAt = now + teleportRetry;
+        deadline = now + teleportTimeout;
         phase = Phase::WaitTileLoad;
         return;
     }
-    case Phase::WaitTileLoad: if (now >= waitUntil) phase = Phase::EquipEmptyMap; return;
+    case Phase::WaitTileLoad: {
+        const Tile& tile = plan.tiles[cursor];
+        const std::array<int32_t, 3> target{tile.col * mapTileSize, plan.maxY + tileHoverOffsetY, tile.row * mapTileSize};
+        if (!arrivedReady) {
+            if (playerNear(startup, player, target, 3.0f)) {
+                arrivedReady = true;
+                waitUntil = now + tileLoadSettle;
+            } else if (now >= retryAt && now < deadline) {
+                const std::array<std::string, 1> tp{tpCenteredCommand(target)};
+                if (sendCommands(startup, player, worldRev, connection, plan.authorization, tp))
+                    retryAt = now + teleportRetry;
+            } else if (now >= deadline) {
+                failLocked(&startup, "传送至图格中心超时");
+            }
+            return;
+        }
+        if (now >= waitUntil) { deadline = now + stepTimeout; phase = Phase::EquipEmptyMap; }
+        return;
+    }
     case Phase::EquipEmptyMap: {
         const Json inv = startup.inventoryReader.capture(player);
         const InventoryScan scan = scanPlayerInventory(inv.get());
         if (scan.emptyMapSlot < 0) {
-            // Server /give inventory sync can arrive after tileLoadSettle; poll until stepTimeout.
             if (now >= deadline) failLocked(&startup, "背包中未找到空白地图（empty_map）");
             return;
         }
         const EquipResult equip = enqueueEquipToHotbar(startup, player, invSession, scan.emptyMapSlot, scan.firstEmptyHotbarSlot);
         if (equip.step == EquipStep::Ready) {
             filledCountsBefore = scan.filledPerSlot;
+            deadline = now + stepTimeout;
             phase = Phase::UseEmptyMap;
             return;
         }
@@ -377,15 +434,15 @@ void BuildingMapMaker::tick(Startup& startup, void* game,
         return;
     }
     case Phase::WaitEquip:
-    case Phase::WaitHoldEquip: {
-        const Phase retryPhase = phase == Phase::WaitEquip ? Phase::EquipEmptyMap : Phase::HoldFilledMapEquip;
-        const std::string label = phase == Phase::WaitEquip ? "切换空白地图" : "手持已绘制地图";
+    case Phase::WaitHoldEquip:
+    case Phase::WaitRenamedEquip: {
+        const Phase retryPhase = phase == Phase::WaitEquip ? Phase::EquipEmptyMap
+            : (phase == Phase::WaitHoldEquip ? Phase::HoldFilledMapEquip : Phase::EquipRenamedMap);
+        const std::string label = phase == Phase::WaitEquip ? "切换空白地图"
+            : (phase == Phase::WaitHoldEquip ? "手持已绘制地图" : "切出已改名地图");
         if (!invTicket) { phase = retryPhase; return; }
         const auto res = startup.inventoryTransactions.takeResult(*invTicket);
-        if (!res) {
-            if (now >= deadline) failLocked(&startup, label + "超时");
-            return;
-        }
+        if (!res) { if (now >= deadline) failLocked(&startup, label + "超时"); return; }
         invTicket.reset();
         if (res->state != InventoryTransactions::State::Confirmed && !(res->error == "hotbar_selection_superseded" && now < deadline)) {
             failLocked(&startup, label + "失败：" + res->error);
@@ -398,7 +455,7 @@ void BuildingMapMaker::tick(Startup& startup, void* game,
         const uint8_t selected = startup.inventoryReader.selectedHotbar(player);
         const auto held = startup.inventoryReader.transactionSlot(player,
             {InventoryTransactions::Position::playerInventory, selected});
-        if (!held || !startup.nativeBlockUse.ready() || !startup.nativeBlockUse.useAir(player, selected, held->stackId)) {
+        if (!held || !startup.nativeBlockUse.useAir(player, selected, held->stackId)) {
             if (now >= deadline) failLocked(&startup, "发送使用空白地图请求超时");
             return;
         }
@@ -422,7 +479,6 @@ void BuildingMapMaker::tick(Startup& startup, void* game,
         return;
     }
     case Phase::HoldFilledMapEquip: {
-        // Bedrock only paints a filled_map while it is actively held in hand; equip it before counting mapRenderHold.
         const Json inv = startup.inventoryReader.capture(player);
         const InventoryScan scan = scanPlayerInventory(inv.get());
         const EquipResult equip = enqueueEquipToHotbar(startup, player, invSession, filledMapSlot, scan.firstEmptyHotbarSlot);
@@ -432,7 +488,7 @@ void BuildingMapMaker::tick(Startup& startup, void* game,
             return;
         }
         if (equip.step != EquipStep::Queued) {
-            if (now >= deadline) failLocked(&startup, "切换空白地图请求未能入队");
+            if (now >= deadline) failLocked(&startup, "切换已绘制地图请求未能入队");
             return;
         }
         filledMapSlot = equip.nextSlot;
@@ -441,26 +497,41 @@ void BuildingMapMaker::tick(Startup& startup, void* game,
         phase = Phase::WaitHoldEquip;
         return;
     }
-    case Phase::HoldFilledMap: if (now >= waitUntil) phase = Phase::TeleportChest; return;
-    case Phase::TeleportChest: {
-        const auto stand = standPositionFor(cursor);
-        // Ensure 1 XP level per tile so anvil rename succeeds in Survival as well as Creative.
-        const std::array<std::string, 2> cmds{
-            "/tp @s " + std::to_string(stand[0]) + " " + std::to_string(stand[1]) + " " + std::to_string(stand[2]),
-            "/xp 1L @s"
-        };
-        if (!sendCommands(startup, player, worldRev, connection, plan.authorization, cmds)) return;
-        waitUntil = now + chestTravelSettle;
-        phase = Phase::WaitAtChest;
+    case Phase::HoldFilledMap: {
+        if (currentMapUuid == -1) {
+            if (const std::optional<atlas::HeldMap> held = startup.inventoryReader.heldMap(player))
+                currentMapUuid = held->id;
+        }
+        if (now >= waitUntil) phase = Phase::TeleportAnvil;
         return;
     }
-    case Phase::WaitAtChest:
-        if (now >= waitUntil) {
-            deadline = now + stepTimeout;
-            phase = Phase::OpenAnvil;
-        }
+    case Phase::TeleportAnvil: {
+        const std::array<std::string, 2> cmds{tpCenteredCommand(anvilStandPosition()), "/xp 1L @s"};
+        if (!sendCommands(startup, player, worldRev, connection, plan.authorization, cmds)) return;
+        arrivedReady = false;
+        retryAt = now + teleportRetry;
+        deadline = now + teleportTimeout;
+        phase = Phase::WaitAtAnvil;
         return;
-
+    }
+    case Phase::WaitAtAnvil: {
+        if (!arrivedReady) {
+            const bool near = playerNear(startup, player, anvilStandPosition(), 2.0f);
+            if (near && blockMatches(startup, player, client, anvilPosition(), "anvil")) {
+                arrivedReady = true;
+                waitUntil = now + anvilArriveSettle;
+            } else if (!near && now >= retryAt && now < deadline) {
+                const std::array<std::string, 1> tp{tpCenteredCommand(anvilStandPosition())};
+                if (sendCommands(startup, player, worldRev, connection, plan.authorization, tp))
+                    retryAt = now + teleportRetry;
+            } else if (now >= deadline) {
+                failLocked(&startup, "传送至铁砧位置或加载铁砧超时");
+            }
+            return;
+        }
+        if (now >= waitUntil) { deadline = now + stepTimeout; phase = Phase::OpenAnvil; }
+        return;
+    }
     case Phase::OpenAnvil:
     case Phase::WaitAnvilOpen:
     case Phase::PutAnvilMap:
@@ -471,125 +542,21 @@ void BuildingMapMaker::tick(Startup& startup, void* game,
     case Phase::WaitAnvilResult:
     case Phase::CloseAnvil:
     case Phase::WaitAnvilClosed:
+    case Phase::WaitAnvilToChest:
         tickAnvil(startup, player, worldRev, now);
         return;
 
-    case Phase::OpenChest: {
-        const auto chestPos = chestPositionFor(cursor);
-        if (const auto open = startup.inventoryPort.container(worldRev)) {
-            if (open->position == chestPos) { phase = Phase::StoreMap; return; }
-            if (now >= deadline) failLocked(&startup, "已有其他容器窗口打开");
-            return;
-        }
-        const chest::Location loc{chestPos, std::nullopt};
-        if (!startup.containerScenes.arm(worldRev, loc, player, startup.inventoryPort)) return;
-        containerArmed = true;
-        if (!submitOpenChest(startup, player, worldRev, chestPos, actionHandle)) {
-            startup.containerScenes.retire(false);
-            containerArmed = false;
-            return;
-        }
-        deadline = now + stepTimeout;
-        phase = Phase::WaitChestOpen;
+    case Phase::EquipRenamedMap:
+    case Phase::TeleportChest:
+    case Phase::WaitAtChest:
+    case Phase::OpenChest:
+    case Phase::WaitChestOpen:
+    case Phase::StoreMap:
+    case Phase::WaitStoreConfirm:
+    case Phase::CloseChest:
+    case Phase::WaitChestClosed:
+        tickChestStorage(startup, client, player, worldRev, connection, invSession, now);
         return;
-    }
-    case Phase::WaitChestOpen: {
-        const auto chestPos = chestPositionFor(cursor);
-        const auto open = startup.inventoryPort.container(worldRev);
-        if (open && open->position == chestPos) { actionHandle.reset(); phase = Phase::StoreMap; return; }
-        if (actionHandle) {
-            const PlayerActions::Result state = actionHandle->status();
-            // PacketSender is only captured on 20 TPS ticks; resubmit after quiet render frames.
-            if (isWaitingForSender(state) && now < deadline) {
-                submitOpenChest(startup, player, worldRev, chestPos, actionHandle);
-                return;
-            }
-            const bool done = state.state == PlayerActions::State::Rejected || state.state == PlayerActions::State::Cancelled;
-            if (done && now >= deadline) { failLocked(&startup, "静默打开存图箱子失败"); return; }
-        }
-        if (now >= deadline) failLocked(&startup, "打开存图箱子超时");
-        return;
-    }
-    case Phase::StoreMap: {
-        const auto open = startup.inventoryPort.container(worldRev);
-        if (!open || open->position != chestPositionFor(cursor)) { failLocked(&startup, "存图箱子窗口已关闭"); return; }
-        if (filledMapSlot < 0 || filledMapSlot >= 36) { failLocked(&startup, "地图槽位索引无效"); return; }
-        std::optional<InventoryTransactions::Slot> dstSlot;
-        const uint16_t preferred = static_cast<uint16_t>(cursor % slotsPerChest);
-        const bool visited = startup.inventoryPort.visitContainer(player, worldRev, *open,
-            [&](const ContainerReader::Borrowed& model) {
-                if (preferred < model.capacity) {
-                    const auto slot = startup.inventoryReader.transactionStack(model.slot(preferred), {open->opening, preferred});
-                    if (slot && slot->count == 0) { dstSlot = slot; return; }
-                }
-                for (uint16_t i = 0; i < model.capacity; ++i) {
-                    const auto slot = startup.inventoryReader.transactionStack(model.slot(i), {open->opening, i});
-                    if (slot && slot->count == 0) { dstSlot = slot; return; }
-                }
-            });
-        if (!visited || !dstSlot) { failLocked(&startup, "存图箱子已满或无法读取槽位"); return; }
-        const auto srcSlot = startup.inventoryReader.transactionSlot(player,
-            {InventoryTransactions::Position::playerInventory, static_cast<uint16_t>(filledMapSlot)});
-        if (!srcSlot || srcSlot->count == 0) { failLocked(&startup, "背包中找不到待存入的地图物品"); return; }
-        const auto enq = startup.inventoryTransactions.enqueue(
-            invSession, InventoryTransactions::Owner::Building,
-            InventoryTransactions::Transfer{InventoryTransactions::Transfer::Kind::Move, *srcSlot, *dstSlot, srcSlot->count});
-        if (enq.admission != InventoryTransactions::Admission::Queued || !enq.ticket) {
-            if (now >= deadline) failLocked(&startup, "存入地图事务入队失败");
-            return;
-        }
-        invTicket = *enq.ticket;
-        deadline = now + stepTimeout;
-        phase = Phase::WaitStoreConfirm;
-        return;
-    }
-    case Phase::WaitStoreConfirm: {
-        if (!invTicket) { phase = Phase::CloseChest; return; }
-        const auto res = startup.inventoryTransactions.takeResult(*invTicket);
-        if (!res) {
-            if (now >= deadline) failLocked(&startup, "存入地图至箱子超时");
-            return;
-        }
-        invTicket.reset();
-        if (res->state != InventoryTransactions::State::Confirmed) {
-            const std::string detail = !res->error.empty() ? res->error
-                : (res->state == InventoryTransactions::State::Ambiguous ? "readback_timeout" : "rejected");
-            failLocked(&startup, "存入地图至箱子失败：" + detail);
-            return;
-        }
-        phase = Phase::CloseChest;
-        return;
-    }
-    case Phase::CloseChest: {
-        if (containerArmed) {
-            startup.containerScenes.retire(true);
-            containerArmed = false;
-        } else {
-            const chest::Location loc{chestPositionFor(cursor), std::nullopt};
-            startup.containerScenes.pop(client, player, loc);
-        }
-        deadline = now + stepTimeout;
-        phase = Phase::WaitChestClosed;
-        return;
-    }
-    case Phase::WaitChestClosed: {
-        if (startup.inventoryPort.container(worldRev)) {
-            if (now >= deadline) failLocked(&startup, "关闭存图箱子超时");
-            return;
-        }
-        ++cursor;
-        if (cursor >= plan.tiles.size()) {
-            if (feedbackMutedByMaker) {
-                static const std::array<std::string, 1> kRestore{"/gamerule sendcommandfeedback true"};
-                sendCommands(startup, player, worldRev, connection, plan.authorization, kRestore);
-                feedbackMutedByMaker = false;
-            }
-            phase = Phase::Complete;
-        } else {
-            phase = Phase::PrepareChest;
-        }
-        return;
-    }
     default:
         return;
     }

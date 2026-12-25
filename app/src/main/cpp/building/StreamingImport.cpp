@@ -45,6 +45,9 @@ void appendTeleportPath(std::vector<std::string>& commands, std::optional<std::p
 }
 constexpr int32_t slabHeight = 16;
 constexpr int64_t maxFillVolume = 32768;
+constexpr int64_t maxTickingAreaChunks = 100;
+constexpr int32_t wholeTickingHaloBlocks = 16;
+constexpr int32_t regionTickingHaloBlocks = 32;
 constexpr size_t phaseCount = static_cast<size_t>(BlockMapper::Phase::DependentAttachment) + 1u;
 
 int32_t floorDiv(int32_t value, int32_t divisor) {
@@ -196,6 +199,22 @@ StreamingImport::StreamingImport(std::shared_ptr<const ChunkedBlueprint> bluepri
     totalBlocks_ = blueprint_->mappedBlocks();
     if (totalBlocks_ == 0 || regions_.empty())
         throw Error("building_empty", "建筑中没有可放置的方块");
+
+    const int32_t minCx = floorDiv(worldLo[0], 16);
+    const int32_t maxCx = floorDiv(worldHi[0], 16);
+    const int32_t minCz = floorDiv(worldLo[2], 16);
+    const int32_t maxCz = floorDiv(worldHi[2], 16);
+    const int64_t chunksX = int64_t{maxCx} - minCx + 1;
+    const int64_t chunksZ = int64_t{maxCz} - minCz + 1;
+    if (chunksX > 0 && chunksZ > 0 && chunksX * chunksZ <= maxTickingAreaChunks) {
+        const bool withHalo = (chunksX + 2) * (chunksZ + 2) <= maxTickingAreaChunks;
+        const int32_t pad = withHalo ? wholeTickingHaloBlocks : 0;
+        const int32_t loX = std::max(-horizontalLimit, worldLo[0] - pad);
+        const int32_t hiX = std::min(horizontalLimit, worldHi[0] + pad);
+        const int32_t loZ = std::max(-horizontalLimit, worldLo[2] - pad);
+        const int32_t hiZ = std::min(horizontalLimit, worldHi[2] + pad);
+        wholeTickingArea_ = std::array<int32_t, 4>{loX, loZ, hiX, hiZ};
+    }
 }
 
 std::vector<std::string> StreamingImport::compileRegion(size_t regionIndex) const {
@@ -270,7 +289,10 @@ std::vector<std::string> StreamingImport::compileRegion(size_t regionIndex) cons
     }
 
     std::vector<std::string> commands;
-    if (regionIndex == 0) commands.push_back("/gamerule sendcommandfeedback false");
+    if (regionIndex == 0) {
+        commands.push_back("/gamerule sendcommandfeedback false");
+        commands.push_back("/gamemode c @s");
+    }
     if (exactMinX > exactMaxX) {
         if (regionIndex + 1 == regions_.size()) {
             commands.push_back("/tickingarea remove infinitecz_build");
@@ -280,10 +302,24 @@ std::vector<std::string> StreamingImport::compileRegion(size_t regionIndex) cons
     }
 
     const int32_t probeY = std::clamp(exactMinY, minimumProbeY, maximumProbeY);
-    const std::string begin = std::to_string(exactMinX) + " " + std::to_string(probeY) + " " + std::to_string(exactMinZ);
-    const std::string end = std::to_string(exactMaxX) + " " + std::to_string(probeY) + " " + std::to_string(exactMaxZ);
-    commands.push_back("/tickingarea remove infinitecz_build");
-    commands.push_back("/tickingarea add " + begin + " " + end + " infinitecz_build true");
+    if (wholeTickingArea_) {
+        if (regionIndex == 0) {
+            const auto& area = *wholeTickingArea_;
+            const std::string begin = std::to_string(area[0]) + " " + std::to_string(probeY) + " " + std::to_string(area[1]);
+            const std::string end = std::to_string(area[2]) + " " + std::to_string(probeY) + " " + std::to_string(area[3]);
+            commands.push_back("/tickingarea remove infinitecz_build");
+            commands.push_back("/tickingarea add " + begin + " " + end + " infinitecz_build true");
+        }
+    } else {
+        const int32_t tickMinX = std::max(-horizontalLimit, exactMinX - regionTickingHaloBlocks);
+        const int32_t tickMaxX = std::min(horizontalLimit, exactMaxX + regionTickingHaloBlocks);
+        const int32_t tickMinZ = std::max(-horizontalLimit, exactMinZ - regionTickingHaloBlocks);
+        const int32_t tickMaxZ = std::min(horizontalLimit, exactMaxZ + regionTickingHaloBlocks);
+        const std::string begin = std::to_string(tickMinX) + " " + std::to_string(probeY) + " " + std::to_string(tickMinZ);
+        const std::string end = std::to_string(tickMaxX) + " " + std::to_string(probeY) + " " + std::to_string(tickMaxZ);
+        commands.push_back("/tickingarea remove infinitecz_build");
+        commands.push_back("/tickingarea add " + begin + " " + end + " infinitecz_build true");
+    }
 
     const int32_t targetX = exactMinX + (exactMaxX - exactMinX) / 2;
     const int32_t targetZ = exactMinZ + (exactMaxZ - exactMinZ) / 2;

@@ -20,7 +20,7 @@ public:
         uintptr_t sceneTable, sceneControl, controllerTable, controllerControl;
         uintptr_t clientTable, stackTable, getStack, top, pop;
         uintptr_t anvilScreenTable, anvilManagerTable;
-        uintptr_t anvilNameHandler, anvilResultHandler, anvilInputGetter;
+        uintptr_t anvilNameHandler, anvilResultHandler, anvilInputGetter, anvilTick;
         uintptr_t stringCtor, deallocate;
     };
     explicit ContainerScenes(WorldSession& worlds) : worlds(worlds) {}
@@ -32,6 +32,8 @@ public:
     bool held() const;
     bool heldAnvil() const;
     bool anvilInputOccupied(const InventoryReader& reader) const;
+    bool anvilPreviewReady(const InventoryReader& reader, std::string_view expectedName, int64_t expectedMapUuid) const;
+    void tickHeldAnvil() const;
     bool renameHeldAnvil(std::string_view name) const;
     bool takeHeldAnvilResult() const;
     void retire(bool close);

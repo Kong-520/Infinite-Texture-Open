@@ -470,4 +470,38 @@ void PlayerEnvironment::appendClimate(cJSON* cell, const BlockSource& source, Bl
     }
 }
 
+std::optional<std::string> PlayerEnvironment::readBlockName(void* player, void* client, BlockPos target) const {
+    if (!ready(Kind::Blocks) || !ready(Kind::Spatial)) return std::nullopt;
+    void* dim = reinterpret_cast<void*(*)(void*)>(dimension)(player);
+    if (!dim) return std::nullopt;
+    const BlockSource src = openBlocks(client, dim);
+    if (!src.source) return std::nullopt;
+    const BlockView view = readBlock(src, target);
+    if (!view.block) return std::nullopt;
+    const void* legacy = field<const void*>(view.block, abi::PlayerEnvironment_blockLegacy);
+    if (!legacy) return std::nullopt;
+    return blockIdentifier(legacy);
+}
+
+bool PlayerEnvironment::regionChunksLoaded(void* player, void* client, int32_t minX, int32_t minZ,
+    int32_t maxX, int32_t maxZ, int32_t probeY) const {
+    if (!ready(Kind::Blocks) || !ready(Kind::Spatial)) return false;
+    void* dim = reinterpret_cast<void*(*)(void*)>(dimension)(player);
+    if (!dim) return false;
+    const BlockSource src = openBlocks(client, dim);
+    if (!src.source) return false;
+    const auto chunkFloor = [](int32_t coord) { return (coord >= 0) ? (coord / 16) : ((coord - 15) / 16); };
+    const int32_t minCx = chunkFloor(minX);
+    const int32_t maxCx = chunkFloor(maxX);
+    const int32_t minCz = chunkFloor(minZ);
+    const int32_t maxCz = chunkFloor(maxZ);
+    const int32_t clampedY = std::clamp(probeY, static_cast<int32_t>(src.minimum), static_cast<int32_t>(src.maximum) - 1);
+    for (int32_t cz = minCz; cz <= maxCz; ++cz) {
+        for (int32_t cx = minCx; cx <= maxCx; ++cx) {
+            if (!readBlock(src, {cx * 16, clampedY, cz * 16}).block) return false;
+        }
+    }
+    return true;
+}
+
 }

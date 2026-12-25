@@ -123,7 +123,9 @@ bool ResourceReload::State::publish(ReloadRun& run, void* game, void* manager) {
         candidate.value = nullptr;
     }
     run.submitted = true;
-    applyStackUnblocked(run, game, manager, applyStack);
+    if (!run.entered.load(std::memory_order_acquire)) {
+        applyStackUnblocked(run, game, manager, applyStack);
+    }
     return true;
 }
 
@@ -224,7 +226,7 @@ void ResourceReload::State::tick(void* game) {
         const bool switchStack = !activeMatches || (run->selectionChanged && !globalOk) || exclusionsChanged;
         if (switchStack) {
             run->phase.store(Phase::Publishing, std::memory_order_release);
-            if (!run->submitted && (!globalOk || run->selectionChanged)) {
+            if (!run->submitted && (!globalOk || run->selectionChanged || exclusionsChanged)) {
                 if (!publish(*run, game, manager)) {
                     run->phase.store(Phase::Pending, std::memory_order_release);
                     return;
@@ -283,7 +285,7 @@ Json ResourceReload::request(resource::PackLibrary& library) {
     const bool changed = !previous || previous->enabled != run->selection->enabled;
     if (changed) state->pendingPublication.store(true, std::memory_order_release);
     run->selectionChanged = changed || state->pendingPublication.load(std::memory_order_acquire);
-    state->stacks.prepareLooseTextures(run->selection, previous);
+    state->stacks.prepareLooseTextures(run->selection);
     state->source.authentication.publishResources(run->selection->session, [&] {
         std::atomic_store(&state->current, run);
     });

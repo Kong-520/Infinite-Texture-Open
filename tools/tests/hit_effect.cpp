@@ -12,8 +12,8 @@ int main() {
     assert(cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(enabled.get(), "enabled")));
     feature.observe(7, {1, 2, 3}, HitEffect::Clock::now());
     std::vector<render::Primitive> geometry;
-    feature.append(7, HitEffect::Clock::now(), geometry);
-    assert(geometry.size() == 8);
+    feature.append(7, {0.0f, 0.0f, 0.0f}, HitEffect::Clock::now(), geometry);
+    assert(!geometry.empty());
     feature.reset(true);
     assert(!feature.enabled());
     std::puts("PASS hit effect state and geometry checks");

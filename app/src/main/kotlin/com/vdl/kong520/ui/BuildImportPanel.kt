@@ -11,11 +11,14 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.vdl.kong520.bridge.Native
 import com.vdl.kong520.bridge.NativeFailure
+import com.vdl.kong520.bridge.nativeData
 import com.vdl.kong520.feature.FeatureRegistry
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
+import java.nio.ByteBuffer
 import java.util.Locale
 import java.util.concurrent.Executor
 
@@ -193,8 +196,24 @@ internal class BuildImportPanel(
         fun loadFile(file: File) {
             val ext = file.extension.lowercase(Locale.ROOT)
             if (ext == "mid" || ext == "midi") {
-                workspace.dialog.dismiss()
-                openMusicWithFile(file)
+                docStatus.text = "正在编译 MIDI 命令方块布局 ${file.name}…"
+                BuildImportProgressOverlay.show(activity, worker, file.name, pixelArt = false, parsingOnly = true)
+                run({
+                    val origin = try {
+                        val pos = FeatureRegistry.query("building", "playerPosition")
+                        JSONObject().put("x", pos.getInt("x")).put("y", pos.getInt("y")).put("z", pos.getInt("z"))
+                    } catch (_: NativeFailure) {
+                        JSONObject().put("x", 0).put("y", 64).put("z", 0)
+                    }
+                    val limits = nativeData(Native.query("building", "musicLimits"))
+                    NeteaseFileDirectory.withFileBuffer(file, limits.getLong("maximumBytes")) { buf ->
+                        nativeData(Native.actionBinary("building", "loadMusic", origin.toString(), buf, arrayOfNulls<ByteBuffer>(1)))
+                    }
+                    FeatureRegistry.action("building", "loadMusicLayout")
+                }) { state ->
+                    BuildImportProgressOverlay.hide()
+                    renderDoc(state)
+                }
                 return
             }
             docStatus.text = "正在解析 ${file.name}…"

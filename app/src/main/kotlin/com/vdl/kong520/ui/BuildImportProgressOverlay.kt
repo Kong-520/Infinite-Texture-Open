@@ -163,8 +163,14 @@ internal object BuildImportProgressOverlay {
             if (nativeFile.isNotEmpty()) fileName = nativeFile
             val confirmed = snapshot.optLong("confirmed", 0L).coerceAtLeast(0L)
             val total = snapshot.optLong("total", 0L).coerceAtLeast(0L)
+            val mapCompleted = snapshot.optLong("mapCompleted", 0L).coerceAtLeast(0L)
+            val mapTotal = snapshot.optLong("mapTotal", 0L).coerceAtLeast(0L)
             val detail = snapshot.optString("stageDetail", "").trim()
-            val percent = if (total > 0L) ((confirmed * 100L) / total).toInt().coerceIn(0, 100) else 0
+            val percent = when {
+                mapTotal > 0L -> ((mapCompleted * 100L) / mapTotal).toInt().coerceIn(0, 100)
+                total > 0L -> ((confirmed * 100L) / total).toInt().coerceIn(0, 100)
+                else -> 0
+            }
 
             val nowMs = SystemClock.elapsedRealtime()
             val timingActive = phase == "parsing" || phase == "capturing" || phase == "running" || phase == "waiting"
@@ -199,8 +205,9 @@ internal object BuildImportProgressOverlay {
                 countView.text = "文件名：$fileName"
                 val doneCount = if (total > 0L) total else confirmed
                 val avgSpeed = doneCount.toDouble() * 1000.0 / elapsedMs.coerceAtLeast(1L)
+                val mapSuffix = if (mapTotal > 0L) "（地图 ${formatCount(mapTotal)} 张）" else ""
                 detailView.text = "总耗时：${formatElapsed(elapsedMs / 1000L)}\n" +
-                    "方块数：${formatCount(doneCount)}\n" +
+                    "方块数：${formatCount(doneCount)}$mapSuffix\n" +
                     "平均速度：${formatSpeed(avgSpeed)} 方块/秒"
                 scheduleHide(5000L)
                 return
@@ -210,10 +217,10 @@ internal object BuildImportProgressOverlay {
             progressBar.isIndeterminate = phase == "parsing"
             if (phase != "parsing") progressBar.progress = percent
             stateView.text = phaseLabel(phase)
-            countView.text = if (phase == "parsing") {
-                "文件名：$fileName"
-            } else {
-                "已导入 ${formatCount(confirmed)} / ${formatCount(total)} 方块 · $percent%"
+            countView.text = when {
+                phase == "parsing" -> "文件名：$fileName"
+                mapTotal > 0L -> "方块总数 ${formatCount(total)} · 制图 $mapCompleted / $mapTotal 张"
+                else -> "已导入 ${formatCount(confirmed)} / ${formatCount(total)} 方块 · $percent%"
             }
             detailView.text = detail.ifEmpty { fallbackDetail(phase) }
 

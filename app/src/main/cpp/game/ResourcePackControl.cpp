@@ -69,6 +69,36 @@ bool ResourceStack::isVanillaEntry(void*, std::string_view path, const std::opti
         path == "assets/assets/resource_packs/vanilla";
 }
 
+bool ResourceStack::isTextureStack(void* stack) const {
+    if (!stack || field<uintptr_t>(stack, 0) != stackTable) return false;
+    const uintptr_t begin = field<uintptr_t>(stack, abi::ResourceSource_selectionBeginOffset);
+    const uintptr_t end = field<uintptr_t>(stack, abi::ResourceSource_selectionEndOffset);
+    const size_t stride = abi::ResourceSource_selectionEntryBytes;
+    if (!begin || end <= begin || (end - begin) % stride != 0) return false;
+    for (uintptr_t entry = begin; entry < end; entry += stride) {
+        void* pack = field<void*>(reinterpret_cast<const void*>(entry), abi::ResourceSource_lookupEntryPackOffset);
+        const std::optional<PackIdentity> id = identity(pack);
+        const std::string path = id ? id->path : packPathText(pack);
+        const std::optional<EngineUuid> uuid = id ? std::optional<EngineUuid>(id->uuid) : manifestUuid(pack);
+        if (isVanillaEntry(pack, path, uuid)) return true;
+    }
+    return false;
+}
+
+bool ResourceStack::hasNetworkPacks(const std::vector<PackEntry>& active) const {
+    const std::string dataRoot = std::filesystem::path(source.root).parent_path().generic_string();
+    const std::shared_ptr<const ResourceSelection> selection = source.snapshot();
+    for (const PackEntry& entry : active) {
+        if (entry.identity && selection &&
+            std::find(selection->managed.begin(), selection->managed.end(), *entry.identity) != selection->managed.end())
+            continue;
+        const std::string path = entry.identity ? entry.identity->path : packPathText(entry.pack);
+        if (path.empty()) continue;
+        if (isNetworkPath(path) || std::string_view(packSource(path, dataRoot)) == "networkUnknown") return true;
+    }
+    return false;
+}
+
 bool ResourceStack::entryExcluded(void* pack, const std::optional<PackIdentity>& id,
     const ResourceSelection& selection, const Exclusions& rules, std::string_view) const {
     if (rules.paths.empty() && rules.uuids.empty() && !rules.blockNetworkPacks) return false;

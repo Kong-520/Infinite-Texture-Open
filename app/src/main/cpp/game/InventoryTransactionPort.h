@@ -45,6 +45,8 @@ public:
     bool sendAnvilInput(void* player, uint64_t revision, uint16_t sourceSlot, uint8_t count, int32_t stackId);
     AnvilInputState anvilInputState(uint64_t revision) const;
     void clearAnvilInput();
+    void clearAnvilWindow(uint64_t revision);
+    void clearChestWindow(uint64_t revision);
     std::optional<uint8_t> containerWindow(uint64_t revision) const;
     bool visitContainer(void* player, uint64_t revision, const Container& expected,
         const std::function<void(const ContainerReader::Borrowed&)>& visitor);

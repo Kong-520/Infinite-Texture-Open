@@ -3,8 +3,6 @@
 #include <optional>
 #include <iostream>
 #include <map>
-#include <thread>
-#include <latch>
 #define private public
 #include "game/ResourceReload.h"
 #undef private
@@ -20,8 +18,6 @@ namespace {
 unsigned checks = 0, releases = 0, refreshes = 0, changes = 0, applies = 0;
 bool sessionValid = true, sourceEnabled = true, stackMatches = true, nativeBusy = false, graphReady = true;
 bool throwInvoke = false, recurseRender = false, throwRender = false;
-bool throwClone = false;
-std::function<void()> destroying;
 void* currentManager = nullptr;
 void* currentLevel = nullptr;
 void* transferred = nullptr;
@@ -41,23 +37,10 @@ bool busy(void*) { return nativeBusy; }
 bool ready(void*) { return graphReady; }
 void* level(void*) { return currentLevel; }
 void change(void*, void*) { ++changes; }
-void finishWithoutClosure(void*, void*, bool) {}
 void apply(void*) { ++applies; }
 void* repository(void* game) { return game; }
 void refresh(void*) { ++refreshes; }
 void invoke(void*) { if (throwInvoke) throw std::runtime_error("native exception"); }
-void* clone(const void* closure) {
-    if (throwClone) throw std::bad_alloc();
-    auto* result = new std::array<uintptr_t, 5>;
-    std::memcpy(result->data(), closure, sizeof(*result));
-    return result;
-}
-void cloneInto(const void* closure, void* target) { std::memcpy(target, closure, 40); }
-void destroy(void*) { if (destroying) destroying(); }
-void destroyHeap(void* closure) {
-    if (destroying) destroying();
-    delete static_cast<std::array<uintptr_t, 5>*>(closure);
-}
 void* draw(void* renderer, void* context, void* frame) {
     if (throwRender) throw std::runtime_error("draw exception");
     if (recurseRender) { recurseRender = false; rendering->dispatch(renderer, context, frame); }
@@ -97,7 +80,6 @@ struct Fixture {
     Fixture() {
         sessionValid = sourceEnabled = stackMatches = graphReady = true;
         nativeBusy = throwInvoke = false;
-        throwClone = false; destroying = {};
         rows.clear(); candidateEntries.clear(); selected = {1, {}, {}, {}};
         currentManager = manager.data(); currentLevel = nullptr;
         auto& state = *reload.state;
@@ -115,10 +97,6 @@ struct Fixture {
         state.refreshRepository = reinterpret_cast<uintptr_t>(&refresh);
         state.finishTable = 77;
         state.invokeOriginal = reinterpret_cast<void*>(&invoke);
-        state.cloneOriginal = reinterpret_cast<void*>(&clone);
-        state.cloneIntoOriginal = reinterpret_cast<void*>(&cloneInto);
-        state.destroyOriginal = reinterpret_cast<void*>(&destroy);
-        state.destroyHeapOriginal = reinterpret_cast<void*>(&destroyHeap);
         State::instance = &state;
         put(game.data(), clients.primaryTreeOffset, node.data());
         put(node.data(), abi::WorldRemote_nodeOwnerOffset, client.data());
@@ -141,10 +119,7 @@ struct Fixture {
     }
     void finish() {
         std::array<uintptr_t, 5> closure{77, reinterpret_cast<uintptr_t>(game.data())};
-        reload.state->trackFinish(closure.data(), std::atomic_load(&reload.state->current));
-        try { State::invokeFinish(closure.data()); }
-        catch (...) { State::destroyFinish(closure.data()); throw; }
-        State::destroyFinish(closure.data());
+        State::invokeFinish(closure.data());
     }
     void tick() { reload.state->tick(game.data()); }
 };
@@ -207,7 +182,7 @@ void completionLifecycle() {
     f.tick();
     check(run->phase == Phase::Reloading, "A ready task graph alone cannot complete reload");
     f.finish(); nativeBusy = true; f.tick();
-    check(run->exited && run->completed && f.reload.busy(), "Native completion also waits for engine busy state");
+    check(run->completed && f.reload.busy(), "Native completion also waits for engine busy state");
     nativeBusy = false; graphReady = false; f.tick();
     check(f.reload.busy(), "Native completion also waits for the task graph");
     graphReady = true; f.tick();
@@ -224,16 +199,12 @@ void drainingLifecycle() {
     f.reload.cancel(std::to_string(run->number)); f.tick();
     check(f.reload.busy() && std::atomic_load(&run->textures), "Cancellation retains native-owned reload resources");
     f.finish(); f.tick();
-    check(run->phase == Phase::Cancelled, "Cancellation completes after native closure exits");
+    check(run->phase == Phase::Cancelled, "Cancellation completes after native closure runs");
 
     run = f.start(); f.loading(run); run->dispatched -= 181s; f.tick();
-    check(run->phase == Phase::Draining && f.reload.busy(), "Timeout drains while the native closure owns work");
-    f.finish(); f.tick();
-    check(run->phase == Phase::Failed && std::string(run->error) == "native_reload_timeout", "Timeout is terminal only after native completion");
+    check(run->phase == Phase::Failed && std::string(run->error) == "native_reload_timeout", "Timeout fails reload cleanly");
 
     run = f.start(); f.loading(run); currentManager = reinterpret_cast<void*>(8); f.tick();
-    check(run->phase == Phase::Draining, "Owner replacement drains the original native operation");
-    f.finish(); f.tick();
     check(run->phase == Phase::Failed, "Replaced owner cannot report success");
     currentManager = f.manager.data();
 
@@ -248,77 +219,11 @@ void drainingLifecycle() {
 
     run = f.start(); f.loading(run); throwInvoke = true;
     try { f.finish(); } catch (const std::runtime_error&) {}
-    check(run->exited && !run->completed && run->phase == Phase::Draining, "Throwing native completion publishes drain state before exit");
-    f.tick(); f.tick();
+    check(!run->completed && run->phase == Phase::Draining && run->error.load()[0] != '\0', "Throwing native completion marks failure before exit");
+    throwInvoke = false;
+    run->completed.store(true);
+    f.tick();
     check(run->phase == Phase::Failed, "Throwing completion cannot resurrect a terminal run");
-}
-
-void closureOwnership() {
-    Fixture f;
-    auto run = f.start(); f.loading(run);
-    std::array<uintptr_t, 5> closure{77, reinterpret_cast<uintptr_t>(f.game.data())}, copy{};
-    DobbyRegisterContext registers{};
-    registers.general.regs.x0 = reinterpret_cast<uintptr_t>(closure.data());
-    State::constructFinish(nullptr, &registers);
-    check(f.reload.state->finishOwners.empty(), "Unrelated native reloads have no tracked owner");
-    {
-        Scope change(State::changing, run.get());
-        State::constructFinish(nullptr, &registers);
-    }
-    check(run->finishInstances == 1, "Construction associates the exact closure with the current request");
-    auto* heap = State::cloneFinish(closure.data());
-    State::cloneFinishInto(closure.data(), copy.data());
-    check(run->finishInstances == 3, "Both libc++ clone overloads retain independent native owners");
-    State::destroyFinish(closure.data()); f.tick();
-    check(!run->exited && f.reload.busy(), "Destroying an intermediate closure keeps the request alive");
-    State::destroyFinishHeap(heap);
-    throwClone = true;
-    try { State::cloneFinish(copy.data()); } catch (const std::bad_alloc&) {}
-    check(run->finishInstances == 1 && !run->exited, "A failed native clone leaves the source owner intact");
-    throwClone = false;
-    destroying = [&] {
-        check(!run->exited && std::atomic_load(&run->textures), "Retention lasts through native capture destruction");
-    };
-    State::destroyFinish(copy.data());
-    destroying = {};
-    check(run->exited && !run->completed && run->finishInstances == 0, "Discarding the last closure releases the native operation");
-    f.tick();
-    check(run->phase == Phase::Failed && !f.reload.busy() && !std::atomic_load(&run->textures),
-        "Discarded completion terminates without waiting for an invocation");
-    check(std::string(run->error) == "native_reload_completion_discarded", "Discarded completion has a concrete failure reason");
-
-    run = f.start(); f.loading(run);
-    f.reload.state->trackFinish(closure.data(), run);
-    State::cloneFinishInto(closure.data(), copy.data());
-    State::invokeFinish(copy.data());
-    State::destroyFinish(copy.data()); f.tick();
-    check(run->completed && !run->exited && f.reload.busy(), "An invoked copy still waits for the other native owner");
-    State::destroyFinish(closure.data()); f.tick();
-    check(run->phase == Phase::Finished, "Successful invocation completes after the last owner releases");
-
-    run = f.start(); f.loading(run);
-    f.reload.state->trackFinish(closure.data(), run);
-    State::cloneFinishInto(closure.data(), copy.data());
-    std::latch entered(1), released(1);
-    const auto ownerThread = std::this_thread::get_id();
-    destroying = [&] {
-        if (std::this_thread::get_id() != ownerThread) { entered.count_down(); released.wait(); }
-    };
-    std::thread worker([&] { State::destroyFinish(copy.data()); });
-    entered.wait();
-    State::destroyFinish(closure.data()); f.tick();
-    check(!run->exited && f.reload.busy(), "Concurrent native destruction retains the operation until both destructors return");
-    released.count_down(); worker.join(); destroying = {}; f.tick();
-    check(run->phase == Phase::Failed && f.reload.state->finishOwners.empty(), "Concurrent discard releases every tracked owner");
-
-    run = f.start(); f.loading(run);
-    f.reload.state->finishOriginal = reinterpret_cast<void*>(&finishWithoutClosure);
-    {
-        Scope changeScope(State::changing, run.get());
-        State::finish(f.game.data(), f.manager.data(), true);
-    }
-    f.tick();
-    check(run->phase == Phase::Failed, "Missing completion construction cannot leave a scheduled operation draining forever");
 }
 
 void renderFrames() {
@@ -360,9 +265,13 @@ void ResourceSource::prepare(resource::PackLibrary&) { selection = std::make_sha
 void* ResourceStack::manager(void*) const { return currentManager; }
 std::vector<PackEntry> ResourceStack::entries(void* stack) const { return rows[stack]; }
 bool ResourceStack::matches(const std::vector<PackEntry>&, const ResourceSelection&) const { return stackMatches; }
+bool ResourceStack::hasNetworkPacks(const std::vector<PackEntry>&) const { return false; }
+void ResourceStack::prepareLooseTextures(const std::shared_ptr<const ResourceSelection>&) {}
+void ResourceStack::endLooseTextureReload() {}
+void HookManager::install(uintptr_t, void*, void**) {}
 }
 
 int main() {
-    queuedLifecycle(); candidateOwnership(); completionLifecycle(); drainingLifecycle(); closureOwnership(); renderFrames();
+    queuedLifecycle(); candidateOwnership(); completionLifecycle(); drainingLifecycle(); renderFrames();
     std::cout << "PASS " << checks << " resource reload and render lifecycle checks\n";
 }

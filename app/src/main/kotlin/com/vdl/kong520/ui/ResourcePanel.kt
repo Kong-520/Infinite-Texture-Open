@@ -48,6 +48,7 @@ internal class ResourcePanel(private val activity: Activity) {
     private var libraryTicket: String? = null
     private var resourceTicket: String? = null
     private var reloadRequest: String? = null
+    private var reloadFinishedAtMs: Long = 0L
     private var libraryDraft: MutableList<JSONObject>? = null
     private var initialEnabledIds: List<String> = emptyList()
     private val iconCache = HashMap<String, Bitmap?>()
@@ -281,6 +282,7 @@ internal class ResourcePanel(private val activity: Activity) {
             if (result != null) {
                 main.post {
                     reloadRequest = result.getString("request")
+                    reloadFinishedAtMs = 0L
                     busy = true
                     reloadOverlay.show {
                         reloadRequest?.let { req -> action("game", "cancelReload", JSONObject().put("request", req)) }
@@ -301,6 +303,16 @@ internal class ResourcePanel(private val activity: Activity) {
             val state = result.getString("state")
             val reason = result.optString("reason", "")
             if (!result.getBoolean("busy")) {
+                if (state == "finished" && !result.optBoolean("menuReload", false)) {
+                    val nowMs = android.os.SystemClock.elapsedRealtime()
+                    if (reloadFinishedAtMs == 0L) reloadFinishedAtMs = nowMs
+                    if (result.optInt("sceneFrames", 0) < 2 && nowMs - reloadFinishedAtMs < 1500L) {
+                        reloadOverlay.update(state, result.optInt("refreshedCategories", 0),
+                            result.optInt("rebuiltAtlasMask", 0), true, reason)
+                        main.postDelayed(this, 100)
+                        return
+                    }
+                }
                 val failed = state != "finished"
                 val text = when {
                     state == "finished" -> "资源重载完成"
@@ -321,6 +333,7 @@ internal class ResourcePanel(private val activity: Activity) {
     private fun finishReload(text: String, failed: Boolean) {
         busy = false
         reloadRequest = null
+        reloadFinishedAtMs = 0L
         if (failed) reloadOverlay.showError(text)
         else { reloadOverlay.dismiss(); message(text) }
     }

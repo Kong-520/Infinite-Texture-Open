@@ -141,6 +141,7 @@ void Startup::prepare() {
     installChecked(trajectoryError, [&] { trajectory.install(*signatures); });
     prepareInventory(*signatures);
     installChecked(buildingRpcError, [&] { buildingRpc.install(*signatures); });
+    installChecked(commandBlockError, [&] { commandBlock.install(*signatures); });
     for (size_t index = 0; index < environmentErrors.size(); ++index) {
         installChecked(environmentErrors[index], [&] { playerEnvironment.install(static_cast<PlayerEnvironment::Kind>(index), *signatures); });
     }
@@ -209,18 +210,17 @@ Json Startup::gameStatus() const {
     setString(result.get(), "trajectoryReason", trajectoryError);
     cJSON_AddBoolToObject(result.get(), "buildingRpc", buildingRpc.ready());
     setString(result.get(), "buildingRpcReason", buildingRpcError);
-    cJSON* cameraState = cJSON_AddObjectToObject(result.get(), "camera");
-    cJSON_AddBoolToObject(cameraState, "installed", camera.ready());
-    setString(cameraState, "reason", cameraError);
-    cJSON* models = cJSON_AddObjectToObject(result.get(), "actorModels");
-    cJSON_AddBoolToObject(models, "installed", actorModels.ready());
-    setString(models, "reason", actorModelsError);
-    cJSON* states = cJSON_AddObjectToObject(result.get(), "blockStates");
-    cJSON_AddBoolToObject(states, "installed", blockStates.ready());
-    setString(states, "reason", blockStatesError);
-    cJSON* entities = cJSON_AddObjectToObject(result.get(), "blockEntities");
-    cJSON_AddBoolToObject(entities, "installed", blockEntities.ready());
-    setString(entities, "reason", blockEntitiesError);
+    cJSON_AddBoolToObject(result.get(), "commandBlock", commandBlock.ready());
+    setString(result.get(), "commandBlockReason", commandBlockError);
+    const auto addMod = [&](const char* key, bool ok, const std::string& reason) {
+        cJSON* obj = cJSON_AddObjectToObject(result.get(), key);
+        cJSON_AddBoolToObject(obj, "installed", ok);
+        setString(obj, "reason", reason);
+    };
+    addMod("camera", camera.ready(), cameraError);
+    addMod("actorModels", actorModels.ready(), actorModelsError);
+    addMod("blockStates", blockStates.ready(), blockStatesError);
+    addMod("blockEntities", blockEntities.ready(), blockEntitiesError);
     cJSON* environment = cJSON_AddObjectToObject(result.get(), "environment");
     constexpr std::array<const char*, static_cast<size_t>(PlayerEnvironment::Kind::Count)> environmentFields = {
         "spatial", "blocks", "clock", "identifiers", "rotation", "state", "health", "hunger", "hardness", "climate", "ray", "surface", "aim", "crosshairBlockInfo"};

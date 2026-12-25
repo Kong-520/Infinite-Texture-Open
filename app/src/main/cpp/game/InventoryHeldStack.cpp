@@ -268,4 +268,33 @@ bool InventoryReader::serializePlayerSlot(void* player, uint16_t index, std::str
     return true;
 }
 
+std::optional<InventoryReader::MapStackInfo> InventoryReader::stackMapInfo(const void* stack) const {
+    if (!stack || !inspectionReady()) return std::nullopt;
+    const std::optional<std::string_view> rawId = itemId(stack);
+    if (!rawId) return std::nullopt;
+    std::string_view type = *rawId;
+    if (type.starts_with("minecraft:")) type.remove_prefix(10);
+    if (type != "filled_map" && type != "locator_map" && type != "map") return std::nullopt;
+    const NativeTag root{field<const void*>(stack, abi::InventoryInspection_stackTag), tagTables};
+    const std::optional<int64_t> id = root.member("map_uuid").integer();
+    const std::optional<std::string_view> custom = root.member("display").member("Name").text();
+    MapStackInfo info;
+    if (id && *id != -1) info.mapUuid = *id;
+    if (custom) info.displayName.assign(*custom);
+    return info;
+}
+
+std::optional<int> InventoryReader::findRenamedMapSlot(void* player, int64_t expectedMapUuid,
+    std::string_view expectedName) const {
+    void* component = inventoryComponent(player);
+    void* container = field<void*>(component, abi::InventoryRead_containerOffset);
+    for (int index = 0; index < static_cast<int>(InventoryTransactions::Position::playerSlots); ++index) {
+        const std::optional<MapStackInfo> info = stackMapInfo(slot(container, index));
+        if (!info || info->displayName != expectedName) continue;
+        if (expectedMapUuid != -1 && info->mapUuid != expectedMapUuid) continue;
+        return index;
+    }
+    return std::nullopt;
+}
+
 }

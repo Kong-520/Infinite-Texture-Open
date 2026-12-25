@@ -58,7 +58,7 @@ def main():
         "-fsanitize=address,undefined", "-fno-omit-frame-pointer", *includes,
         "-I" + wsl_path(ROOT / "tools/tests/stubs"),
         wsl_path(ROOT / "tools/tests/xray.cpp"), source + "/game/Xray.cpp", source + "/services/OreOutline.cpp",
-        source + "/render/GlowWireframe.cpp", source + "/game/Image.cpp",
+        source + "/services/GlowWireframe.cpp", source + "/game/Image.cpp",
         source + "/game/HookManager.cpp",
         source + "/core/Json.cpp", source + "/platform/crypto/Crypto.cpp",
         build + "/game-cjson.o", "-l:libcrypto.so.3", "-o", build + "/xray-test")
@@ -80,6 +80,7 @@ def main():
         "-I" + wsl_path(ROOT / "tools/tests/stubs"),
         wsl_path(ROOT / "tools/tests/resource_reload.cpp"), source + "/game/WorldRender.cpp",
         source + "/game/ResourceReload.cpp", source + "/game/ResourceReloadHooks.cpp",
+        source + "/game/PackOrder.cpp",
         source + "/game/GameClient.cpp", source + "/game/WorldSession.cpp",
         source + "/core/Json.cpp", source + "/platform/crypto/Crypto.cpp", build + "/game-cjson.o",
         "-Wl,--gc-sections", "-l:libcrypto.so.3", "-o", build + "/resource-reload-test")

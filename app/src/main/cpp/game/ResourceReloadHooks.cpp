@@ -19,33 +19,15 @@ template<class F> F stock(void* const& entry) {
 bool readTextureKey(void* group, const void* location, TextureKey& out) {
     if (!location) return false;
     const uint32_t filesystem = field<uint32_t>(location, 0);
-    const std::string_view raw = stringView(field<EngineString>(location, 8));
+    // Copy EngineString before taking stringView so SSO short strings (<= 22 bytes) do not dangle.
+    const EngineString name = field<EngineString>(location, 8);
+    const std::string_view raw = stringView(name);
     if (raw.empty() || raw.size() > resource_reload::maxTexturePathLength) return false;
     out.group = reinterpret_cast<uintptr_t>(group);
     out.filesystem = filesystem;
     out.length = static_cast<uint16_t>(raw.size());
     std::memcpy(out.path.data(), raw.data(), raw.size());
     return true;
-}
-
-bool isWorldRenderTexture(std::string_view path) {
-    return path.starts_with("atlas.") ||
-        path.starts_with("textures/blocks/") ||
-        path.starts_with("textures/items/") ||
-        path.starts_with("textures/entity/") ||
-        path.starts_with("textures/models/") ||
-        path.starts_with("textures/environment/") ||
-        path.starts_with("textures/particle/") ||
-        path.starts_with("textures/painting/") ||
-        path.starts_with("textures/colormap/") ||
-        path.starts_with("textures/map/") ||
-        path.starts_with("textures/misc/") ||
-        path.starts_with("textures/trims/") ||
-        path == "textures/flame_atlas";
-}
-
-bool isUiAssetPath(std::string_view path) {
-    return path.starts_with("textures/ui/") || path.starts_with("ui/") || path.starts_with("textures/netease/");
 }
 
 thread_local ReloadRun* finishing = nullptr;
@@ -59,12 +41,7 @@ bool resource_reload::RetainedTextures::protects(void* group, const void* locati
     if (std::find(groups.begin(), groups.end(), group) == groups.end()) return false;
     if (field<uint32_t>(location, 0) == 2) return true;
     TextureKey key;
-    if (!readTextureKey(group, location, key)) return false;
-    if (std::binary_search(keys.begin(), keys.end(), key)) return true;
-    if (group != groups[1]) return false;
-    const std::string_view rel = key.text();
-    const auto it = std::lower_bound(protectedUiPaths.begin(), protectedUiPaths.end(), rel);
-    return it != protectedUiPaths.end() && *it == rel;
+    return readTextureKey(group, location, key) && std::binary_search(keys.begin(), keys.end(), key);
 }
 
 void ResourceReload::State::observeSkin(void*, DobbyRegisterContext* context) {
@@ -113,7 +90,6 @@ std::shared_ptr<const RetainedTextures> ResourceReload::State::snapshotTextures(
         auto* group = result->groups[index];
         if (!group || (index && group == result->groups.front())) continue;
         if (field<uintptr_t>(group, 0) != textureTable) throw Error("resource_reload", "纹理组布局已变化");
-        const bool isUiGroup = (index == 1);
         const size_t nodeCount = field<size_t>(group, abi::HotReload_TextureTreeRootOffset + 8);
         if (nodeCount == 0 || nodeCount > maxTextureTreeNodes) continue;
         const auto root = field<uintptr_t>(group, abi::HotReload_TextureTreeRootOffset);
@@ -131,22 +107,9 @@ std::shared_ptr<const RetainedTextures> ResourceReload::State::snapshotTextures(
                 }
             }
             const auto* location = static_cast<const unsigned char*>(node) + abi::HotReload_TextureKeyOffset;
-            TextureKey key;
-            if (isUiGroup && readTextureKey(group, location, key)) {
-                const std::string_view rel = key.text();
-                // Preserve server/UI textures (e.g. Bujidao HUD widgets) in the UI group without
-                // ever pinning terrain/item atlases or world textures.
-                if ((isUiAssetPath(rel) || !isWorldRenderTexture(rel)) && !stacks.anyOwnedPackContains(rel)) {
-                    result->protectedUiPaths.emplace_back(rel);
-                }
-            }
             candidates.push_back({group, location, addr + abi::HotReload_TexturePairOffset});
         }
     }
-    std::sort(result->protectedUiPaths.begin(), result->protectedUiPaths.end());
-    result->protectedUiPaths.erase(
-        std::unique(result->protectedUiPaths.begin(), result->protectedUiPaths.end()),
-        result->protectedUiPaths.end());
     for (const Candidate& item : candidates) {
         if (result->protects(item.group, item.location)) result->pairs.push_back(item.pair);
     }
@@ -237,6 +200,7 @@ void ResourceReload::State::changed(void* game, void* manager, bool change) {
     try {
         const auto entries = self.active(manager);
         if (!self.stacks.matches(entries, *run->selection)) throw Error("resource_reload", "活动资源栈尚未应用所选顺序");
+        run->hasNetworkPacks = self.stacks.hasNetworkPacks(entries);
         run->packs.clear();
         for (size_t i = 0; i < run->selection->enabled.size(); ++i) run->packs.push_back(entries[i].pack);
         self.stacks.bindLooseTextures(run->packs);
@@ -262,9 +226,10 @@ void ResourceReload::State::finish(void* game, void* manager, bool change) {
 }
 
 void ResourceReload::State::handleReloadUi(void* game) {
-    // Skip UIDefRepository / SceneStack::reload during in-world hot reloads so server ModSDK
-    // HUD screens (e.g. Bujidao top-bar controls and banners) are not torn down.
-    if (changing && changing->game == game && changing->level) return;
+    // Only skip UIDefRepository/SceneStack::reload on network-game servers with ModSDK packs
+    // (e.g. Bujidao) whose dynamic HUD screens get torn down by UI reload. Local/single-player
+    // worlds reload UI definitions normally so resource-pack JSON UI updates take effect.
+    if (changing && changing->game == game && changing->level && changing->hasNetworkPacks) return;
     stock<decltype(&handleReloadUi)>(instance->reloadUiOriginal)(game);
 }
 

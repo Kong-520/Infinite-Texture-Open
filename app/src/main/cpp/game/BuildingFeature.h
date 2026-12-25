@@ -1,6 +1,7 @@
 #pragma once
 
 #include "BuildingMapMaker.h"
+#include "BuildingCommandWriter.h"
 #include "FeatureRegistry.h"
 #include "core/Json.h"
 #include "building/ChunkedBlueprint.h"
@@ -138,6 +139,7 @@ private:
         std::future<std::vector<std::string>> prefetched;
         size_t prefetchedRegion = SIZE_MAX;
     };
+    uint64_t lastImportTotalBlocks = 0;
     struct WorldExport {
         enum class State { Idle, Capturing, Ready, Failed, Cancelled };
         State state = State::Idle;
@@ -212,6 +214,7 @@ private:
     UndoCapture undoCapture;
     UndoPlan undoPlan;
     StreamingBuild streamingBuild;
+    BuildingCommandWriter commandWriter;
     BuildingMapMaker mapMaker;
     bool importFeedbackMuted = false;
     bool pendingImportCleanup = false;

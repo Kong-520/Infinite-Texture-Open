@@ -269,6 +269,7 @@ Json BuildingFeature::unload() {
         }
         eraseResumeCheckpoint();
         commands.clear();
+        commandWriter.reset();
         undoCapture = UndoCapture{};
         eraseUndoPlan();
         undoPlan = UndoPlan{};
@@ -326,6 +327,7 @@ void BuildingFeature::restoreSettings(const cJSON& saved) {
 
 void BuildingFeature::reset(FeatureReset reason) {
     commands.cancel();
+    commandWriter.reset();
     mapMaker.reset();
     std::future<std::vector<std::string>> pendingPrefetch;
     {

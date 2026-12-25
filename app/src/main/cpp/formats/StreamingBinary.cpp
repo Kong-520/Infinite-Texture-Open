@@ -100,6 +100,13 @@ public:
             out.push_back(static_cast<char>(b));
         }
     }
+    std::string readLeString(size_t maxLen) {
+        const uint16_t len = u16le();
+        if (len > maxLen) throw Error("bdx_file", "BDX NBT 字符串超长");
+        std::string s(len, '\0');
+        for (uint16_t i = 0; i < len; ++i) s[i] = static_cast<char>(byte());
+        return s;
+    }
     void skipLeNbt(uint8_t tag, int depth = 0) {
         if (depth > 64) throw Error("bdx_file", "BDX NBT 嵌套过深");
         static constexpr uint8_t widths[6]{1, 2, 4, 8, 4, 8};
@@ -161,7 +168,18 @@ std::string normalizeBdxId(std::string_view raw) {
     return out;
 }
 
-void skipBdxCommand(BdxBuffered& in, int& flagLayout, std::array<int32_t, 3> pos,
+bool isBdxCommandBlock(std::string_view name) {
+    return name == "minecraft:command_block" || name == "minecraft:repeating_command_block" ||
+        name == "minecraft:chain_command_block" || name == "minecraft:impulse_command_block";
+}
+
+uint16_t bdxCommandModeForName(std::string_view name) {
+    if (name == "minecraft:repeating_command_block") return 1;
+    if (name == "minecraft:chain_command_block") return 2;
+    return 0;
+}
+
+uint16_t readBdxCommand(BdxBuffered& in, int& flagLayout, std::array<int32_t, 3> pos,
     building::ChunkedBlueprintBuilder& builder) {
     const uint32_t mode = in.u32be();
     if (mode > 2) throw Error("bdx_file", "BDX 命令方块模式无效");
@@ -188,6 +206,33 @@ void skipBdxCommand(BdxBuffered& in, int& flagLayout, std::array<int32_t, 3> pos
     const uint8_t flags = static_cast<uint8_t>((execFirst ? 1u : 0u) | (trackOut ? 2u : 0u) |
         (conditional ? 4u : 0u) | (needRedstone ? 8u : 0u));
     builder.addCommandBlock({pos, static_cast<uint16_t>(mode), flags, delay, text, lastOut, name, {}});
+    return static_cast<uint16_t>(mode);
+}
+
+void readBdxCommandNbt(BdxBuffered& in, std::array<int32_t, 3> pos, uint16_t mode,
+    building::ChunkedBlueprintBuilder& builder) {
+    if (in.byte() != 10u) throw Error("bdx_file", "BDX 方块实体 NBT 根节点无效");
+    in.skip(in.u16le());
+    IBuild::CommandBlock cmd{pos, mode, 0, 0, {}, {}, {}, {}};
+    bool execFirst = false, trackOut = true, conditional = false;
+    bool needRedstone = (mode == 0);
+    for (;;) {
+        const uint8_t tag = in.byte();
+        if (tag == 0) break;
+        const std::string key = in.readLeString(1024);
+        if (tag == 8 && key == "Command") cmd.command = in.readLeString(1024U * 1024U);
+        else if (tag == 8 && key == "CustomName") cmd.name = in.readLeString(65536);
+        else if (tag == 8 && key == "LastOutput") cmd.lastOutput = in.readLeString(65536);
+        else if (tag == 3 && key == "TickDelay") cmd.tickDelay = static_cast<int32_t>(in.u32le());
+        else if (tag == 1 && key == "ExecuteOnFirstTick") execFirst = in.byte() != 0;
+        else if (tag == 1 && key == "TrackOutput") trackOut = in.byte() != 0;
+        else if (tag == 1 && key == "conditionalMode") conditional = in.byte() != 0;
+        else if (tag == 1 && key == "auto") needRedstone = in.byte() == 0;
+        else in.skipLeNbt(tag, 1);
+    }
+    cmd.flags = static_cast<uint8_t>((execFirst ? 1u : 0u) | (trackOut ? 2u : 0u) |
+        (conditional ? 4u : 0u) | (needRedstone ? 8u : 0u));
+    builder.addCommandBlock(std::move(cmd));
 }
 
 void skipBdxItems(BdxBuffered& in) {
@@ -273,29 +318,36 @@ std::shared_ptr<const building::ChunkedBlueprint> parseBdxStream(
         } else if (op == 5 || op == 13 || op == 41) {
             const std::string name = normalizeBdxId(poolStr());
             const std::string states = op == 13 ? in.cstring(16384) : poolStr();
-            if (op == 41) { (void)in.word(); in.skipEntityNbt(); }
+            if (op == 41) {
+                (void)in.word();
+                if (isBdxCommandBlock(name)) readBdxCommandNbt(in, pos, bdxCommandModeForName(name), builder);
+                else in.skipEntityNbt();
+            }
             builder.setBlock(pos[0], pos[1], pos[2], builder.internPalette(name, states, 0, true));
         } else if (op == 7) {
             const std::string name = normalizeBdxId(poolStr());
             const uint16_t aux = in.word();
             builder.setBlock(pos[0], pos[1], pos[2], builder.internPalette(name, {}, aux, true));
         } else if (op == 26) {
-            skipBdxCommand(in, flagLayout, pos, builder);
+            (void)readBdxCommand(in, flagLayout, pos, builder);
         } else if (op == 27) {
             const std::string name = normalizeBdxId(poolStr());
             const uint16_t aux = in.word();
             builder.setBlock(pos[0], pos[1], pos[2], builder.internPalette(name, {}, aux, true));
-            skipBdxCommand(in, flagLayout, pos, builder);
+            (void)readBdxCommand(in, flagLayout, pos, builder);
         } else if (op == 31) {
             pool = in.byte();
         } else if (op == 32 || op == 33) {
             placeRuntime(op == 33 ? 4 : 2);
         } else if (op == 34 || op == 35) {
             placeRuntime(op == 35 ? 4 : 2);
-            skipBdxCommand(in, flagLayout, pos, builder);
+            (void)readBdxCommand(in, flagLayout, pos, builder);
         } else if (op == 36) {
-            (void)in.word();
-            skipBdxCommand(in, flagLayout, pos, builder);
+            const uint16_t aux = in.word();
+            const uint16_t mode = readBdxCommand(in, flagLayout, pos, builder);
+            const char* shell = mode == 1 ? "minecraft:repeating_command_block"
+                : (mode == 2 ? "minecraft:chain_command_block" : "minecraft:command_block");
+            builder.setBlock(pos[0], pos[1], pos[2], builder.internPalette(shell, {}, aux, true));
         } else if (op == 37 || op == 38) {
             placeRuntime(op == 38 ? 4 : 2);
             skipBdxItems(in);

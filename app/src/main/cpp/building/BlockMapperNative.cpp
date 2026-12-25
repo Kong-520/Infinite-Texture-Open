@@ -23,6 +23,9 @@ BlockMapper::Spec BlockMapper::native(std::string leaf, const Properties& proper
     else if (leaf == "double_stone_block_slab") leaf = "double_stone_slab";
     else if (leaf == "nether_portal") leaf = "portal";
     else if (leaf == "jigsaw") leaf = "structure_block";
+    else if (leaf == "impulse_command_block" || leaf == "commandblock" || leaf == "control") leaf = "command_block";
+    else if (leaf == "repeatingcommandblock") leaf = "repeating_command_block";
+    else if (leaf == "chaincommandblock") leaf = "chain_command_block";
     if (leaf.starts_with("darkoak_") && leaf != "darkoak_wall_sign" && leaf != "darkoak_standing_sign")
         leaf.replace(0, sizeof("darkoak_") - 1, "dark_oak_");
     if (leaf == "dark_oak_wall_sign") leaf = "darkoak_wall_sign";

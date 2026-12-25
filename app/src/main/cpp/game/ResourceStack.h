@@ -18,11 +18,10 @@ public:
     bool read(void* manager, const void* location, void* output) const;
     bool contains(void* pack, const void* path, int32_t subpack, uintptr_t caller) const;
     bool readIndexed(void* manager, const void* location, void* output, size_t count, const void* extensions) const;
-    void prepareLooseTextures(const std::shared_ptr<const ResourceSelection>& selection,
-        const std::shared_ptr<const ResourceSelection>& previous = {});
+    void prepareLooseTextures(const std::shared_ptr<const ResourceSelection>& selection);
     void bindLooseTextures(const std::vector<void*>& packs);
     void endLooseTextureReload();
-    bool anyOwnedPackContains(std::string_view path) const;
+    bool hasNetworkPacks(const std::vector<PackEntry>& active) const;
     void setExclusions(std::vector<std::string> keys, bool blockNetworkPacks);
     Json exclusionsStatus() const;
     bool isExcludedGlobalUuid(std::string_view uuid) const;
@@ -52,6 +51,7 @@ private:
     std::optional<EngineUuid> manifestUuid(void* pack) const;
     std::string packPathText(void* pack) const;
     std::string packNameText(void* pack) const;
+    bool isTextureStack(void* stack) const;
     bool isVanillaEntry(void* pack, std::string_view path, const std::optional<EngineUuid>& uuid) const;
     bool entryExcluded(void* pack, const std::optional<PackIdentity>& id,
         const ResourceSelection& selection, const Exclusions& rules, std::string_view dataRoot) const;
@@ -80,7 +80,6 @@ private:
     std::atomic<uint64_t> exclusionsVersion{0};
     mutable std::shared_mutex looseMutex;
     std::vector<std::optional<LooseTextureIndex>> looseIndexes;
-    std::vector<std::optional<LooseTextureIndex>> previousLooseIndexes;
     std::vector<void*> loosePacks;
     std::atomic<bool> looseActive{false};
     std::atomic<bool> installed{false};

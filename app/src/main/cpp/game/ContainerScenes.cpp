@@ -5,6 +5,7 @@
 #include "generated/Layout.h"
 #include <cassert>
 #include <climits>
+#include <elf.h>
 
 namespace infinite::game {
 namespace {
@@ -78,6 +79,8 @@ ContainerScenes::Targets ContainerScenes::resolve(Signatures& signatures) {
         .anvilNameHandler = signatures.resolve("Anvil_nameHandler"),
         .anvilResultHandler = signatures.resolve("Anvil_resultHandler"),
         .anvilInputGetter = signatures.resolve("Anvil_inputGetter"),
+        .anvilTick = signatures.image().pointer(
+            signatures.resolve("Anvil_screenTable") + abi::HotbarSelection_tickVirtualSlot * sizeof(uintptr_t)),
         .stringCtor = signatures.resolve("BuildingRpc_payloadCtor"),
         .deallocate = signatures.resolve("InventoryRequest_deallocate"),
     };
@@ -93,6 +96,8 @@ ContainerScenes::Targets ContainerScenes::resolve(Signatures& signatures) {
         signatures.resolve("ChestPager_visibleOriginWitness"));
     requireSlot(image, target.anvilScreenTable, abi::ChestScene_originSlot,
         signatures.resolve("Anvil_screenTargetWitness"));
+    if (!image.contains(target.anvilTick, sizeof(uint32_t), PF_X))
+        throw Error("game_signature", "铁砧控制器 tick 虚表槽无效");
     if (image.branch(target.closeCaller) != target.close ||
         image.branch(target.pop + abi::ChestScene_popCall) != popBody ||
         image.branch(popOne + abi::ChestScene_popOneCall) != popBody)
@@ -180,8 +185,32 @@ bool ContainerScenes::anvilInputOccupied(const InventoryReader& reader) const {
     return stack != nullptr && reader.itemId(stack).has_value();
 }
 
+bool ContainerScenes::anvilPreviewReady(const InventoryReader& reader, std::string_view expectedName,
+    int64_t expectedMapUuid) const {
+    assert(GameUpdate::active());
+    if (sceneType != anvilContainerType || !scene.control || world != worlds.revision()) return false;
+    const std::optional<Owner> anvil = anvilController(scene);
+    if (!anvil) return false;
+    void* manager = anvilManager(*anvil);
+    if (!manager) return false;
+    const uint32_t recipe = field<uint32_t>(manager, abi::Anvil_recipeOffset);
+    if (recipe == 0 || recipe == UINT32_MAX) return false;
+    const void* preview = static_cast<const unsigned char*>(manager) + abi::Anvil_previewOffset;
+    const std::optional<InventoryReader::MapStackInfo> info = reader.stackMapInfo(preview);
+    if (!info || info->displayName != expectedName) return false;
+    return expectedMapUuid == -1 || info->mapUuid == expectedMapUuid;
+}
+
+void ContainerScenes::tickHeldAnvil() const {
+    assert(GameUpdate::active());
+    if (sceneType != anvilContainerType || !scene.control || world != worlds.revision()) return;
+    const std::optional<Owner> anvil = anvilController(scene);
+    if (!anvil) return;
+    reinterpret_cast<uintptr_t(*)(void*)>(targets.anvilTick)(anvil->object);
+}
+
 bool ContainerScenes::renameHeldAnvil(std::string_view name) const {
-    assert(GameUpdate::active() && !name.empty() && name.size() <= 24);
+    assert(GameUpdate::active() && !name.empty() && name.size() <= 22);
     if (sceneType != anvilContainerType || !scene.control || world != worlds.revision()) return false;
     const std::optional<Owner> anvil = anvilController(scene);
     if (!anvil) return false;

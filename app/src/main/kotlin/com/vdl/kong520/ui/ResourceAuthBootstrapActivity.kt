@@ -6,7 +6,9 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import com.vdl.kong520.app.CrashCollector
 import com.vdl.kong520.app.ModuleConfig
+import com.vdl.kong520.app.ModuleLifecycle
 import com.vdl.kong520.app.StartupCoordinator
 import com.vdl.kong520.bridge.NativeHost
 import com.vdl.kong520.edition.Edition
@@ -36,6 +38,8 @@ class ResourceAuthBootstrapActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen)
         super.onCreate(null)
+        CrashCollector.initialize(this)
+        ModuleLifecycle.register(application)
         gameVersion = readGameVersion()
         coordinator = retained?.value ?: StartupCoordinator(this)
         retained = RetainedCoordinator(coordinator)

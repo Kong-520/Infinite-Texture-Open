@@ -120,16 +120,48 @@ CommandMusicPlan compileCommandMusic(const formats::Midi& midi, std::array<int32
 
 formats::Bdx compileCommandMusicLayout(const CommandMusicPlan& plan) {
     assert(!plan.points.empty());
+    constexpr uint64_t chunkBlocks = 16;
+    constexpr uint64_t layerMaxY = 200;
+    uint64_t sideChunks = 1;
+    while (sideChunks < 8 && plan.points.size() > sideChunks * sideChunks * chunkBlocks * chunkBlocks * layerMaxY) {
+        ++sideChunks;
+    }
+    const uint64_t side = sideChunks * chunkBlocks;
+    const uint64_t layerArea = side * side;
+    const auto snakePos = [&](size_t idx) -> std::array<int32_t, 3> {
+        const uint64_t layer = static_cast<uint64_t>(idx) / layerArea;
+        const uint64_t inLayer = static_cast<uint64_t>(idx) % layerArea;
+        const uint64_t row = inLayer / side;
+        const uint64_t col = inLayer % side;
+        const int32_t x = static_cast<int32_t>((row & 1U) == 0U ? col : side - 1 - col);
+        const int32_t z = static_cast<int32_t>((layer & 1U) == 0U ? row : side - 1 - row);
+        return {x, static_cast<int32_t>(layer), z};
+    };
+    const auto facingToward = [](std::array<int32_t, 3> from, std::array<int32_t, 3> to) -> int {
+        const int32_t dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2];
+        if (dy < 0) return 0;
+        if (dy > 0) return 1;
+        if (dz < 0) return 2;
+        if (dz > 0) return 3;
+        if (dx < 0) return 4;
+        return 5;
+    };
+
     formats::Bdx document;
     document.author = "Command Music";
     document.blocks.reserve(plan.points.size());
     uint64_t previousTick = 0;
+    int lastFacing = 5;
     for (size_t index = 0; index < plan.points.size(); ++index) {
         const CommandMusicPoint& point = plan.points[index];
         assert(point.tick >= previousTick);
         const int64_t delay = index == 0 ? 0 : static_cast<int64_t>(point.tick - previousTick);
         if (delay > INT32_MAX) throw Error("music_layout", "命令音乐间隔超出 BDX 延迟范围");
         const bool first = index == 0;
+        const std::array<int32_t, 3> pos = snakePos(index);
+        const int facing = (index + 1 < plan.points.size())
+            ? facingToward(pos, snakePos(index + 1)) : lastFacing;
+        lastFacing = facing;
         formats::Bdx::Command command;
         command.mode = first ? 0 : 2;
         command.tickDelay = static_cast<int32_t>(delay);
@@ -140,9 +172,9 @@ formats::Bdx compileCommandMusicLayout(const CommandMusicPlan& plan) {
         command.conditional = false;
         command.needRedstone = first;
         formats::Bdx::Block block;
-        block.position = {static_cast<int32_t>(index), 0, 0};
+        block.position = pos;
         block.identifier = first ? "minecraft:impulse_command_block" : "minecraft:chain_command_block";
-        block.states = R"(["conditional_bit"=false,"facing_direction"=1])";
+        block.states = R"(["conditional_bit"=false,"facing_direction"=)" + std::to_string(facing) + "]";
         block.command = std::move(command);
         document.blocks.push_back(std::move(block));
         previousTick = point.tick;

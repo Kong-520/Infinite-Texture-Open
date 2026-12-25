@@ -242,6 +242,21 @@ void InventoryTransactionPort::clearAnvilInput() {
     pendingAnvil.reset();
 }
 
+void InventoryTransactionPort::clearAnvilWindow(uint64_t revision) {
+    std::lock_guard lock(windowMutex);
+    if (windowWorld != revision) return;
+    if (openAnvil && foreignWindow == openAnvil->window) foreignWindow.reset();
+    openAnvil.reset();
+    pendingAnvil.reset();
+}
+
+void InventoryTransactionPort::clearChestWindow(uint64_t revision) {
+    std::lock_guard lock(windowMutex);
+    if (windowWorld != revision) return;
+    if (openContainer && foreignWindow == openContainer->window) foreignWindow.reset();
+    openContainer.reset();
+}
+
 std::optional<uint8_t> InventoryTransactionPort::containerWindow(uint64_t revision) const {
     std::lock_guard lock(windowMutex);
     if (windowWorld != revision) return {};

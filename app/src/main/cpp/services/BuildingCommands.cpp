@@ -10,6 +10,9 @@ constexpr double maximumTokenBurst = 512;
 constexpr int64_t shortJumpDistanceBlocks = 96;
 constexpr std::chrono::milliseconds shortRegionSettleDelay{350};
 constexpr std::chrono::milliseconds longRegionSettleDelay{1100};
+constexpr std::chrono::milliseconds barrierProbeDelay{200};
+constexpr std::chrono::milliseconds barrierSettleDelay{350};
+constexpr std::chrono::seconds barrierTimeout{180};
 
 bool active(BuildingCommands::State state) {
     return state == BuildingCommands::State::Running || state == BuildingCommands::State::Waiting;
@@ -17,7 +20,7 @@ bool active(BuildingCommands::State state) {
 
 bool isPrepareCommand(std::string_view command) {
     return command.starts_with("/tickingarea ") || command.starts_with("/tp ") ||
-        command.starts_with("/gamerule ");
+        command.starts_with("/gamerule ") || command.starts_with("/gamemode ");
 }
 
 bool requiresSettle(std::string_view command) {
@@ -35,18 +38,41 @@ bool parseIntToken(std::string_view text, size_t& pos, int32_t& out) {
         value = value * 10 + (text[pos] - '0');
         ++pos;
     }
+    if (pos < text.size() && text[pos] == '.') {
+        ++pos;
+        while (pos < text.size() && text[pos] >= '0' && text[pos] <= '9') ++pos;
+    }
     out = static_cast<int32_t>(negative ? -value : value);
     return true;
 }
 
-std::optional<std::pair<int32_t, int32_t>> parseTeleportXZ(std::string_view command) {
-    constexpr std::string_view prefix = "/tp @s ";
-    if (!command.starts_with(prefix)) return std::nullopt;
-    size_t pos = prefix.size();
-    int32_t x = 0, y = 0, z = 0;
-    if (!parseIntToken(command, pos, x) || !parseIntToken(command, pos, y) || !parseIntToken(command, pos, z))
-        return std::nullopt;
-    return std::pair<int32_t, int32_t>{x, z};
+void parseBarrierCommand(std::string_view command, BuildingCommands::ChunkBarrier& barrier) {
+    constexpr std::string_view tpPrefix = "/tp @s ";
+    if (command.starts_with(tpPrefix)) {
+        size_t pos = tpPrefix.size();
+        int32_t x = 0, y = 0, z = 0;
+        if (parseIntToken(command, pos, x) && parseIntToken(command, pos, y) && parseIntToken(command, pos, z)) {
+            barrier.hasTeleport = true;
+            barrier.tpX = x;
+            barrier.tpY = y;
+            barrier.tpZ = z;
+        }
+        return;
+    }
+    constexpr std::string_view tickPrefix = "/tickingarea add ";
+    if (command.starts_with(tickPrefix)) {
+        size_t pos = tickPrefix.size();
+        int32_t x0 = 0, y0 = 0, z0 = 0, x1 = 0, y1 = 0, z1 = 0;
+        if (parseIntToken(command, pos, x0) && parseIntToken(command, pos, y0) && parseIntToken(command, pos, z0) &&
+            parseIntToken(command, pos, x1) && parseIntToken(command, pos, y1) && parseIntToken(command, pos, z1)) {
+            barrier.hasBounds = true;
+            barrier.minX = std::min(x0, x1);
+            barrier.maxX = std::max(x0, x1);
+            barrier.minZ = std::min(z0, z1);
+            barrier.maxZ = std::max(z0, z1);
+            barrier.probeY = y0;
+        }
+    }
 }
 }
 
@@ -76,6 +102,9 @@ uint64_t BuildingCommands::start(Scope next, std::vector<std::string> plan, uint
     tokens = 1;
     lastRefill = now;
     pauseUntil = Time{};
+    activeBarrier.reset();
+    barrierReadySince = Time{};
+    barrierDeadline = Time{};
     scope = next;
     confirmed = 0;
     pendingCount = 0;
@@ -101,6 +130,9 @@ uint64_t BuildingCommands::resume(Scope next, uint32_t rate, Time now) {
     tokens = 1;
     lastRefill = now;
     pauseUntil = Time{};
+    activeBarrier.reset();
+    barrierReadySince = Time{};
+    barrierDeadline = Time{};
     cancelling = false;
     pendingCount = 0;
     pending.clear();
@@ -114,6 +146,9 @@ void BuildingCommands::finish(State next, std::string reason) {
     error = std::move(reason);
     pendingCount = 0;
     pauseUntil = Time{};
+    activeBarrier.reset();
+    barrierReadySince = Time{};
+    barrierDeadline = Time{};
     pending.clear();
     if (next == State::Uncertain) uncertainConnection = scope.connection;
 }
@@ -131,6 +166,9 @@ void BuildingCommands::clear() {
     error.clear();
     cancelling = false;
     pauseUntil = Time{};
+    activeBarrier.reset();
+    barrierReadySince = Time{};
+    barrierDeadline = Time{};
     lastTeleportXZ.reset();
 }
 
@@ -143,7 +181,7 @@ void BuildingCommands::cancel() {
 
 bool BuildingCommands::arm(uint64_t operation, std::string_view uuid, size_t commandCount,
     std::chrono::milliseconds settleDelay, bool consumeTokens, Time now,
-    std::optional<std::pair<int32_t, int32_t>> teleportXZ) {
+    std::optional<std::pair<int32_t, int32_t>> teleportXZ, std::optional<ChunkBarrier> barrier) {
     std::lock_guard lock(mutex);
     if (sequence != operation || state != State::Running || cancelling) return false;
     assert(commandCount > 0 && commandCount <= commands->size() - confirmed);
@@ -155,11 +193,19 @@ bool BuildingCommands::arm(uint64_t operation, std::string_view uuid, size_t com
         finish(State::Complete, "");
         return true;
     }
-    if (settleDelay.count() > 0) pauseUntil = now + settleDelay;
+    if (barrier && (barrier->hasTeleport || barrier->hasBounds)) {
+        activeBarrier = *barrier;
+        barrierReadySince = Time{};
+        barrierDeadline = now + barrierTimeout;
+        pauseUntil = now + barrierProbeDelay;
+    } else if (settleDelay.count() > 0) {
+        pauseUntil = now + settleDelay;
+    }
     return true;
 }
 
-void BuildingCommands::advance(std::optional<Scope> current, bool admitted, Time now, const Send& send) {
+void BuildingCommands::advance(std::optional<Scope> current, bool admitted, Time now, const Send& send,
+    const ReadyCheck& readyCheck) {
     std::unique_lock lock(mutex);
     if (!active(state)) return;
     if (current != scope || !admitted) {
@@ -176,6 +222,33 @@ void BuildingCommands::advance(std::optional<Scope> current, bool admitted, Time
         return;
     }
     if (!send || refillTime < pauseUntil) return;
+    if (activeBarrier) {
+        if (!readyCheck) {
+            activeBarrier.reset();
+        } else {
+            const ChunkBarrier barrier = *activeBarrier;
+            const uint64_t op = sequence;
+            lock.unlock();
+            const bool loaded = readyCheck(barrier);
+            lock.lock();
+            if (sequence != op || state != State::Running || !activeBarrier) return;
+            if (!loaded) {
+                barrierReadySince = Time{};
+                if (refillTime >= barrierDeadline) {
+                    finish(State::Failed, "building_chunk_load_timeout");
+                }
+                return;
+            }
+            if (barrierReadySince == Time{}) {
+                barrierReadySince = refillTime;
+                return;
+            }
+            if (refillTime - barrierReadySince < barrierSettleDelay) return;
+            activeBarrier.reset();
+            barrierReadySince = Time{};
+            tokens = std::min(tokens, 1.0);
+        }
+    }
     const uint64_t operation = sequence;
     const bool prepare = isPrepareCommand((*commands)[confirmed]);
     const size_t availableTokens = static_cast<size_t>(tokens);
@@ -186,17 +259,18 @@ void BuildingCommands::advance(std::optional<Scope> current, bool admitted, Time
     batch.reserve(batchLimit);
     size_t bytes = 0;
     bool settleAfter = false;
-    std::optional<std::pair<int32_t, int32_t>> batchTeleportXZ;
+    ChunkBarrier parsedBarrier{};
     for (size_t index = confirmed; index < commands->size() && batch.size() < batchLimit; ++index) {
         const std::string& entry = (*commands)[index];
         if (isPrepareCommand(entry) != prepare) break;
         if (entry.size() > maximumBatchBytes - bytes) break;
         bytes += entry.size();
         settleAfter = settleAfter || requiresSettle(entry);
-        const std::optional<std::pair<int32_t, int32_t>> parsedTp = parseTeleportXZ(entry);
-        if (parsedTp) batchTeleportXZ = parsedTp;
+        if (prepare) parseBarrierCommand(entry, parsedBarrier);
         batch.push_back(entry);
     }
+    std::optional<std::pair<int32_t, int32_t>> batchTeleportXZ;
+    if (parsedBarrier.hasTeleport) batchTeleportXZ = std::pair<int32_t, int32_t>{parsedBarrier.tpX, parsedBarrier.tpZ};
     std::chrono::milliseconds settleDelay{0};
     if (settleAfter) {
         settleDelay = longRegionSettleDelay;
@@ -206,13 +280,15 @@ void BuildingCommands::advance(std::optional<Scope> current, bool admitted, Time
             if (std::max(dx, dz) <= shortJumpDistanceBlocks) settleDelay = shortRegionSettleDelay;
         }
     }
+    std::optional<ChunkBarrier> barrierOpt;
+    if (parsedBarrier.hasTeleport || parsedBarrier.hasBounds) barrierOpt = parsedBarrier;
     assert(!batch.empty());
     const std::string uuid = std::string(net::buildingUuidPrefix) + std::to_string(operation) + '_' + std::to_string(confirmed);
     lock.unlock();
     const size_t commandCount = batch.size();
-    const auto commit = [this, operation, uuid, commandCount, settleDelay, consume = !prepare, refillTime, batchTeleportXZ]([[maybe_unused]] size_t submittedCount) {
+    const auto commit = [this, operation, uuid, commandCount, settleDelay, consume = !prepare, refillTime, batchTeleportXZ, barrierOpt]([[maybe_unused]] size_t submittedCount) {
         assert(submittedCount == commandCount);
-        return arm(operation, uuid, commandCount, settleDelay, consume, refillTime, batchTeleportXZ);
+        return arm(operation, uuid, commandCount, settleDelay, consume, refillTime, batchTeleportXZ, barrierOpt);
     };
     const bool submitted = send(batch, uuid, commit);
     if (submitted) return;
@@ -270,6 +346,11 @@ void BuildingCommands::restore(Checkpoint saved) {
 bool BuildingCommands::busy() const {
     std::lock_guard lock(mutex);
     return active(state);
+}
+
+bool BuildingCommands::waitingForChunks() const {
+    std::lock_guard lock(mutex);
+    return active(state) && activeBarrier.has_value();
 }
 
 }

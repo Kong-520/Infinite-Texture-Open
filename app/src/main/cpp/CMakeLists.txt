@@ -95,6 +95,7 @@ add_library(weibosdkcore SHARED
     game/BuildingExecution.cpp
     game/BuildingMapMaker.cpp
     game/BuildingMapAnvil.cpp
+    game/BuildingCommandWriter.cpp
     game/BuildingUndo.cpp
     game/BuildingScript.cpp
     formats/Schematic.cpp
@@ -275,6 +276,7 @@ add_library(weibosdkcore SHARED
     game/InventoryFarming.cpp
     game/NativeInventoryRequest.cpp
     game/NativeBuildingRpc.cpp
+    game/NativeCommandBlock.cpp
     platform/crypto/Crypto.cpp
     platform/net/Connection.cpp
     platform/net/HttpClient.cpp

@@ -36,7 +36,7 @@ void policies() {
 }
 
 void lifecycle() {
-    auth::Session session{"", "", "", 0};
+    auth::Session session{};
     Xray xray(session);
     try { xray.setEnabled(true); throw std::runtime_error("Unavailable hook accepted enable"); }
     catch (const Error& error) { check(error.code == "feature_unavailable", "Hook availability boundary"); }
@@ -239,7 +239,7 @@ void oreClassificationAndSweeps() {
 }
 
 namespace infinite::auth {
-Session::Session(std::string, std::string, std::string, int) {}
+Session::Session() = default;
 Session::~Session() = default;
 bool Session::authorized() const { return ::authorized; }
 }

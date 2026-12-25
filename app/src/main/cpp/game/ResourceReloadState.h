@@ -35,7 +35,6 @@ struct RetainedTextures {
     std::array<void*, 2> groups{};
     std::vector<TextureKey> keys;
     std::vector<uintptr_t> pairs;
-    std::vector<std::string> protectedUiPaths; // sorted UI-group-only paths for binary_search
 
     bool protects(void* group, const void* location) const;
 };
@@ -62,6 +61,7 @@ struct ReloadRun {
     uint8_t* busyByte = nullptr;
     uint8_t savedBusy = 0;
     bool discovered = false, submitted = false, selectionChanged = false;
+    bool hasNetworkPacks = false;
     std::chrono::steady_clock::time_point nextDiscovery{};
 
     void restoreBusy() {

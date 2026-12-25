@@ -148,6 +148,7 @@ def main():
     dependencies.extend(RELOAD_DEPENDENCIES)
     dependencies.extend(WORLD_DEPENDENCIES)
     dependencies.extend(name for name in fields if name.startswith("BuildingRpc_"))
+    dependencies.extend(("BuildingPacket_CommandTable", "BuildingPacket_CommandCtor"))
     dependencies.extend(name for name in fields if name.startswith("StartupLauncher_") and fields[name] in rules)
     dependencies.extend(PLAYER_ACTION_DEPENDENCIES)
     dependencies.extend(ACTOR_MODEL_DEPENDENCIES)

@@ -48,6 +48,7 @@ private:
     std::vector<uint32_t> mergedIdByPal_;
     std::vector<std::string> argByMergedId_;
     std::vector<RegionSlice> regions_;
+    std::optional<std::array<int32_t, 4>> wholeTickingArea_;
     uint64_t totalBlocks_ = 0;
 };
 

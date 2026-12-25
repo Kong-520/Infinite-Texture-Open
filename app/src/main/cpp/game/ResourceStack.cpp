@@ -157,7 +157,7 @@ std::optional<PackIdentity> ResourceStack::identity(void* pack) const {
 
 void ResourceStack::applyExclusions(void* output, const ResourceSelection& selection, const Exclusions& rules) {
     if (rules.paths.empty() && rules.uuids.empty() && !rules.blockNetworkPacks) return;
-    if (!output || field<uintptr_t>(output, 0) != stackTable) return;
+    if (!output || field<uintptr_t>(output, 0) != stackTable || !isTextureStack(output)) return;
     const uintptr_t begin = field<uintptr_t>(output, abi::ResourceSource_selectionBeginOffset);
     const uintptr_t end = field<uintptr_t>(output, abi::ResourceSource_selectionEndOffset);
     const size_t stride = abi::ResourceSource_selectionEntryBytes;
@@ -199,9 +199,6 @@ std::vector<PackEntry> ResourceStack::entries(void* value) const {
 
 int ResourceStack::compose(void* manager, void* output, void* global, void* base, uintptr_t caller) {
     const auto native = reinterpret_cast<int(*)(void*, void*, void*, void*)>(__atomic_load_n(&original, __ATOMIC_ACQUIRE));
-    const auto previous = std::atomic_load(&rendered);
-    if (previous && previous->manager == manager && previous->active == output)
-        std::atomic_store(&rendered, std::shared_ptr<const Rendered>{});
     const auto applyActiveExclusions = [&](const ResourceSelection& sel) {
         if (!installed.load(std::memory_order_acquire) || !manager) return;
         if (field<void*>(manager, abi::ResourceSource_lookupActiveStackOffset) != output) return;
@@ -291,23 +288,15 @@ bool ResourceStack::read(void* manager, const void* location, void* output) cons
     return reinterpret_cast<bool(*)(void*, const void*, void*)>(__atomic_load_n(&readOriginal, __ATOMIC_ACQUIRE))(manager, location, output);
 }
 
-void ResourceStack::prepareLooseTextures(const std::shared_ptr<const ResourceSelection>& selection,
-    const std::shared_ptr<const ResourceSelection>& previous) {
+void ResourceStack::prepareLooseTextures(const std::shared_ptr<const ResourceSelection>& selection) {
     std::vector<std::optional<LooseTextureIndex>> next;
     if (selection) {
         next.reserve(selection->enabled.size());
         for (const PackIdentity& pack : selection->enabled)
             next.push_back(LooseTextureIndex::scan(pack.path));
     }
-    std::vector<std::optional<LooseTextureIndex>> prior;
-    if (previous) {
-        prior.reserve(previous->enabled.size());
-        for (const PackIdentity& pack : previous->enabled)
-            prior.push_back(LooseTextureIndex::scan(pack.path));
-    }
     std::unique_lock lock(looseMutex);
     looseIndexes = std::move(next);
-    previousLooseIndexes = std::move(prior);
     loosePacks.clear();
     looseActive.store(false, std::memory_order_release);
 }
@@ -319,24 +308,8 @@ void ResourceStack::bindLooseTextures(const std::vector<void*>& packs) {
 }
 
 void ResourceStack::endLooseTextureReload() {
-    looseActive.store(false, std::memory_order_release);
-    std::unique_lock lock(looseMutex);
-    loosePacks.clear();
-    looseIndexes.clear();
-    previousLooseIndexes.clear();
-}
-
-bool ResourceStack::anyOwnedPackContains(std::string_view path) const {
-    std::shared_lock lock(looseMutex);
-    for (const std::optional<LooseTextureIndex>& index : looseIndexes) {
-        if (!index) return true; // If scan failed, assume it could override so we do not hold stale pixels.
-        if (index->contains(path)) return true;
-    }
-    for (const std::optional<LooseTextureIndex>& index : previousLooseIndexes) {
-        if (!index) return true;
-        if (index->contains(path)) return true;
-    }
-    return false;
+    // Keep looseIndexes/loosePacks active post-reload so lazy-loaded entities, models, items,
+    // and chunks continue falling back to lower packs or vanilla until the next reload replaces them.
 }
 
 bool ResourceStack::knownAbsentInOwnedPack(void* pack, const void* path) const {

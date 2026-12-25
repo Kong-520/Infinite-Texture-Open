@@ -78,6 +78,7 @@ internal class MusicPanel(
         lateinit var saveJsonBtn: TextView
         lateinit var saveBdxBtn: TextView
         lateinit var loadLayoutBtn: TextView
+        lateinit var buildNowBtn: TextView
         lateinit var startBtn: TextView
         lateinit var stopBtn: TextView
         lateinit var pollPlayback: () -> Unit
@@ -94,7 +95,7 @@ internal class MusicPanel(
 
         fun updateButtons() {
             generalButtons.forEach { it.isEnabled = !busy; it.alpha = if (it.isEnabled) 1f else 0.5f }
-            listOf(saveJsonBtn, saveBdxBtn, loadLayoutBtn).forEach { btn ->
+            listOf(saveJsonBtn, saveBdxBtn, loadLayoutBtn, buildNowBtn).forEach { btn ->
                 btn.isEnabled = !busy && musicReady
                 btn.alpha = if (btn.isEnabled) 1f else 0.5f
             }
@@ -339,6 +340,25 @@ internal class MusicPanel(
                 message("已将 $count 格命令方块布局载入建筑工具，可直接投影或施工")
             }
         }
+        buildNowBtn = BuildPanelKit.footerButton(ui, "导入施工", primary = true) {
+            val origin = originOrError() ?: return@footerButton
+            run({
+                val doc = FeatureRegistry.action("building", "loadMusicLayout")
+                val args = JSONObject()
+                    .put("revision", doc.getString("revision"))
+                    .put("anchor", "coordinates")
+                    .put("x", origin.getInt("x"))
+                    .put("y", origin.getInt("y"))
+                    .put("z", origin.getInt("z"))
+                    .put("blocksPerSecond", 5000)
+                    .put("rotateX", 0)
+                    .put("rotateY", 0)
+                FeatureRegistry.action("building", "build", args)
+            }) {
+                workspace.dialog.dismiss()
+                BuildImportProgressOverlay.show(activity, worker, outputName.text.toString().trim().ifEmpty { "命令音乐布局" }, pixelArt = false)
+            }
+        }
         stopBtn = BuildPanelKit.footerButton(ui, "停止播放", primary = false) {
             run({ FeatureRegistry.action("building", "stopMusic") }) { state ->
                 polling = false
@@ -346,14 +366,14 @@ internal class MusicPanel(
                 renderPlayback(state)
             }
         }
-        startBtn = BuildPanelKit.footerButton(ui, "开始播放", primary = true) {
+        startBtn = BuildPanelKit.footerButton(ui, "开始播放", primary = false) {
             run({ FeatureRegistry.action("building", "startMusic") }) { state ->
                 renderPlayback(state)
                 beginPolling()
             }
         }
         generalButtons += clearBtn
-        listOf(clearBtn, saveJsonBtn, saveBdxBtn, loadLayoutBtn, stopBtn, startBtn).forEachIndexed { idx, btn ->
+        listOf(clearBtn, saveJsonBtn, saveBdxBtn, loadLayoutBtn, buildNowBtn, stopBtn, startBtn).forEachIndexed { idx, btn ->
             workspace.footer.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
                 if (idx > 0) marginStart = d * 6
             })

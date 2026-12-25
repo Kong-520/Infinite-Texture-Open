@@ -15,7 +15,7 @@ namespace infinite::game {
 
 class Startup;
 
-/** Automates post-import 128x128 map creation and storage into exterior chests. */
+/** Automates post-import 128x128 map creation, silent anvil rename, and chest storage. */
 class BuildingMapMaker {
 public:
     struct Tile {
@@ -68,11 +68,14 @@ public:
 
 private:
     enum class Phase : uint8_t {
-        Idle, Armed, PrepareChest, WaitChestPlaced, TeleportTile, WaitTileLoad,
-        EquipEmptyMap, WaitEquip, UseEmptyMap, WaitFilledMap, HoldFilledMapEquip,
-        WaitHoldEquip, HoldFilledMap, TeleportChest, WaitAtChest,
+        Idle, Armed,
+        TeleportBuildSite, WaitBuildSite, PlacePlatform, WaitPlatform, PlaceContainers, WaitContainersPlaced,
+        TeleportTile, WaitTileLoad, EquipEmptyMap, WaitEquip, UseEmptyMap, WaitFilledMap,
+        HoldFilledMapEquip, WaitHoldEquip, HoldFilledMap,
+        TeleportAnvil, WaitAtAnvil,
         OpenAnvil, WaitAnvilOpen, PutAnvilMap, WaitAnvilInput, RenameAnvilMap,
-        WaitAnvilRename, TakeAnvilResult, WaitAnvilResult, CloseAnvil, WaitAnvilClosed,
+        WaitAnvilRename, TakeAnvilResult, WaitAnvilResult, CloseAnvil, WaitAnvilClosed, WaitAnvilToChest,
+        EquipRenamedMap, WaitRenamedEquip, TeleportChest, WaitAtChest,
         OpenChest, WaitChestOpen, StoreMap, WaitStoreConfirm, CloseChest, WaitChestClosed,
         Complete, Failed
     };
@@ -86,14 +89,24 @@ private:
 
     static EquipResult enqueueEquipToHotbar(Startup& startup, void* player,
         const InventoryTransactions::Session& invSession, int sourceSlot, int firstEmptyHotbarSlot);
-    static bool submitOpenChest(Startup& startup, void* player, uint64_t worldRev,
-        const std::array<int32_t, 3>& chestPos, PlayerActions::Handle& out);
+    static bool submitOpenBlock(Startup& startup, void* player, uint64_t worldRev,
+        const std::array<int32_t, 3>& blockPos, PlayerActions::Handle& out);
+    static bool playerNear(Startup& startup, void* player, const std::array<int32_t, 3>& target, float maxDist);
+    static bool blockMatches(Startup& startup, void* player, void* client,
+        const std::array<int32_t, 3>& pos, std::string_view expected);
+    static std::string tpCenteredCommand(const std::array<int32_t, 3>& pos);
+    static std::string formatMapTileName(const Tile& tile, const Plan& plan);
+
     std::array<int32_t, 3> chestPositionFor(size_t tileIndex) const;
-    std::array<int32_t, 3> anvilPositionFor(size_t tileIndex) const;
-    std::array<int32_t, 3> standPositionFor(size_t tileIndex) const;
+    std::array<int32_t, 3> anvilPosition() const;
+    std::array<int32_t, 3> anvilStandPosition() const;
+    std::array<int32_t, 3> chestStandPositionFor(size_t tileIndex) const;
+
     bool tickAnvil(Startup& startup, void* player, uint64_t worldRev,
         std::chrono::steady_clock::time_point now);
-    static std::string formatMapTileName(const Tile& tile, const Plan& plan);
+    bool tickChestStorage(Startup& startup, void* client, void* player, uint64_t worldRev,
+        const std::optional<uint64_t>& connection, const InventoryTransactions::Session& invSession,
+        std::chrono::steady_clock::time_point now);
     bool sendCommands(Startup& startup, void* player, uint64_t worldRev,
         const std::optional<uint64_t>& connection, uint64_t authorization,
         std::span<const std::string> batch);
@@ -107,9 +120,13 @@ private:
     uint64_t commandSeq = 0;
     std::chrono::steady_clock::time_point waitUntil{};
     std::chrono::steady_clock::time_point deadline{};
+    std::chrono::steady_clock::time_point retryAt{};
+    std::chrono::steady_clock::time_point closeFallbackAt{};
+    bool arrivedReady = false;
+    bool containerRetried = false;
     std::array<int, 36> filledCountsBefore{};
-    std::array<int, 36> filledCountsBeforeRename{};
     int filledMapSlot = -1;
+    int64_t currentMapUuid = -1;
     std::optional<InventoryTransactions::Ticket> invTicket;
     PlayerActions::Handle actionHandle;
     bool containerArmed = false;

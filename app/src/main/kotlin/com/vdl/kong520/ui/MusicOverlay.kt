@@ -350,7 +350,10 @@ internal class MusicOverlay(private val activity: Activity) : SensorEventListene
     }
 
     private fun popup(view: View, width: Int, height: Int, focusable: Boolean = false) =
-        PopupWindow(view, width, height, focusable).apply { setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT)) }
+        PopupWindow(view, width, height, focusable).apply {
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            if (!focusable) inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
+        }
 
     private fun style(view: View) {
         view.background = KraftSurface(activity)

@@ -25,16 +25,9 @@ import com.vdl.kong520.ui.CraftingPanel
 import com.vdl.kong520.ui.ChestMemoryPanel
 import com.vdl.kong520.ui.ChestPagerController
 import com.vdl.kong520.ui.MemoryAtlas
-import com.vdl.kong520.ui.MusicPanel
 import com.vdl.kong520.ui.KraftSurface
 import com.vdl.kong520.ui.KraftToast
 import com.vdl.kong520.ui.ModuleAppearance
-import com.vdl.kong520.ui.BuildExportPanel
-import com.vdl.kong520.ui.BuildImportPanel
-import com.vdl.kong520.ui.BuildProjectionPanel
-import com.vdl.kong520.ui.BuildingToolsPopup
-import com.vdl.kong520.ui.PixelArtPanel
-import java.io.File
 import com.vdl.kong520.ui.KraftConsoleDialog
 import com.vdl.kong520.ui.KraftFloatingChips
 import com.vdl.kong520.ui.ResourcePanel
@@ -97,27 +90,11 @@ internal class WebPanel(private val activity: Activity, private val fps: FpsOver
 
     private fun bridge(policy: WebPolicy) = JsBridge(fps, resources, scripts, ::openChecklist, ::openChests,
         ::openChestPager, atlas, crosshair, shulker, soundSubtitles, soundCompass,
-        { children }, ::message, ::openBuildingTool, freeCam::toggle, policy)
+        { children }, ::message, freeCam::toggle, policy)
 
     private fun openChecklist() = showTool(CraftingPanel(activity, worker))
     private fun openChests() = showTool(ChestMemoryPanel(activity, worker))
     private fun openChestPager() = chestPager.open(enableIfDisabled = true)
-
-    private fun openBuildingTool(kind: String) = when (kind) {
-        "import" -> openBuildImport()
-        "export" -> openBuildExport()
-        "projection" -> openBuildProjection()
-        "pixelArt" -> openPixelArt()
-        "music" -> openMusic(null)
-        else -> showTool(BuildingToolsPopup(activity, ::openBuildImport, ::openPixelArt,
-            ::openBuildExport, ::openBuildProjection) { openMusic(null) }.open())
-    }
-
-    private fun openBuildImport() = showTool(BuildImportPanel(activity, worker, ::openMusic, ::message).open())
-    private fun openBuildExport() = showTool(BuildExportPanel(activity, worker, ::message).open())
-    private fun openBuildProjection() = showTool(BuildProjectionPanel(activity, worker, ::openPixelArt, ::message).open())
-    private fun openPixelArt() = showTool(PixelArtPanel(activity, worker, ::openBuildProjection, ::message).open())
-    private fun openMusic(initialFile: File?) = showTool(MusicPanel(activity, worker, ::message, initialFile).open())
 
     private fun showTool(dialog: Dialog) {
         if (phase == Phase.CLOSED) return
@@ -235,11 +212,6 @@ internal class WebPanel(private val activity: Activity, private val fps: FpsOver
                 openChecklist = ::openChecklist,
                 openChests = ::openChests,
                 openChestPager = ::openChestPager,
-                openBuildImport = ::openBuildImport,
-                openPixelArt = ::openPixelArt,
-                openBuildExport = ::openBuildExport,
-                openBuildProjection = ::openBuildProjection,
-                openMusic = { openMusic(null) },
                 loadMaterial = resources::loadMaterial,
                 extractMaterial = resources::extractMaterial,
                 openResourcePackManager = resources::openResourcePackManager,

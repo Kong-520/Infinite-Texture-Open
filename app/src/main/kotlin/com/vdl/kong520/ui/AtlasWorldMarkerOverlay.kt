@@ -49,6 +49,7 @@ internal class AtlasWorldMarkerOverlay(
     private var stringScratch = ByteArray(128)
     private val popup = PopupWindow(markerView, MATCH_PARENT, MATCH_PARENT, false).apply {
         setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
         isTouchable = false
         isFocusable = false
         isOutsideTouchable = false

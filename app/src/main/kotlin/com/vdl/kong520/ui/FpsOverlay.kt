@@ -71,6 +71,7 @@ internal class FpsOverlay(private val activity: Activity) {
         val window = PopupWindow(root, WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT, false).apply {
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
             isClippingEnabled = false
         }
         var touchX = 0

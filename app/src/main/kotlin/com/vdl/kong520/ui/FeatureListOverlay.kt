@@ -76,6 +76,7 @@ internal class FeatureListOverlay(
 
     private val popup = PopupWindow(container, MATCH_PARENT, MATCH_PARENT, false).apply {
         setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
         isTouchable = false
         isFocusable = false
         isOutsideTouchable = false

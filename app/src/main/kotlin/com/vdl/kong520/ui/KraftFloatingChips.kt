@@ -92,6 +92,7 @@ internal class KraftFloatingChips(private val activity: Activity) {
         }
         val popup = PopupWindow(root, WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, false).apply {
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
             isClippingEnabled = false
         }
         val stagger = d * 36 * (chips.size % 6)

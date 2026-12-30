@@ -69,6 +69,7 @@ internal class AtlasMinimapOverlay(
 
     private val popup = PopupWindow(card, WRAP_CONTENT, WRAP_CONTENT, false).apply {
         setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
         isTouchable = false
         isFocusable = false
     }

@@ -26,6 +26,7 @@ internal abstract class HudOverlay(
     protected val card = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
     private val popup = PopupWindow(card, dp(width), ViewGroup.LayoutParams.WRAP_CONTENT, false).apply {
         setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
         isTouchable = false
     }
     private val poll = Runnable { refresh() }

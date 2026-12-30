@@ -158,6 +158,7 @@ internal class ScriptsQuickWindow(
 
     private fun popup(content: View, width: Int, height: Int) = PopupWindow(content, width, height, false).apply {
         setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
         elevation = dp(6).toFloat()
         isClippingEnabled = true
     }

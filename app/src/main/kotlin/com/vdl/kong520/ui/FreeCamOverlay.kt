@@ -137,6 +137,7 @@ internal class FreeCamOverlay(
         val joystick = createJoystick(d, joySize)
         val joyWin = PopupWindow(joystick, joySize, joySize, false).apply {
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
             isClippingEnabled = false
         }
 
@@ -149,6 +150,7 @@ internal class FreeCamOverlay(
         val panelH = btnH * 2 + (8 * d).toInt()
         val btnWin = PopupWindow(btnPanel, btnW, panelH, false).apply {
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
             isClippingEnabled = false
         }
 

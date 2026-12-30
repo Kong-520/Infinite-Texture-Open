@@ -44,13 +44,6 @@ internal object KraftConsoleCatalog {
             KraftConsoleItem("tool:chestPager", "打开分页箱子", "手动开箱后翻页、搜索、取货和整理", dismissBeforeRun = true, run = actions.openChestPager),
             KraftConsoleItem("tool:crafting", "合成备料清单", "拆解配方、扣除背包并关联当前存档箱子", dismissBeforeRun = true, run = actions.openChecklist)
         )
-        val building = mutableListOf(
-            KraftConsoleItem("tool:buildImport", "建筑导入", "从 files/netease/ 载入结构并自动施工", dismissBeforeRun = true, run = actions.openBuildImport),
-            KraftConsoleItem("tool:pixelArt", "像素画导入", "将 files/netease/ 图片转为方块画与 IBuild", dismissBeforeRun = true, run = actions.openPixelArt),
-            KraftConsoleItem("tool:buildExport", "建筑导出", "框选区域导出建筑文件至 files/netease/", dismissBeforeRun = true, run = actions.openBuildExport),
-            KraftConsoleItem("tool:buildProjection", "建筑投影", "在世界中实时投影建筑并调整分层显示", dismissBeforeRun = true, run = actions.openBuildProjection),
-            KraftConsoleItem("tool:music", "命令音乐", "从 files/netease/ 载入 MIDI 播放或导出命令布局", dismissBeforeRun = true, run = actions.openMusic)
-        )
         val resources = mutableListOf(
             KraftConsoleItem("tool:loadMaterial", "加载材质", "选择并加载资源包内容", dismissBeforeRun = true, run = actions.loadMaterial),
             KraftConsoleItem("tool:extractMaterial", "解压材质", "解压已下载的资源包", run = actions.extractMaterial),
@@ -83,7 +76,7 @@ internal object KraftConsoleCatalog {
                 feature.id in setOf("xray", "nightVision") || feature.category in setOf("视觉", "环境", "相机", "音频") &&
                     feature.id !in setOf("freeCam", "chunkGrid") -> visual += item
                 feature.id in setOf("freeCam", "chunkGrid") || feature.category in setOf("自动化", "容器", "观察") -> assist += item
-                feature.category == "建筑" -> building += item
+                feature.category == "建筑" -> continue
                 else -> resources += item
             }
         }
@@ -92,7 +85,6 @@ internal object KraftConsoleCatalog {
             KraftConsoleCategory("HUD", hud),
             KraftConsoleCategory("视觉", visual),
             KraftConsoleCategory("辅助", assist),
-            KraftConsoleCategory("建筑", building),
             KraftConsoleCategory("资源", resources)
         )
     }

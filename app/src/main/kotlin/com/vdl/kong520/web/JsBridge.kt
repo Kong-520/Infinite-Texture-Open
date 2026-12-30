@@ -35,7 +35,7 @@ internal class JsBridge(
     private val soundCompass: SoundCompassOverlay,
     private val containers: () -> SubContainers?,
     private val onFailure: (String) -> Unit,
-    private val showBuilding: (String) -> Unit, private val toggleFreeCamOverlay: () -> Unit,
+    private val toggleFreeCamOverlay: () -> Unit,
     private val policy: WebPolicy? = null
 ) {
     private val main = Handler(Looper.getMainLooper())
@@ -94,21 +94,6 @@ internal class JsBridge(
 
     @JavascriptInterface
     fun getProjectionPrinterRate(): Int = FeatureRegistry.query("building").optInt("blocksPerSecond", 20)
-
-    @JavascriptInterface
-    fun openBuildingTools() = post { showBuilding("tools") }
-
-    @JavascriptInterface
-    fun openBuildImport() = post { showBuilding("import") }
-
-    @JavascriptInterface
-    fun openBuildExport() = post { showBuilding("export") }
-
-    @JavascriptInterface
-    fun openBuildProjection() = post { showBuilding("projection") }
-
-    @JavascriptInterface
-    fun openPixelArtImport() = post { showBuilding("pixelArt") }
 
     @JavascriptInterface
     fun toggleChestPager() {

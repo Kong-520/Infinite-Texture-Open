@@ -29,6 +29,7 @@ internal class Watermark(private val activity: Activity, text: String, onClick: 
     }
     private val popup = PopupWindow(content, -2, -2, false).apply {
         setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        inputMethodMode = PopupWindow.INPUT_METHOD_NEEDED
         isOutsideTouchable = false
         isClippingEnabled = true
     }
